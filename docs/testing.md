@@ -72,3 +72,37 @@ Import of the sample files (in-memory database, same machine, import only, no ca
 amount out of range: 1; wrong number of columns: 1; missing amount: 1`.
 
 AC7 (import **and categorise** under 60 s) is measured in issue #2, once categorisation exists.
+
+## Test cases (issue #5, forecast and unusual spend)
+
+| AC | Case | Test |
+|---|---|---|
+| AC22 | 0, 1, 2 full months: "not enough data", no number | `test_forecast.py::test_fewer_than_3_months_gives_no_number` (3 cases) |
+| AC22 | 3 full months: baseline = mean, range = min-max of the 3 | `test_three_months_gives_baseline_and_min_max_range` |
+| AC22 | Only the last 3 months are averaged | `test_last_three_months_only_are_averaged` |
+| AC22 | Credits excluded; current partial month excluded; empty calendar month not counted | `test_credits_are_excluded`, `test_current_partial_month_is_excluded`, `test_month_without_transactions_is_not_a_full_month` |
+| AC23 | 24 months, rising series: SES beats the baseline on held-back MAE and is used | `test_ses_is_used_when_it_beats_the_baseline_24_months` |
+| AC23 | 24 months, repeating 3-month cycle: SES loses, baseline kept | `test_baseline_is_kept_when_ses_does_not_beat_it_24_months` |
+| AC23 | SES not tried below 12 months (3 and 11 months) | `test_three_months_...`, `test_ses_not_tried_with_11_months` |
+| AC23 | SES arithmetic checked by hand | `test_ses_forecast_by_hand` |
+| AC24 | Fewer than 10 earlier entries never flagged (direct and in a series) | `test_unusual.py::test_fewer_than_10_past_entries_never_flagged`, `test_outlier_before_10_entries_is_not_flagged` |
+| AC24 | Clear outlier flagged with the reason in words | `test_clear_outlier_flagged_with_reason_in_words` |
+| AC24 | Normal and low amounts not flagged | `test_normal_amounts_not_flagged` |
+| AC24 | MAD = 0: no crash, ratio rule (3x median) | `test_mad_zero_does_not_crash_and_uses_ratio_rule` |
+| AC24 | Only earlier rows of the same category count; credits never flagged | `test_flag_unusual_uses_earlier_rows_of_the_same_category_only` |
+
+Real outputs on the sample data and the 24-month MAE comparison: `docs/methodology.md`.
+
+### Results (issue #5, forecast and unusual spend)
+
+Run 2026-12-04, branch `issue-5-forecast`, Windows 10, Python 3.12.14.
+
+```
+pytest -q          104 passed in 3.57s
+ruff check .       All checks passed!
+```
+
+| File | Tests |
+|---|---|
+| `tests/test_forecast.py` | 12 |
+| `tests/test_unusual.py` | 6 |
