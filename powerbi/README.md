@@ -166,3 +166,27 @@ with the same version. If Desktop still reports an error:
   5. Create the six measures above in Transactions and set their formats.
   6. Build the three pages from the table above.
 - Save as `ExpenseTracker.pbix` in this folder, and take screenshots into `powerbi/screenshots/`.
+
+## Built in Power BI Desktop (2026-12-04)
+
+Opened `ExpenseTracker.pbip` in Power BI Desktop 2.160 (Microsoft Store), refreshed, and
+saved as `ExpenseTracker.pbix`. The project opened without repair: all tables loaded,
+all three pages and 13 visuals rendered. With **Nov 2026** selected, the measures show the
+expected values:
+
+| Measure | Expected | Power BI |
+|---|---|---|
+| Total Spend | RM 9,820.95 | RM 9.82K (RM 9,820.95 on the line label) |
+| Previous Month | RM 10,932.86 | RM 10.93K |
+| Month-on-Month % | -10.2% | -10.2% |
+| 3-Month Average | RM 10,391.12 | RM 10.39K (RM 10,391.12 on the line label) |
+| Six-month total (no filter) | RM 62,735.55 | RM 62,735.55 (Top merchants total) |
+
+The app's dashboard shows the same RM 62,735.55 total and RM 9,820.95 for November (AC34).
+
+Screenshots: [Overview](screenshots/01-overview.jpg), [Category detail](screenshots/02-category-detail.jpg),
+[Budget vs actual](screenshots/03-budget-vs-actual.jpg).
+
+Note: the Power BI budgets (`budgets.csv`, made up, every category every month) are not the
+same as the four demo budgets the app loads for Nov 2026, so the Budget vs actual page and
+the app's Budgets page show different limits. Only spend totals are meant to match.
