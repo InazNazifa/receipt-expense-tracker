@@ -98,6 +98,83 @@ def delete_all(conn: sqlite3.Connection) -> None:
         conn.execute("DELETE FROM merchant_rules WHERE created_by = 'user'")
 
 
+def category_ids(conn: sqlite3.Connection) -> dict[str, int]:
+    """Category name -> id, for the fixed list (AC12)."""
+    return {r["name"]: r["id"] for r in conn.execute("SELECT id, name FROM categories")}
+
+
+def fetch_rules(conn: sqlite3.Connection, created_by: str) -> list[sqlite3.Row]:
+    """Merchant rules made by 'seed' (built-in keywords) or 'user' (corrections)."""
+    return conn.execute(
+        "SELECT pattern, category_id FROM merchant_rules WHERE created_by = ?", (created_by,)
+    ).fetchall()
+
+
+def save_user_rule(conn: sqlite3.Connection, pattern: str, category_id: int) -> None:
+    """Create the user's rule for a merchant, or change its category if it exists (AC17)."""
+    conn.execute(
+        """
+        INSERT INTO merchant_rules (pattern, category_id, created_by) VALUES (?, ?, 'user')
+        ON CONFLICT (pattern, created_by) DO UPDATE SET category_id = excluded.category_id
+        """,
+        (pattern, category_id),
+    )
+
+
+def fetch_transaction(conn: sqlite3.Connection, txn_id: int) -> sqlite3.Row | None:
+    return conn.execute("SELECT * FROM transactions WHERE id = ?", (txn_id,)).fetchone()
+
+
+def set_user_category(conn: sqlite3.Connection, txn_id: int, category_id: int) -> None:
+    """A manual correction: the user's category, fully confident, no review needed (AC16)."""
+    conn.execute(
+        """
+        UPDATE transactions
+        SET category_id = ?, confidence = 1.0, category_source = 'user', needs_review = 0
+        WHERE id = ?
+        """,
+        (category_id, txn_id),
+    )
+
+
+def merchants_on_date_with_amount(
+    conn: sqlite3.Connection, txn_date: str, amount_sen: int
+) -> list[str]:
+    """Merchants of saved rows with this date and amount (the duplicate check, AC18)."""
+    rows = conn.execute(
+        "SELECT merchant FROM transactions WHERE txn_date = ? AND amount_sen = ?",
+        (txn_date, amount_sen),
+    )
+    return [r["merchant"] for r in rows]
+
+
+def clear_duplicate_flag(conn: sqlite3.Connection, txn_id: int) -> bool:
+    """The user keeps a flagged row. Returns False if no flagged row has this id."""
+    with conn:
+        cursor = conn.execute(
+            "UPDATE transactions SET is_duplicate_flag = 0 WHERE id = ? AND is_duplicate_flag = 1",
+            (txn_id,),
+        )
+    return cursor.rowcount == 1
+
+
+def delete_flagged_duplicate(conn: sqlite3.Connection, txn_id: int) -> bool:
+    """The user removes a flagged row. Only flagged rows can be removed this way, so a
+    wrong id can never delete an ordinary transaction. Returns False if nothing matched."""
+    with conn:
+        cursor = conn.execute(
+            "DELETE FROM transactions WHERE id = ? AND is_duplicate_flag = 1", (txn_id,)
+        )
+    return cursor.rowcount == 1
+
+
+def find_import_by_hash(conn: sqlite3.Connection, file_hash: str) -> sqlite3.Row | None:
+    """The most recent import of a file with this content hash, or None (AC19)."""
+    return conn.execute(
+        "SELECT * FROM import_log WHERE file_hash = ? ORDER BY id DESC LIMIT 1", (file_hash,)
+    ).fetchone()
+
+
 def read_query(name: str) -> str:
     """Return the query called `name` from sql/reports.sql ("-- name: <name>" blocks)."""
     text = (SQL_DIR / "reports.sql").read_text(encoding="utf-8")
