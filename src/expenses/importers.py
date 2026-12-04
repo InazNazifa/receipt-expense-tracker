@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 from expenses import db
 from expenses.categorise import categorise_transaction
 from expenses.duplicates import flag_duplicates
+from expenses.model import load_model
 from expenses.validate import check_upload, mask_long_numbers, parse_amount, parse_date
 
 # Header names we recognise, after lower-casing and removing spaces and punctuation.
@@ -204,6 +205,12 @@ def summarise_reasons(rejected: list[RejectedRow]) -> str:
     return "; ".join(f"{reason}: {n}" for reason, n in counts.most_common()) or "none"
 
 
+def categorise_with_model(conn: sqlite3.Connection, txn: db.Transaction) -> db.Transaction:
+    """The default categorise step: rules first, then the shipped model (AC15), else Other.
+    If models/categoriser.joblib is missing, load_model gives None and this is rules only."""
+    return categorise_transaction(conn, txn, load_model())
+
+
 def file_hash(data: bytes) -> str:
     """SHA-256 of the file's bytes: the same content always gives the same hash (AC19)."""
     return hashlib.sha256(data).hexdigest()
@@ -215,7 +222,7 @@ def import_csv(
     data: bytes,
     mapping: ColumnMapping | None = None,
     categorise: Callable[[sqlite3.Connection, db.Transaction], db.Transaction] | None = (
-        categorise_transaction
+        categorise_with_model
     ),
 ) -> ImportResult:
     """Import a statement CSV. File-level problems raise ImportProblem and save nothing.
@@ -223,7 +230,8 @@ def import_csv(
     row is written, all in one database transaction.
 
     `categorise` receives each transaction before saving and returns it with the category
-    fields filled in; the default is the rules in categorise.py (AC12, AC13). Pass None to
+    fields filled in; the default is the rules in categorise.py then the model (AC12, AC13,
+    AC15); pass categorise_transaction for rules only. Pass None to
     save rows uncategorised. Every row is checked for possible duplicates (AC18). The caller
     checks duplicates.find_previous_import first to warn about a re-imported file (AC19)."""
     header, rows = read_upload(file_name, data)

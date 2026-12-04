@@ -1,7 +1,7 @@
 # Methodology
 
-Sections: categorisation (issue #2), forecast and unusual spend (issue #5). The model (AC15)
-and receipt accuracy (issue #7) add sections later.
+Sections: categorisation (issue #2), the categorisation model (AC15), forecast and unusual
+spend (issue #5). Receipt accuracy (issue #7) adds a section later.
 
 ## Categorisation (AC12, AC13)
 
@@ -12,7 +12,7 @@ confidence from 0 to 1 and a `category_source`. The first step that matches wins
 |---|---|---|---|---|---|
 | 1. User rule | a pattern saved from the user's own correction appears in the merchant | the user's | 1.0 | `user` | no |
 | 2. Keyword rule | a built-in keyword appears in the merchant | the keyword's | 0.9 | `rule` | no |
-| 3. Model | issue #5; the `model` argument is the slot, empty for now | the model's | graded | `model` | no |
+| 3. Model | its confidence is at least the threshold (0.30), see "Model (AC15)" | the model's | its probability | `model` | no |
 | 4. Nothing matched | | Other | 0.0 | `rule` | yes |
 
 **Matching.** Merchant text and patterns are case-folded and spaces collapsed. A pattern
@@ -94,9 +94,165 @@ are dropped-letter spellings such as `KLINIK KSIHATAN`).
 - In the app this means more rows land in "Other / needs review" for a new user. Each
   correction becomes a user rule, so the same merchant is right from the next import. On the
   November sample statement 68 of 177 rows need review after the first import.
-- Issue #5's model (TF-IDF character n-grams) is meant for exactly this gap and will be
-  compared against these figures (AC15).
+- The model (AC15, next section) is meant for exactly this gap and is compared against these
+  figures there.
 - The data is made up with tidy patterns; real statements will differ.
+
+## Model (AC15)
+
+Code: `src/expenses/model.py`; train with `python scripts/train.py`, measure with
+`python scripts/evaluate_model.py`. The fitted model is committed as
+`models/categoriser.joblib` (about 450 KB) so the app works without training.
+
+**What it is.** A scikit-learn `Pipeline`: `TfidfVectorizer(analyzer="char_wb",
+ngram_range=(2, 5), sublinear_tf=True)` then `LogisticRegression` (default C = 1.0,
+`max_iter=2000`, `random_state=42`). Character n-grams inside word boundaries let
+`RESTRN`, `REST` and `RESTORAN` share pieces, so spelling variants and abbreviations still
+look alike. Input is the normalised merchant text (case-folded, spaces collapsed), the same
+text the rules see. Confidence = the highest predicted class probability.
+
+**Training data.** Only the 705 rows of the 47 training-split merchants in
+`data/sample/categorisation_labelled.csv`. The plan said about 1,000 rows; the labelled set has
+1,065, but 360 belong to the 24 hold-out merchants and are kept out of training.
+
+**Threshold: 0.30, chosen on training data only.** `GroupKFold(n_splits=5)` grouped by
+merchant gives every training row a prediction from a model that never saw that merchant (like
+the real hold-out). From the candidates 0.05, 0.10, ..., 0.95 the threshold is the **lowest at
+which the guesses kept are right at least 50% of the time**. Reason: a wrong category the user
+never looks at is worse than a row in the review list, so the model must at least be right more
+often than wrong when it answers; the lowest such value keeps as many rows out of review as
+possible. Below the threshold the model returns None and the row becomes Other + needs review.
+
+Cross-validated guesses on the training merchants (out-of-fold, 705 rows; overall accuracy of
+the top guess 23.5%):
+
+| Threshold | Rows kept | Share kept | Kept guesses right |
+|---|---|---|---|
+| 0.20 | 453 | 64.3% | 27.2% |
+| 0.25 | 239 | 33.9% | 36.4% |
+| **0.30** | **123** | **17.4%** | **51.2%** |
+| 0.35 | 48 | 6.8% | 68.8% |
+| 0.40 | 16 | 2.3% | 56.2% |
+| 0.50 | 0 | 0% | n/a |
+
+If no candidate reached 50% the threshold would be "never" and the model would never answer.
+Training is deterministic (fixed `random_state`, unshuffled `GroupKFold`): two runs of
+`scripts/train.py` wrote byte-identical files.
+
+**Result on the 24 hold-out merchants (360 rows), measured 2026-12-04.** "Coverage" = share of
+rows not sent to review; "auto accuracy" = accuracy of those rows only.
+
+| | Accuracy | Coverage | Auto accuracy |
+|---|---|---|---|
+| (a) rules only (AC14) | 99/360 = 27.5% | 22.5% | 85.2% |
+| (b) model only (top guess, no threshold, no rules) | 93/360 = 25.8% | 100% | 25.8% |
+| **(c) rules -> model -> Other (shipped)** | **122/360 = 33.9%** | **28.9%** | **88.5%** |
+
+Per category, (b) model only:
+
+| Category | Precision | Recall | Rows |
+|---|---|---|---|
+| Education | 0.0% | 0.0% | 30 |
+| Entertainment | 17.3% | 30.0% | 30 |
+| Food | 32.7% | 80.0% | 60 |
+| Groceries | 44.7% | 75.6% | 45 |
+| Health | 0.0% | 0.0% | 30 |
+| Housing | n/a (never predicted) | 0.0% | 30 |
+| Other | 50.0% | 3.3% | 30 |
+| Shopping | 0.0% | 0.0% | 30 |
+| Transport | 0.0% | 0.0% | 45 |
+| Utilities | 20.0% | 3.3% | 30 |
+
+Per category, (c) shipped pipeline (for (a) see the AC14 table above):
+
+| Category | Precision | Recall | Rows |
+|---|---|---|---|
+| Education | n/a (never predicted) | 0.0% | 30 |
+| Entertainment | n/a (never predicted) | 0.0% | 30 |
+| Food | 100.0% | 36.7% | 60 |
+| Groceries | 100.0% | 66.7% | 45 |
+| Health | n/a (never predicted) | 0.0% | 30 |
+| Housing | 100.0% | 90.0% | 30 |
+| Other | 11.7% | 100.0% | 30 |
+| Shopping | 0.0% | 0.0% | 30 |
+| Transport | 100.0% | 28.9% | 45 |
+| Utilities | n/a (never predicted) | 0.0% | 30 |
+
+Confusion matrices (rows = actual, columns = predicted; column names shortened to 5 letters).
+
+(a) rules only:
+
+| actual / predicted | Educa | Enter | Food | Groce | Healt | Housi | Other | Shopp | Trans | Utili |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Education | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 12 | 0 | 0 |
+| Entertainment | 0 | 0 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 |
+| Food | 0 | 0 | 0 | 0 | 0 | 0 | 60 | 0 | 0 | 0 |
+| Groceries | 0 | 0 | 0 | 29 | 0 | 0 | 16 | 0 | 0 | 0 |
+| Health | 0 | 0 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 |
+| Housing | 0 | 0 | 0 | 0 | 0 | 27 | 3 | 0 | 0 | 0 |
+| Other | 0 | 0 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 |
+| Shopping | 0 | 0 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 |
+| Transport | 0 | 0 | 0 | 0 | 0 | 0 | 32 | 0 | 13 | 0 |
+| Utilities | 0 | 0 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 |
+
+(b) model only:
+
+| actual / predicted | Educa | Enter | Food | Groce | Healt | Housi | Other | Shopp | Trans | Utili |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Education | 0 | 0 | 4 | 6 | 0 | 0 | 0 | 20 | 0 | 0 |
+| Entertainment | 0 | 9 | 20 | 0 | 0 | 0 | 1 | 0 | 0 | 0 |
+| Food | 0 | 0 | 48 | 0 | 0 | 0 | 0 | 12 | 0 | 0 |
+| Groceries | 0 | 0 | 0 | 34 | 11 | 0 | 0 | 0 | 0 | 0 |
+| Health | 0 | 1 | 14 | 1 | 0 | 0 | 0 | 7 | 7 | 0 |
+| Housing | 0 | 13 | 4 | 13 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Other | 0 | 5 | 17 | 5 | 0 | 0 | 1 | 0 | 2 | 0 |
+| Shopping | 0 | 2 | 17 | 7 | 0 | 0 | 0 | 0 | 0 | 4 |
+| Transport | 10 | 14 | 17 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Utilities | 0 | 8 | 6 | 6 | 0 | 0 | 0 | 0 | 9 | 1 |
+
+(c) shipped pipeline:
+
+| actual / predicted | Educa | Enter | Food | Groce | Healt | Housi | Other | Shopp | Trans | Utili |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Education | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 12 | 0 | 0 |
+| Entertainment | 0 | 0 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 |
+| Food | 0 | 0 | 22 | 0 | 0 | 0 | 38 | 0 | 0 | 0 |
+| Groceries | 0 | 0 | 0 | 30 | 0 | 0 | 15 | 0 | 0 | 0 |
+| Health | 0 | 0 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 |
+| Housing | 0 | 0 | 0 | 0 | 0 | 27 | 3 | 0 | 0 | 0 |
+| Other | 0 | 0 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 |
+| Shopping | 0 | 0 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 |
+| Transport | 0 | 0 | 0 | 0 | 0 | 0 | 32 | 0 | 13 | 0 |
+| Utilities | 0 | 0 | 0 | 0 | 0 | 0 | 30 | 0 | 0 | 0 |
+
+**What this means.**
+- **The model on its own does not beat rules** (25.8% vs 27.5%). With 47 training merchants it
+  mostly learns merchant names and prefixes, not what kind of business a new name is: it calls
+  most unknown text Food or Groceries, the two biggest categories.
+- **In the shipped order it helps a little, with no new mistakes.** The model only sees the 279
+  hold-out rows no keyword matched, and answers for 23 of them (all above 0.30): 22 Food and
+  1 Groceries, all 23 right. Accuracy rises from 27.5% to 33.9%, coverage from 22.5% to 28.9%,
+  and the accuracy of auto-categorised rows from 85.2% to 88.5% (the 12 wrong auto rows are the
+  rules' own Education-as-Shopping mistakes). Because (c) beats (a), **the model is on by
+  default**: `import_csv` uses `importers.categorise_with_model` (rules, then the model).
+  Without the model file it falls back to rules only. On the November sample statement
+  (177 rows) 46 rows need review after the first import with the model, against 68 with rules
+  only; 22 rows are categorised by the model.
+- **Still far below the 85% target.** 237 of 360 hold-out rows still go to review. Corrections
+  turning into user rules (AC17) remain the main way a user's categories become right.
+- **The threshold is a rough cut.** On training CV the guesses at 0.30 and above were right
+  51% of the time; on the hold-out the model's own guesses at 0.30 and above were right 51 of 57
+  times (89.5%), and all 23 that reached the pipeline were right. With 47 and 24 merchants these
+  estimates are noisy; a few merchants more or less can move them a lot.
+- **Honest caveats.** The data is made up by one generator, so spellings follow the same
+  templates (`POS PURCHASE`, `DUITNOW QR`, `REF` numbers, a dropped vowel) in training and
+  hold-out; that flatters a character model, and real statements will be messier. While building
+  this I looked at hold-out scores for a few settings (C = 1 or 10; n-grams 2-4, 2-5, 3-5): all
+  gave 25-27% model-only. The shipped settings are scikit-learn's default C with the planned 2-5
+  range, not the best hold-out score, but the hold-out has now been seen, so treat 33.9% as an
+  optimistic estimate.
+- **Retraining:** see `docs/maintenance.md`. Re-run `scripts/evaluate_model.py` after every
+  retrain and update this section with the date.
 
 ## Duplicates (AC18, AC19)
 

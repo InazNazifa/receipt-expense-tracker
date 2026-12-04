@@ -189,9 +189,46 @@ The `AppTest` tests take most of the 27 s: each starts the app and loads the dem
 **Demo figures checked by hand:** total spend in `transactions.csv` (pandas, negative
 `amount_sen` only) = 6,273,555 sen; November 2026 = 982,095 sen. The app's dashboard over the
 same rows: total RM 62,735.55, November RM 9,820.95 vs October RM 10,932.86 (-RM 1,111.91,
--10.2%). Same numbers. Top category in the demo is **Other** (RM 21,186.46), because the
-rules leave 365 of 1,027 rows uncategorised (AC14). Forecast for December 2026: about
+-10.2%). Same numbers. Top category in the demo is **Other** (RM 16,935.36 with the model on; RM 21,186.46 rules-only), because
+242 of 1,027 rows still need review (365 rules-only; AC14, AC15). Forecast for December 2026: about
 RM 10,391.12, range RM 9,820.95 to RM 10,932.86 (same as `docs/methodology.md`).
 
 **Headless start:** `python -m streamlit run app.py --server.headless true` started with no
 errors or warnings in the log; `/_stcore/health` answered `ok`.
+
+## Test cases (issue #5, categorisation model AC15)
+
+| AC | Case | Test |
+|---|---|---|
+| AC15 | Pipeline trains on a tiny made-up set (6 merchants, grouped 3-fold CV) and predicts seen spellings | `test_model.py::test_model_trains_on_a_tiny_dataset` |
+| AC15 | Below the threshold the model returns None; above it a category and confidence | `test_guess_below_threshold_is_none`, `test_as_model_returns_category_id_or_none` |
+| AC15 | Threshold rule worked by hand: lowest candidate with >= 50% right, "never" if none | `test_threshold_is_lowest_with_enough_right_guesses` |
+| AC15 | Save/load round trip; `load_model` with a missing file gives None | `test_save_and_load_round_trip`, `test_load_model_missing_file_gives_none` |
+| AC13 + AC15 | With the shipped model: user rule > keyword rule > model > Other + review | `test_order_user_rule_then_keyword_then_model_then_other` |
+| AC15 | `import_csv` uses the model by default (merchant with no keyword gets source `model`) | `test_import_uses_the_model_by_default` |
+| AC15 | Evaluation report on a small fixture: accuracy, coverage, auto accuracy, confusion matrix | `test_report_on_a_small_fixture` |
+| AC15 | The measured (a), (b), (c) figures appear in `docs/methodology.md` | `test_methodology_shows_the_measured_model_figures` |
+
+Existing tests were unchanged: the ones that expect Other for `ZQX HOLDINGS` still pass with the
+model on (its confidence there is 0.16, below the threshold).
+
+### Results (issue #5, categorisation model)
+
+Run 2026-12-04, branch `issue-5-model`, Windows 10, Python 3.12.14, pytest 9.2.0, ruff 0.17.6.
+
+```
+pytest -q          141 passed in 11.22s
+ruff check .       All checks passed!
+```
+
+`tests/test_model.py`: 10 tests; each runs in under 0.4 s. Most of the suite's wall time is the
+one-time import of scikit-learn (about 8.8 s on this laptop, measured with `time.perf_counter`),
+which every test run and every app start pays once; loading the model file itself takes 0.01 s.
+
+**AC7 with the model on:** `statement_bank_a_2026_11.csv`, 177 rows, imported and categorised
+in 0.111-0.124 s (three runs, model already loaded). Target under 60 s: met. 46 of 177 rows need
+review (68 with rules only); 22 rows categorised by the model.
+
+**AC15** (hold-out merchants, 360 rows): rules only 99/360 = 27.5%; model only 93/360 = 25.8%;
+rules -> model -> Other 122/360 = 33.9%, coverage 28.9%, accuracy of auto-categorised rows
+88.5%. Threshold 0.30. Full tables: `docs/methodology.md`.

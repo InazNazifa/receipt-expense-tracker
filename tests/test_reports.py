@@ -5,6 +5,7 @@ import pandas as pd
 import pytest
 
 from expenses import db, export, reports
+from expenses.categorise import categorise_transaction
 from expenses.forecast import Forecast
 from expenses.importers import import_csv
 
@@ -24,7 +25,8 @@ ROWS = [
 def conn():
     connection = db.connect(":memory:")
     data = ("Date,Description,Amount\n" + "\n".join(ROWS) + "\n").encode()
-    import_csv(connection, "small.csv", data)
+    # Rules only, so "Kedai Misteri" stays in Other whatever the model guesses.
+    import_csv(connection, "small.csv", data, categorise=categorise_transaction)
     yield connection
     connection.close()
 

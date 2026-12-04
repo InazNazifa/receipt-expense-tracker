@@ -1,7 +1,7 @@
 # Controls
 
-Status: issues #1 (CSV import), #2 (categorise, corrections, duplicates) and #3 + #4 (the
-app: export escaping, delete-all, demo mode, budgets input, no network calls).
+Status: issues #1 (CSV import), #2 (categorise, corrections, duplicates), #5 (model) and
+#3 + #4 (the app: export escaping, delete-all, demo mode, budgets input, no network calls).
 
 ## Input checks: uploaded CSV (AC1, AC6)
 
@@ -70,6 +70,17 @@ never reaches the database. Example: `CARD 4111111111111111 PAYMENT` becomes
 | Correction is atomic | the row update and the user rule are one database transaction |
 | Rule text is data | patterns are matched with `re.escape`, so a merchant containing `.*` or `(` cannot act as a regular expression; stored with placeholders |
 | Fair accuracy figure | keywords chosen from training merchants only; a test checks no keyword is a hold-out merchant name; the real figure is published (AC14, `docs/methodology.md`) |
+
+## Categorisation model (AC15, issue #5)
+
+| Control | How |
+|---|---|
+| Only the repo's own model file is loaded | `model.load_model()` reads the fixed path `models/categoriser.joblib`, committed with the code. joblib uses pickle, and unpickling can run code, so nothing user-supplied (uploads, URLs, paths from the screen) is ever passed to `joblib.load`. There is no screen to upload or replace a model. |
+| Missing model file does not break imports | `load_model()` returns None and categorisation is rules only |
+| Model cannot override the user or the rules | it runs only when no user rule and no keyword matched (AC13 order, tested) |
+| Low-confidence guesses go to review | below the 0.30 threshold the model returns None: Other + `needs_review` |
+| Fair evaluation | trained and threshold chosen on training merchants only (grouped CV); scored once on hold-out merchants; real numbers and caveats published in `docs/methodology.md` |
+| Reproducible model | `scripts/train.py` is deterministic (fixed `random_state`); retraining steps in `docs/maintenance.md` |
 
 ## Duplicates (issue #2)
 
