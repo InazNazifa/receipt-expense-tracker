@@ -384,11 +384,18 @@ def page_dashboard(all_rows: pd.DataFrame, shown: pd.DataFrame) -> None:
     top.metric("Top category (excl. Other)", s.top_category or "None",
                reports.format_rm(s.top_category_spend_sen) if s.top_category else None,
                delta_color="off")
+    review = int(shown["needs_review"].sum())
+    if review:
+        st.warning(f"{review} transactions need review (category \"Other\"). Categorise them on "
+                   "the Transactions page first: the same merchants are then right on every "
+                   "later import, and the figures below become more reliable.")
 
     st.subheader("Monthly trend")
     trend = reports.monthly_trend(shown)
     bar_chart(trend, "month", "Bar chart of spend per month")
     money_table(trend, {"month": "Month", "label": "Spend"})
+    st.caption("Rising several months in a row? Review fixed costs (rent, bills, "
+               "subscriptions), not just one month's treats.")
 
     left, right = st.columns(2)
     with left:
@@ -403,15 +410,19 @@ def page_dashboard(all_rows: pd.DataFrame, shown: pd.DataFrame) -> None:
                   horizontal=True)
         money_table(merchants, {"merchant": "Merchant", "label": "Spend",
                                 "transactions": "Transactions"})
+        st.caption("The first places to renegotiate, switch or cancel.")
 
     st.subheader("Next month forecast")
     st.write(reports.forecast_text(forecast_from_transactions(shown, date.today())))
+    st.caption("Before committing to a new monthly cost, check it fits under the high end.")
 
     unusual = shown[shown["unusual"]]
     st.subheader(f"Unusual spending ({len(unusual)})")
     if unusual.empty:
         st.caption("Nothing unusual in the rows shown.")
     else:
+        st.caption("Check each one: a mistake or a charge you don't recognise, dispute it with "
+                   "the bank; a genuine one-off, ignore it.")
         st.dataframe(pd.DataFrame({"date": unusual["txn_date"], "merchant": unusual["merchant"],
                                    "reason": unusual["unusual_reason"]}), hide_index=True)
 

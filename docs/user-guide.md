@@ -77,7 +77,8 @@ your mind, just do not type the word.
 - **Monthly trend**, **By category** and **Top 5 merchants**: every bar shows its amount, and
   **Show as a table** lists the same figures.
 - **Next month forecast**: with at least 3 full months of data, the average of the last 3
-  months and a likely range. With less data it says "Not enough data". It is a rough guide.
+  months and a range (for the 3-month average: the lowest to highest of those 3 months; it is
+  not a probability). Check a new monthly cost fits under the high end. With less data it says "Not enough data". It is a rough guide.
 - **Unusual spending**: transactions far above the usual for their category, with the
   reason.
 

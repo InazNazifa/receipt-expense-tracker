@@ -135,6 +135,10 @@ def test_forecast_text():  # AC22
     text = reports.forecast_text(Forecast(message="Baseline.", method="baseline", point_sen=10000,
                                           low_sen=9000, high_sen=11000, months_used=3))
     assert "RM 100.00" in text and "RM 90.00 to RM 110.00" in text
+    assert "lowest to highest of the last 3 months" in text  # not a probability interval
+    ses = reports.forecast_text(Forecast(message="SES.", method="ses", point_sen=10000,
+                                         low_sen=9500, high_sen=10500, months_used=24))
+    assert "plus or minus its average past error" in ses
 
 
 def test_top_category_skips_other():

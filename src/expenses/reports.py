@@ -175,6 +175,11 @@ def forecast_text(result: Forecast) -> str:
     """The forecast in one sentence (AC22): no number unless there are 3+ full months."""
     if result.point_sen is None:
         return result.message
-    return (f"Next month: about {format_rm(result.point_sen)} (likely range "
+    # Say what the range is: it is not a probability interval.
+    if result.method == "ses":
+        range_kind = "range = forecast plus or minus its average past error"
+    else:
+        range_kind = "range = lowest to highest of the last 3 months"
+    return (f"Next month: about {format_rm(result.point_sen)} ({range_kind}: "
             f"{format_rm(result.low_sen)} to {format_rm(result.high_sen)}), from "
             f"{result.months_used} full months. {result.message}")
