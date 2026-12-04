@@ -1,27 +1,34 @@
 # Design
 
-Status: issues #1 (CSV import, database, sample data), #2 (categorise, corrections,
-duplicates), #5 (forecast, unusual spend, categorisation model), #3 + #4 (the Streamlit
-app), #6 (Power BI report) and #7 (receipt reading and confirm form). Later issues extend
-this page.
+Status: v1.0.0, all features built: issues #1 (CSV import, database, sample data), #2
+(categorise, corrections, duplicates), #3 + #4 (the Streamlit app), #5 (forecast, unusual
+spend, categorisation model), #6 (Power BI report), #7 (receipt reading and confirm form) and
+#8 (documentation).
 
 ## Architecture
 
 ```mermaid
 flowchart LR
   subgraph scripts
-    G[make_sample_data.py] --> S[(data/sample/*.csv)]
+    G[make_sample_data.py<br/>make_sample_receipts.py] --> S[(data/sample)]
+    TR[train.py] --> MF[(models/categoriser.joblib)]
   end
   subgraph src/expenses
     V[validate.py<br/>file checks, amount, date, masking]
-    I[importers.py<br/>read CSV, guess mapping, check rows]
+    I[importers.py<br/>read CSV, guess mapping, check rows,<br/>save confirmed receipt]
+    O[ocr.py + parser.py<br/>receipt text, merchant/date/total]
+    C[categorise.py<br/>user rule, keyword rule, model, Other]
+    M[model.py<br/>TF-IDF + logistic regression]
+    P[duplicates.py<br/>flag same date + amount + merchant]
     D[db.py<br/>all SQL, parameterised]
   end
-  U[Uploaded CSV bytes] --> I
+  U[Uploaded CSV] --> I
+  RC[Uploaded receipt] --> O -->|after the user confirms| I
   S --> I
   I --> V
-  I -->|categorise hook| C[categorise.py<br/>user rule, keyword rule, model, Other]
-  I --> P[duplicates.py<br/>flag same date + amount + merchant]
+  I --> C
+  MF --> M --> C
+  I --> P
   C --> D
   P --> D
   I --> D
@@ -29,7 +36,27 @@ flowchart LR
   D --> R[sql/reports.sql]
 ```
 
-## Screens (issues #3, #4)
+## Modules
+
+| Module | Job | Screen code? |
+|---|---|---|
+| `app.py` | Streamlit pages, widgets, messages; calls the modules below | yes, only here |
+| `validate.py` | File checks, amount and date parsing, card-number masking | no |
+| `importers.py` | CSV reading, column guessing, row checks, import; `save_confirmed_receipt`; `categorise_with_model` (the default categoriser) | no |
+| `categorise.py` | Category order (user rule, keyword rule, model, Other), corrections into user rules | no |
+| `model.py` | Train, threshold, save and load the categorisation model | no |
+| `duplicates.py` | Duplicate flags, keep/remove, earlier import of the same file | no |
+| `ocr.py` | Receipt upload checks, PDF text layer, image clean-up, Tesseract | no |
+| `parser.py` | Merchant, date and total from receipt text | no |
+| `reports.py` | Load, filter, dashboard figures, chart tables, flags in words | no |
+| `forecast.py` | Next-month forecast (baseline, SES) | no |
+| `unusual.py` | Unusual spend flag (median/MAD, Other skipped) | no |
+| `budgets.py` | Budget limits and status text | no |
+| `export.py` | CSV export with formula escaping | no |
+| `demo.py` | Demo or local database; loads the sample in demo mode | no |
+| `db.py` | Every SQL statement, through placeholders | no |
+
+## Screens (issues #3, #4, #7)
 
 ```mermaid
 flowchart LR
@@ -57,7 +84,7 @@ export all use (AC29).
 |---|---|---|
 | Upload | "Use sample files only" notice (demo); sample file or own CSV (5 MB); masked preview of the first 10 lines; five column selectboxes pre-filled by `guess_mapping`; "already imported" warning with a confirm box (AC19); Import; result with rejected rows (masked); import log. Below it, **Upload a receipt** (issue #7): sample receipt or own jpg/png/pdf, Read receipt, then a form pre-filled with merchant, date, total (blank where not found) and the read text in an expander; Confirm and save / Cancel. Only the parsed draft is kept in `session_state`; after Confirm or Cancel it is deleted and the uploader gets a new key, so the bytes are dropped too (AC10) | `read_upload`, `guess_mapping`, `find_previous_import`, `import_csv`, `db.fetch_import_log`; `ocr.extract_text`, `parser.parse_receipt`, `importers.save_confirmed_receipt` |
 | Transactions | Filtered table with flags in words (possible duplicate, needs review, unusual: reason); category column editable; CSV export of the rows shown; keep/remove for flagged duplicates; "Delete all my data" after typing DELETE | `reports.transactions_table`, `correct_category`, `export.to_csv_bytes`, `keep_duplicate`, `remove_duplicate`, `db.delete_all` |
-| Dashboard | Total spend for the filtered period; latest month vs the month before (RM and %); top category; monthly trend, category breakdown and top 5 merchants as one-colour bars with the RM value on every bar plus a "Show as a table" expander; forecast sentence; unusual rows | `reports.summarise`, `monthly_trend`, `category_breakdown`, `top_merchants`, `forecast_from_transactions`, `forecast_text` |
+| Dashboard | Total spend for the filtered period; latest month vs the month before (RM and %); top category (excluding Other, unless nothing else has spend); monthly trend, category breakdown and top 5 merchants as one-colour bars with the RM value on every bar plus a "Show as a table" expander; forecast sentence; unusual rows | `reports.summarise`, `monthly_trend`, `category_breakdown`, `top_merchants`, `forecast_from_transactions`, `forecast_text` |
 | Budgets | Month picker; form to set a limit in RM per category; per budget a progress bar with "Spent RM x of RM y, RM z left (n% used)" and an "Over budget by RM x.xx" error when strictly over | `budgets.parse_limit_rm`, `set_budget`, `budget_status` |
 | About | What it does, privacy notice, limitations, AI-assistance note | none |
 
@@ -136,7 +163,7 @@ API for the screen:
 | Debit/credit amount = credit minus debit, empty treated as zero | Some banks write `0.00` in the unused column. |
 | Masking runs before the row becomes a Transaction | Nothing unmasked ever reaches the database (AC31). Separators in `4111 1111 ...` are kept. |
 | Merchant = cleaned description for CSV rows | Statements have no merchant column. Issue #2 matches rules against this text. |
-| `categorise` callback in `import_csv`, defaulting to `categorise.categorise_transaction` | Every imported row gets a category (AC12) without the screen having to remember; tests can pass their own function or None. |
+| `categorise` callback in `import_csv`, defaulting to `importers.categorise_with_model` (rules, then the model) | Every imported row gets a category (AC12) without the screen having to remember; tests can pass their own function or None. |
 | Rule decision is a pure function (`choose_category`) separate from the database | The importer and `scripts/evaluate_rules.py` use the same code, so the AC14 figure measures what the app does. |
 | Built-in keywords stored as `merchant_rules` rows (created_by `seed`) inserted by `sql/schema.sql` | One source of truth, visible as data; `INSERT OR IGNORE` keeps re-running the schema safe; `delete_all` keeps them. |
 | Rules match whole words, longest pattern first | Stops `rest` matching `interest` and `pasar` matching `pasaraya`; a specific phrase beats a single word. |
@@ -170,11 +197,12 @@ API for the screen:
 | Filters in the sidebar, applied once by `reports.filter_transactions` | One filter function, one filtered DataFrame for table, dashboard and export, so they cannot disagree (AC29). Budgets ignore the filters: a budget is for a whole month and category. |
 | Unusual flags computed on the full history, before filtering | A flag depends on earlier rows; filtering first would change flags with the date range. |
 | "Other" is never checked for unusual spend | It is the catch-all for unrecognised merchants, so it has no usual amount. Before this rule the demo flagged 56 rows, all in Other, all noise (`docs/methodology.md`). |
+| Top category leaves out "Other" (falls back to it only when no other category has spend) | Other is the catch-all for unrecognised merchants; with many rows still in review it was the "top category" in the demo, which tells the user nothing they can act on. |
 | Dashboard change = latest month in the rows shown vs the calendar month before it, also from the rows shown | Keeps every figure inside the same filter. If that month is outside the filter, the page says there is no previous month instead of guessing. |
 | Category correction in `st.data_editor`, keyed by a hash of the rows shown | Only the category column is editable. A new key whenever the rows change means an old edit can never be applied to a different row after a filter change or a correction. |
 | Delete-all needs the typed word DELETE | A second click is easy to make by accident; a typed word is not (AC30). |
 | Demo mode = in-memory SQLite per browser session; default when neither `DEMO_MODE` nor `EXPENSES_DB_PATH` is set | Visitor edits stay in the session, a new session starts from the sample, and a hosted copy with no settings never writes a visitor's data to disk (AC32). Locally, set `EXPENSES_DB_PATH` or `DEMO_MODE=0`. |
-| Demo data imported through the normal importer and categoriser, not inserted with the true labels | The demo then shows what the app really does, including rows left as Other for review that a visitor can correct. Inserting the generator's labels would make the categories look better than the rules are (AC14 hold-out accuracy is 27.5%). |
+| Demo data imported through the normal importer and categoriser, not inserted with the true labels | The demo then shows what the app really does, including rows left as Other for review that a visitor can correct. Inserting the generator's labels would make the categories look better than they are (hold-out accuracy 27.5% rules only, 33.9% with the model; AC14, AC15). |
 | `db.connect` uses `check_same_thread=False` | Streamlit reruns a session's script on different threads, one run at a time; the session keeps one connection. |
 | Export: UTF-8 with byte-order mark, `amount_rm` from `Decimal` | Excel shows Malay text correctly; the RM text reads back to exactly the same sen (AC25). |
 | `.streamlit/config.toml`: `maxUploadSize = 5`, `gatherUsageStats = false` | The uploader refuses big files before they reach Python (the importer checks again); no usage statistics leave the computer. |

@@ -2,9 +2,10 @@
 
 This guide walks through the app step by step. It runs in two ways:
 
-- **Demo** (the hosted link, or no settings locally): sample data is already loaded. Anything
-  you change lasts only until you close the tab. **Use the sample files only**, never a real
-  statement.
+- **Demo** (<https://receipt-expense-tracker-demo.streamlit.app>, or no settings locally):
+  sample data is already loaded. Anything you change lasts only until you close the tab.
+  **Use the sample files only**, never a real statement. If nobody has used the demo for
+  12 hours it is asleep: click the button to wake it and wait about a minute.
 - **Local** (your own computer): your data is kept in a file on your computer and stays
   there. See `docs/deployment.md` to set it up.
 
@@ -36,7 +37,7 @@ In the demo, the three sample statements are September to November from the same
 that is already loaded, so their rows are flagged as possible duplicates. That shows the
 duplicate check working.
 
-`[Screenshot: Upload page with column mapping]`
+![Upload page: sample file chosen, preview and column mapping](screenshots/upload.jpg)
 
 ## 2. Look at and correct your transactions (Transactions page)
 
@@ -44,7 +45,8 @@ duplicate check working.
    filters also apply to the Dashboard and the export.
 2. The **flags** column tells you in words what to check:
    - **possible duplicate**: same date, amount and merchant as another row;
-   - **needs review**: no rule recognised the merchant, so it was put in Other;
+   - **needs review**: neither the rules nor the model recognised the merchant, so it was
+     put in Other. Expect many of these at first; each one you correct is remembered;
    - **unusual**: far above your usual spending in that category, with the reason.
 3. To correct a category, click the category cell and choose the right one. The change is
    saved at once, and the app remembers it: the same merchant gets that category in later
@@ -55,7 +57,7 @@ duplicate check working.
    field. Amounts are given in RM and in sen. Text that a spreadsheet could run as a formula
    starts with `'` so it opens safely.
 
-`[Screenshot: Transactions table with flags]`
+![Transactions page: filtered table with the flags column and an editable category](screenshots/transactions.jpg)
 
 ### Delete all my data
 
@@ -76,7 +78,7 @@ your mind, just do not type the word.
 - **Unusual spending**: transactions far above the usual for their category, with the
   reason.
 
-`[Screenshot: Dashboard]`
+![Dashboard: total spend, change from last month, top category and monthly trend](screenshots/dashboard.jpg)
 
 ## 4. Set a budget (Budgets page)
 
@@ -90,7 +92,7 @@ your mind, just do not type the word.
 
 The sidebar filters do not apply here: a budget always covers the whole month.
 
-`[Screenshot: Budgets page with one budget over]`
+![Budgets page: progress bars with spent, left and percent, one over budget](screenshots/budgets.jpg)
 
 ## 5. About page
 
@@ -116,4 +118,4 @@ built.
 The receipt file itself is never kept, on disk or in the database; only the four confirmed
 values are saved. Handwritten receipts are not supported.
 
-`[Screenshot: receipt confirm form]`
+![Receipt confirm form pre-filled with merchant, date and total](screenshots/receipt-confirm.jpg)

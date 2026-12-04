@@ -13,16 +13,16 @@ One row per money movement.
 | Column | Type | Meaning | Allowed values | Source |
 |---|---|---|---|---|
 | id | INTEGER PK | Row id | auto | database |
-| txn_date | TEXT, not null | Date of the transaction | ISO date | CSV date column, read day-first (`DD/MM/YYYY`, `YYYY-MM-DD`, `DD-Mon-YYYY`) |
-| merchant | TEXT, not null | Who was paid | any text; 12+ digit runs masked | CSV import: same as the cleaned description (statements have no merchant column) |
-| description | TEXT, not null | Statement text | any text; whitespace collapsed; 12+ digit runs masked to last 4 | CSV description column |
+| txn_date | TEXT, not null | Date of the transaction | ISO date | CSV date column, read day-first (`DD/MM/YYYY`, `YYYY-MM-DD`, `DD-Mon-YYYY`); receipt: the confirmed date |
+| merchant | TEXT, not null | Who was paid | any text; 12+ digit runs masked | CSV import: same as the cleaned description (statements have no merchant column); receipt: the confirmed merchant |
+| description | TEXT, not null | Statement text | any text; whitespace collapsed; 12+ digit runs masked to last 4 | CSV description column; receipt: same as merchant |
 | amount_sen | INTEGER, not null | Amount in sen | -9,999,999,999 to 9,999,999,999; negative = spending | CSV amount, or credit minus debit; receipt: minus the confirmed total |
-| category_id | INTEGER, FK categories | Category | 1-10 (empty only if imported with `categorise=None`) | `categorise.py`: user rule, keyword rule, else 10 Other; or the user's correction |
-| confidence | REAL | How sure the category is | 0 to 1 | user rule or correction 1.0; keyword rule 0.9; Other (nothing matched) 0.0; model graded (issue #5) |
+| category_id | INTEGER, FK categories | Category | 1-10 (empty only if imported with `categorise=None`) | `categorise.py`: user rule, keyword rule, model (`model.py`, confidence 0.30 or more), else 10 Other; or the user's correction |
+| confidence | REAL | How sure the category is | 0 to 1 | user rule or correction 1.0; keyword rule 0.9; Other (nothing matched) 0.0; model: its top class probability (0.30 to 1) |
 | category_source | TEXT | What set the category | `rule` (built-in keyword, or the Other fallback), `model`, `user` (correction or the user's saved rule) | `categorise.py` |
-| needs_review | INTEGER | Category is a guess the user should check | 0, 1 (default 0) | 1 when nothing matched and the row became Other; cleared by a correction |
-| source | TEXT, not null | How the row came in | `csv`, `receipt`, `manual` | importer (`csv`), `save_confirmed_receipt` (`receipt`) |
-| file_hash | TEXT | SHA-256 of the file it came from | 64 hex chars, or empty | importer |
+| needs_review | INTEGER | Category is a guess the user should check | 0, 1 (default 0) | 1 when no rule matched and the model was not confident enough, so the row became Other; cleared by a correction |
+| source | TEXT, not null | How the row came in | `csv`, `receipt`, `manual` | importer (`csv`), `save_confirmed_receipt` (`receipt`); `manual` is allowed by the schema but no screen uses it in v1.0.0 |
+| file_hash | TEXT | SHA-256 of the file it came from | 64 hex chars, or empty | importer; empty for receipts (no file is kept) |
 | is_duplicate_flag | INTEGER | Same date, amount and merchant (trimmed, case-folded) as a saved row or an earlier row in the same file | 0, 1 (default 0) | `duplicates.flag_duplicates` on import; cleared by `keep_duplicate` |
 | created_at | TEXT, not null | When the row was saved (UTC) | `YYYY-MM-DD HH:MM:SS` | database default |
 
