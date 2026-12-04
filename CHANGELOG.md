@@ -1,6 +1,7 @@
 # Changelog
 
 ## [Unreleased]
+- Receipt reading, logic part (issue #7, AC8-AC11): `ocr.py` (upload checks with magic bytes, PDF text layer via pdfplumber, in-memory Pillow clean-up and Tesseract OCR for images and scanned PDFs), `parser.py` (total, date, merchant rules; blanks when not found), `importers.save_confirmed_receipt` (saves only after confirmation, source `receipt`, masked, categorised, duplicate-checked). 19 made-up sample receipts from `scripts/make_sample_receipts.py`; `scripts/evaluate_receipts.py`: date + total 16/16 clear (100%), 0/3 blurred, 0.35 s mean per receipt. Docs: methodology, controls, design, testing, sample README. The confirm form in `app.py` follows.
 - Repository scaffold, CI.
 - CSV statement import (issue #1): file and row checks, header guessing (amount or debit/credit), amounts as integer sen, day-first dates, card-number masking, import log. Full SQLite schema with the 10 categories. Seeded sample data generator and made-up sample files. Docs: data dictionary, design, controls, testing.
 - Forecast and unusual spend (issue #5, AC22-AC24): 3-month baseline with min-max range, exponential smoothing with 12+ months used only if it beats the baseline on held-back months, median/MAD unusual-spend flag with the reason in words. Docs: methodology (Forecast, Unusual spend).

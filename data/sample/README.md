@@ -22,6 +22,22 @@ Currency is MYR. Spending is negative, income positive.
 | `bad_rows.csv` | 13 | Rejection test: 6 good rows, 7 bad (2 bad dates, empty description, non-numeric, out of range, wrong column count, missing amount). |
 | `categorisation_labelled.csv` | 1,065 | Labelled set for measuring categorisation (AC14, AC15): `description, merchant, category, split`. |
 
+### Receipts (`receipts/`, AC11)
+
+19 made-up receipts drawn by `scripts/make_sample_receipts.py` (no randomness; the same files
+every run). Every merchant, address and phone number is invented; any match with a real
+business is accidental. Licence MIT.
+
+```
+python scripts/make_sample_receipts.py
+python scripts/evaluate_receipts.py    # accuracy and time, needs Tesseract
+```
+
+`labels.csv` holds the ground truth: `file`, `quality` (`clear` or `blurred`), `merchant`,
+`date` (ISO), `total_sen` (empty = the receipt has no total), `case` (what it tests). Formats:
+10 PNG, 3 JPG, 2 PDF with a text layer, 1 scanned (image-only) PDF, and 3 blurred
+low-contrast ones (2 PNG, 1 JPG).
+
 ## How the files fit together
 
 The three statements are September, October and November from the same generated history,

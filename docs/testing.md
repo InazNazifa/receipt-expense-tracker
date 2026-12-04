@@ -172,3 +172,37 @@ review (68 with rules only); 22 rows categorised by the model.
 **AC15** (hold-out merchants, 360 rows): rules only 99/360 = 27.5%; model only 93/360 = 25.8%;
 rules -> model -> Other 122/360 = 33.9%, coverage 28.9%, accuracy of auto-categorised rows
 88.5%. Threshold 0.30. Full tables: `docs/methodology.md`.
+
+## Test cases (issue #7, receipt reading, logic part)
+
+`tests/test_receipts.py` (39 tests):
+
+| AC | What is checked | Test |
+|---|---|---|
+| AC8 | `.png` and `.pdf` accepted; `.gif`, empty, over 5 MB, a renamed program (`MZ...`) as `.png`, a PNG named `.jpg`, a cut-off PNG and a fake PDF each give a message | `test_png_and_pdf_are_accepted`, `test_bad_uploads_give_a_message` |
+| AC8 | A PDF with a text layer is read by pdfplumber and OCR is never called | `test_pdf_text_layer_is_read_without_ocr` |
+| AC8 | OCR reads merchant, date and total of a clear sample PNG (skipped if Tesseract is missing) | `test_ocr_reads_a_clear_sample_receipt` |
+| AC9 | Subtotal, SST, cash and change ignored; JUMLAH vs JUMLAH KECIL, TUNAI, BAKI; GRAND TOTAL after rounding; amount on next line; no total -> None; `TOTAL ITEMS: 3` is not money | `test_total_*`, `test_jumlah_*`, `test_grand_total_*`, `test_no_total_word_gives_none` |
+| AC9 | First of two dates; seven date layouts read day first; impossible date skipped | `test_first_of_two_dates_is_used`, `test_date_formats`, `test_impossible_date_*` |
+| AC9 | Merchant skips TAX INVOICE and digit/symbol lines; nothing found -> all None | `test_merchant_*`, `test_nothing_found_*` |
+| AC9 | Blurred images: measured, not unit-tested (results below) | `scripts/evaluate_receipts.py` |
+| AC10 | Reading writes no file; reading and parsing save nothing | `test_extract_text_writes_nothing_to_disk`, `test_reading_and_parsing_alone_save_nothing` |
+| AC10 | Confirmed receipt saved once with source `receipt`, negative amount, a category; card number masked; same receipt twice is flagged; bad form values give a message and save nothing | `test_confirmed_receipt_*`, `test_saved_receipt_*`, `test_bad_confirm_form_values_*` |
+| AC11 | Labels cover subtotal vs total, no total, two dates, JUMLAH, blurred; all files exist; folder under 2 MB | `test_sample_labels_cover_the_required_cases` |
+
+The confirm form itself (Confirm and Cancel buttons) is wired into `app.py` in a later step and
+tested there.
+
+### Results (issue #7, logic part)
+
+Run 2026-12-04, branch `issue-7-ocr`, Windows 10, Python 3.12.14, pytest 9.2.0, ruff 0.17.6,
+Tesseract 5.5.3 (the OCR test ran, not skipped).
+
+```
+pytest -q          180 passed in 12.26s
+ruff check .       All checks passed!
+```
+
+**AC11** (`scripts/evaluate_receipts.py`): date + total correct on 16/16 clear receipts (100%,
+target 80%: met) and 0/3 blurred; time per receipt mean 0.35 s, max 0.64 s (target under 10 s:
+met). Full table and misses: `docs/methodology.md`.
