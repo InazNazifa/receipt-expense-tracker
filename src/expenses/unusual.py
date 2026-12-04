@@ -17,6 +17,9 @@ import pandas as pd
 MIN_PAST_ENTRIES = 10
 Z_THRESHOLD = 3.5
 MAD_ZERO_RATIO = 3.0
+# "Other" is the catch-all for rows no rule recognised: rent-sized and coffee-sized
+# payments mixed together, so it has no "usual" amount to compare with.
+SKIPPED_CATEGORIES = {"Other"}
 
 
 def rm(sen: float) -> str:
@@ -52,7 +55,8 @@ def flag_unusual(transactions: pd.DataFrame) -> pd.DataFrame:
 
     Needs `txn_date`, `amount_sen` and `category`. Each spending row is compared with the
     spending rows of the same category dated before it (earlier rows only, so a big
-    purchase cannot hide itself by raising its own median). Credits are never flagged.
+    purchase cannot hide itself by raising its own median). Credits and rows in
+    SKIPPED_CATEGORIES are never flagged.
     """
     out = transactions.copy()
     out["unusual"] = False
@@ -61,7 +65,7 @@ def flag_unusual(transactions: pd.DataFrame) -> pd.DataFrame:
     # Stable sort, so rows on the same date keep file order.
     for idx in out.sort_values("txn_date", kind="stable").index:
         amount, category = out.at[idx, "amount_sen"], out.at[idx, "category"]
-        if amount >= 0 or pd.isna(category):
+        if amount >= 0 or pd.isna(category) or category in SKIPPED_CATEGORIES:
             continue
         past = past_by_category.setdefault(category, [])
         reason = unusual_reason(-int(amount), past, category)

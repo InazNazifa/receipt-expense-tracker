@@ -56,7 +56,8 @@ user rule's category.
 
 ## budgets
 
-Monthly limit per category (used from issue #4).
+Monthly limit per category, set on the Budgets page (AC20). Demo mode adds four for the
+latest sample month (`demo.DEMO_BUDGETS_SEN`).
 
 | Column | Type | Meaning | Allowed values |
 |---|---|---|---|
@@ -91,6 +92,20 @@ See `data/sample/README.md`. `transactions.csv` columns: `txn_date` (ISO), `merc
 (clean name), `description` (statement text, masked), `amount_rm` (text, 2 decimals, signed),
 `amount_sen` (integer), `category` (true label). `categorisation_labelled.csv` columns:
 `description`, `merchant`, `category`, `split` (`train` or `holdout`, split by merchant).
+
+## Export file (Transactions page, AC25)
+
+`transactions.csv`, UTF-8 with a byte-order mark, one row per transaction shown after the
+filters, columns in this order:
+
+| Column | Meaning |
+|---|---|
+| id, txn_date, merchant, description, amount_sen, confidence, category_source, needs_review, source, is_duplicate_flag, file_hash, created_at | as in `transactions` above |
+| amount_rm | amount in RM as text with 2 decimals, signed (`-12.50`); made from `amount_sen` with `Decimal`, so it reads back to the same sen |
+| category | category name instead of `category_id` |
+
+`merchant` and `description` values starting with `=`, `+`, `-`, `@`, tab or carriage return
+have a `'` added in front (formula escaping, AC26); see `docs/controls.md`.
 
 ## Power BI tables (`powerbi/data/`, issue #6)
 

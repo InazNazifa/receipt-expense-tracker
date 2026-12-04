@@ -31,7 +31,9 @@ def connect(path: str | Path) -> sqlite3.Connection:
     """Open (or create) the database and make sure all tables exist. Use ':memory:' in tests."""
     if str(path) != ":memory:":
         Path(path).parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(path)
+    # Streamlit reruns a session's script on different threads, one run at a time, so the
+    # connection kept in the session must be usable from any thread.
+    conn = sqlite3.connect(path, check_same_thread=False)
     conn.row_factory = sqlite3.Row  # rows can be read by column name
     conn.execute("PRAGMA foreign_keys = ON")
     init_schema(conn)
@@ -84,6 +86,25 @@ def fetch_transactions(conn: sqlite3.Connection) -> list[sqlite3.Row]:
     return conn.execute("SELECT * FROM transactions ORDER BY txn_date, id").fetchall()
 
 
+def fetch_transactions_with_category(conn: sqlite3.Connection) -> list[sqlite3.Row]:
+    """Every transaction with its category name instead of the id, for the screens."""
+    return conn.execute(
+        """
+        SELECT t.id, t.txn_date, t.merchant, t.description, t.amount_sen,
+               COALESCE(c.name, 'Other') AS category, t.confidence, t.category_source,
+               t.needs_review, t.source, t.is_duplicate_flag, t.file_hash, t.created_at
+        FROM transactions AS t
+        LEFT JOIN categories AS c ON c.id = t.category_id
+        ORDER BY t.txn_date, t.id
+        """
+    ).fetchall()
+
+
+def latest_month(conn: sqlite3.Connection) -> str | None:
+    """'YYYY-MM' of the newest transaction, or None when there are none."""
+    return conn.execute("SELECT substr(MAX(txn_date), 1, 7) FROM transactions").fetchone()[0]
+
+
 def fetch_import_log(conn: sqlite3.Connection) -> list[sqlite3.Row]:
     return conn.execute("SELECT * FROM import_log ORDER BY id DESC").fetchall()
 
@@ -96,6 +117,30 @@ def delete_all(conn: sqlite3.Connection) -> None:
         conn.execute("DELETE FROM budgets")
         conn.execute("DELETE FROM import_log")
         conn.execute("DELETE FROM merchant_rules WHERE created_by = 'user'")
+
+
+def save_budget(conn: sqlite3.Connection, category_id: int, month: str, limit_sen: int) -> None:
+    """Set the limit for a category and month, replacing any earlier limit (AC20)."""
+    conn.execute(
+        """
+        INSERT INTO budgets (category_id, month, limit_sen) VALUES (?, ?, ?)
+        ON CONFLICT (category_id, month) DO UPDATE SET limit_sen = excluded.limit_sen
+        """,
+        (category_id, month, limit_sen),
+    )
+
+
+def fetch_budgets(conn: sqlite3.Connection, month: str) -> list[sqlite3.Row]:
+    """Budgets for one month ('YYYY-MM') with the category name, in category order."""
+    return conn.execute(
+        """
+        SELECT c.name AS category, b.limit_sen
+        FROM budgets AS b JOIN categories AS c ON c.id = b.category_id
+        WHERE b.month = ?
+        ORDER BY c.id
+        """,
+        (month,),
+    ).fetchall()
 
 
 def category_ids(conn: sqlite3.Connection) -> dict[str, int]:
