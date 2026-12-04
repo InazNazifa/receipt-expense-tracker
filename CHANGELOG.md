@@ -3,8 +3,6 @@
 ## [Unreleased]
 - Repository scaffold, CI.
 - CSV statement import (issue #1): file and row checks, header guessing (amount or debit/credit), amounts as integer sen, day-first dates, card-number masking, import log. Full SQLite schema with the 10 categories. Seeded sample data generator and made-up sample files. Docs: data dictionary, design, controls, testing.
-<<<<<<< HEAD
 - Forecast and unusual spend (issue #5, AC22-AC24): 3-month baseline with min-max range, exponential smoothing with 12+ months used only if it beats the baseline on held-back months, median/MAD unusual-spend flag with the reason in words. Docs: methodology (Forecast, Unusual spend).
-=======
 - Categorisation, corrections and duplicates (issue #2): user merchant rules, then 90 built-in keyword rules (seeded in `sql/schema.sql`), else Other with a review flag; a model slot for issue #5. `correct_category` saves a user rule used by later imports. Duplicate flagging on import, keep/remove of flagged rows, re-import detection by file hash. `scripts/evaluate_rules.py`: rules-only accuracy on hold-out merchants 27.5% (target 85% missed, published in `docs/methodology.md`). AC7 timing 0.06 s for 177 rows.
->>>>>>> origin/main
+- Categorisation model (issue #5, AC15): TF-IDF character n-grams + logistic regression between keyword rules and Other, threshold 0.30 chosen by merchant-grouped CV on training data, committed `models/categoriser.joblib`, `scripts/train.py` (deterministic) and `scripts/evaluate_model.py`. Hold-out merchants: rules only 27.5%, model only 25.8%, rules -> model -> Other 33.9% (coverage 28.9%, auto-categorised accuracy 88.5%), so the model is on by default in `import_csv`. Removed leftover merge-conflict markers in this file. Docs: methodology, design, controls, testing, new maintenance.

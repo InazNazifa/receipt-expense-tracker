@@ -4,7 +4,7 @@ user's correction into a rule for next time (AC16, AC17).
 Order (first match wins):
 1. the user's own merchant rule   -> confidence 1.0, source 'user'
 2. built-in keyword rule (seed)   -> confidence 0.9, source 'rule'
-3. model (issue #5, not built yet; the `model` argument is the slot for it)
+3. model, if one is passed (model.py, AC15)   -> its probability, source 'model'
 4. nothing matched                -> 'Other', confidence 0.0, source 'rule', needs review
 """
 
@@ -20,7 +20,7 @@ KEYWORD_RULE_CONFIDENCE = 0.9
 OTHER_CATEGORY_ID = 10  # fixed id in sql/schema.sql
 
 # A model takes the normalised merchant text and returns (category_id, confidence), or None
-# when it is not sure enough. Issue #5 supplies one; until then it is always None.
+# when it is not sure enough. model.load_model() supplies the shipped one (AC15).
 Model = Callable[[str], tuple[int, float] | None]
 
 
@@ -76,7 +76,7 @@ def choose_category(
     category_id = first_match(keyword_rules, text)
     if category_id is not None:
         return Result(category_id, KEYWORD_RULE_CONFIDENCE, "rule", False)
-    if model is not None:  # issue #5 slots in here, between keyword rules and "Other"
+    if model is not None:  # the model's slot: after keyword rules, before "Other"
         guess = model(text)
         if guess is not None:
             return Result(guess[0], guess[1], "model", False)
