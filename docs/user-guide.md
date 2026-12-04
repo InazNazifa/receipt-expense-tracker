@@ -8,7 +8,8 @@ This guide walks through the app step by step. It runs in two ways:
 - **Local** (your own computer): your data is kept in a file on your computer and stays
   there. See `docs/deployment.md` to set it up.
 
-Pick a page in the left sidebar: Upload, Transactions, Dashboard, Budgets, About.
+Pick a page in the left sidebar: Upload (statements and receipts), Transactions, Dashboard,
+Budgets, About.
 
 ## 1. Import a bank statement (Upload page)
 
@@ -96,6 +97,23 @@ The sidebar filters do not apply here: a budget always covers the whole month.
 What the app does, how your data is kept private, what it cannot do yet, and how it was
 built.
 
-## Receipts
+## 6. Add a receipt (Upload page, lower half)
 
-Receipt photos and PDFs are not supported yet; they are planned for a later version.
+1. Under **Upload a receipt**, choose **Use a sample receipt** and pick one, or choose
+   **Upload my own receipt** and select a `.jpg`, `.png` or `.pdf` (5 MB at most). In the demo,
+   use the samples only.
+2. Click **Read receipt**. The app reads the text (directly from a PDF that has text, or by
+   OCR from a photo or scanned PDF). It takes about a second.
+3. Check the form: **Merchant**, **Date** and **Total (RM)** are filled in with what was read.
+   A blank field means it could not be found; fill it in. Correct anything read wrongly:
+   blurred photos are often misread. Open **Text read from the receipt** to see what the app
+   saw.
+4. Click **Confirm and save** to add the receipt as one spending row. The message shows the
+   category it was given; you can change it on the Transactions page like any row. If the same
+   date, amount and merchant are already saved, it is flagged as a possible duplicate.
+5. Or click **Cancel**: nothing is saved.
+
+The receipt file itself is never kept, on disk or in the database; only the four confirmed
+values are saved. Handwritten receipts are not supported.
+
+`[Screenshot: receipt confirm form]`

@@ -1,7 +1,7 @@
 # Methodology
 
 Sections: categorisation (issue #2), the categorisation model (AC15), forecast and unusual
-spend (issue #5). Receipt accuracy (issue #7) adds a section later.
+spend (issue #5), receipt reading (issue #7, AC9, AC11).
 
 ## Categorisation (AC12, AC13)
 
@@ -274,6 +274,69 @@ Importing and categorising the November sample statement (177 rows,
 `statement_bank_a_2026_11.csv`) into an in-memory database took **0.06 s** (three runs:
 0.060-0.062 s; Windows 10 laptop, Python 3.12.14). Target under 60 s: met.
 Test: `tests/test_categorise.py::test_sample_month_imported_and_categorised_in_under_60_seconds`.
+
+## Receipt reading (AC11)
+
+Code: `src/expenses/ocr.py` (file checks, text) and `src/expenses/parser.py` (fields).
+
+**Getting the text (AC8).** A PDF with at least 20 characters in its text layer is read
+directly with pdfplumber. Images, and PDFs without a text layer (scans), go through Tesseract 5
+with `--psm 4` (one column of text, which is how a receipt is laid out) after a light clean-up
+with Pillow: turn upright from the photo's rotation tag, grayscale, enlarge to about 1,500 px
+wide if smaller, sharpen, stretch the contrast (`autocontrast`, 1% cut-off). Tesseract does its
+own black/white thresholding, so no fixed threshold is applied (not tried against an
+alternative; the clear samples already score 100%). A scanned PDF page is rendered
+at 300 dpi in memory.
+
+**Finding the fields (AC9).**
+- *Total:* the last two-decimal amount on a line with TOTAL, GRAND TOTAL or JUMLAH (or on the
+  next line, when OCR splits it), skipping lines with SUBTOTAL, SUB TOTAL, JUMLAH KECIL, CASH,
+  TUNAI, CHANGE or BAKI. If several lines qualify (total before and after tax or rounding),
+  the largest is the amount paid. Whole numbers are never read as money, so `TOTAL ITEMS: 3`
+  gives no total.
+- *Date:* the first valid date in the text, read day first: `DD/MM/YYYY`, `DD-MM-YYYY`,
+  `DD.MM.YYYY`, the same with a 2-digit year (taken as 20YY), `YYYY-MM-DD`, `DD-Mon-YYYY`,
+  `DD Mon YYYY`. Each candidate goes through `validate.parse_date`, so an impossible date like
+  31/02 is skipped. A second date (return-by, exit time) is ignored.
+- *Merchant:* the first line with at least three letters that is mostly letters and is not a
+  header such as TAX INVOICE, OFFICIAL RECEIPT, CASH BILL or WELCOME.
+- Anything not found is `None` and the form field stays blank for the user.
+
+**Sample set.** 19 made-up receipts drawn by `scripts/make_sample_receipts.py`
+(`data/sample/receipts/`, ground truth in `labels.csv`): 10 PNG, 3 JPG, 2 PDFs with a text
+layer, 1 scanned PDF, all "clear"; and 3 "blurred" (Gaussian blur radius 1.5, 2.0 and 2.5,
+contrast cut to 45%). Cases: subtotal vs total, SST and rounding, JUMLAH, GRAND TOTAL, no total
+(the right answer is blank), two dates, header above the merchant, five date layouts, a
+thousands comma.
+
+**Result** (`python scripts/evaluate_receipts.py`, 2026-12-04, Windows 10 laptop, Python
+3.12.14, Tesseract 5.5.3; two runs gave the same accuracy):
+
+| Group | Receipts | merchant | date | total | date + total |
+|---|---|---|---|---|---|
+| clear | 16 | 16/16 = 100% | 16/16 = 100% | 16/16 = 100% | 16/16 = 100% |
+| blurred | 3 | 1/3 = 33% | 1/3 = 33% | 1/3 = 33% | 0/3 = 0% |
+| all | 19 | 17/19 = 89% | 17/19 = 89% | 17/19 = 89% | 16/19 = 84% |
+
+Time per receipt (text extraction and parsing): mean 0.35 s, max 0.64 s (the scanned PDF).
+Target under 10 s (NFR1): met. Target of at least 80% date + total on clear receipts: met
+(100%).
+
+Misses, all on blurred receipts:
+
+| File | Missed | Read as (merchant, date, total) |
+|---|---|---|
+| r17_restoran_blur.png (radius 1.5) | total | 'RESTORAN ANJUNG SELERA', 2026-11-24, None |
+| r18_kedai_runcit_blur.png (radius 2.0) | merchant, date | ') Jahan Varun, Baru Alcs Setar', 2026-11-26, 17.40 |
+| r19_farmasi_blur.jpg (radius 2.5) | merchant, date, total | '\| ASRAASE Aaa A an', None, None |
+
+**What this means.** The clear figure flatters the method: the receipts are drawn by a
+program with one clean font, straight lines and white paper, so OCR reads them almost
+perfectly. Real photos (creases, thermal-paper fade, angle, shadows) will be closer to the
+blurred rows. The blurred misses show the two kinds of failure: a blank field (r17 total, r19)
+the user simply fills in, and a confident wrong value (r18: the address taken as the merchant,
+25 read as 26 in the date). The second kind is why nothing is saved until the user has checked
+and confirmed the form (AC10, FR4).
 
 ## Forecast
 

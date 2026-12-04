@@ -1,7 +1,8 @@
 # Controls
 
-Status: issues #1 (CSV import), #2 (categorise, corrections, duplicates), #5 (model) and
-#3 + #4 (the app: export escaping, delete-all, demo mode, budgets input, no network calls).
+Status: issues #1 (CSV import), #2 (categorise, corrections, duplicates), #5 (model),
+#3 + #4 (the app: export escaping, delete-all, demo mode, budgets input, no network calls) and
+#7 (receipt upload and confirm form).
 
 ## Input checks: uploaded CSV (AC1, AC6)
 
@@ -22,6 +23,37 @@ not even a log row.
 
 The file content is only ever read as text and split into cells; nothing in it is executed,
 evaluated or used as SQL.
+
+## Input checks: uploaded receipt (AC8, AC10)
+
+Done in `ocr.check_receipt_upload`, which `ocr.extract_text` always calls first. Each failure
+raises `ValueError` with a plain message; nothing is saved.
+
+| Check | How | Message (example) |
+|---|---|---|
+| Type by name | suffix `.jpg`, `.jpeg`, `.png` or `.pdf` | `'x.gif' is not a .jpg, .png or .pdf file.` |
+| Size | 5 MB or less, same limit as CSV (`validate.MAX_FILE_BYTES`) | `The file is 6.2 MB. The limit is 5 MB.` |
+| Empty | zero bytes | `The file is empty.` |
+| Type by content (magic bytes) | PNG must start `89 50 4E 47 0D 0A 1A 0A`, JPG `FF D8 FF`, PDF `%PDF-`; a renamed program (`MZ...`) fails | `'x.png' is not really a .png file (its content does not match the name).` |
+| Damaged file | Pillow decodes every pixel (`Image.load`); pdfplumber opens the PDF; any error means damaged. Pillow's decompression-bomb guard is left on. | `The image could not be read. It may be damaged.` |
+| PDF pages | 1 to 5 pages, so the 10 s target holds | `The PDF has 12 pages. A receipt can have at most 5.` |
+| Tesseract missing | `$TESSERACT_CMD`, then PATH, then the default Windows folder | `Receipt reading is not available ... You can still add the expense by hand.` |
+
+**Nothing in an uploaded file is executed.** The bytes are only decoded as pixels (Pillow) or
+parsed as a PDF (pdfplumber/pdfium, which do not run PDF JavaScript). Tesseract receives the
+cleaned image, never the uploaded file. The parser treats the text as data and uses fixed
+regular expressions.
+
+**No image kept (AC10).** The file is handled as bytes in memory (`io.BytesIO`); no temporary
+file is written (tested: `test_extract_text_writes_nothing_to_disk`), the bytes are not passed
+to the database, and only the four confirmed values become a transaction.
+
+**Saved only after confirmation (AC10, FR4).** `extract_text` and `parse_receipt` never touch
+the database (tested). Only `importers.save_confirmed_receipt`, called when the user presses
+Confirm, saves; it re-checks the form values (merchant not empty, valid date, total above
+RM 0.00 and within the AC4 range), masks long digit runs (AC31), categorises and flags
+duplicates like a statement row, and inserts one row with `source = 'receipt'` in one
+transaction. Cancel = do not call it.
 
 ## Row checks (AC3, AC4)
 
@@ -92,7 +124,8 @@ never reaches the database. Example: `CARD 4111111111111111 PAYMENT` becomes
 
 ## Privacy and data
 
-- Sample data is made up by `scripts/make_sample_data.py` (MIT); see `data/sample/README.md`.
+- Sample data is made up by `scripts/make_sample_data.py` and `scripts/make_sample_receipts.py`
+  (MIT); see `data/sample/README.md`.
 - The database file (`*.db`) and `data/private/` are git-ignored.
 - `db.delete_all` empties transactions, budgets, import log and user rules; the screen is
   below.

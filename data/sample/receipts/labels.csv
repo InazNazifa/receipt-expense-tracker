@@ -1,0 +1,20 @@
+file,quality,merchant,date,total_sen,case
+r01_kedai_runcit.png,clear,KEDAI RUNCIT SRI MURNI,2026-11-03,4479,"subtotal vs total, SST"
+r02_restoran_selera.png,clear,RESTORAN SELERA KAMPUNG,2026-11-05,2010,"JUMLAH (Malay), DD.MM.YYYY"
+r03_farmasi_sihat.png,clear,FARMASI SIHAT SELALU,2026-11-07,4706,"TAX INVOICE header, DD-Mon-YYYY"
+r04_stesen_minyak.png,clear,STESEN MINYAK JAYA MAJU,2026-11-09,5000,DD/MM/YY
+r05_kedai_buku.png,clear,KEDAI BUKU ILMU,2026-11-11,2060,two dates (return-by date later)
+r06_kopitiam_slip.png,clear,KOPITIAM HAPPY CORNER,2026-11-12,,no total (order slip)
+r07_kedai_hardware.png,clear,PERKAKASAN TEGUH ENTERPRISE,2026-11-13,11520,GRAND TOTAL with rounding
+r08_bakeri_manis.png,clear,BAKERI MANIS MANJA,2026-11-14,1510,ISO date
+r09_dobi_bersih.png,clear,DOBI BERSIH WANGI,2026-11-15,1500,subtotal vs total
+r10_klinik_desa.png,clear,KLINIK DESA SEJAHTERA,2026-11-16,5700,OFFICIAL RECEIPT header
+r11_pasar_mini.jpg,clear,PASAR MINI SEGAR,2026-11-17,3095,"JPG, SST, cash and change"
+r12_mee_goreng.jpg,clear,GERAI MEE GORENG PAK ALI,2026-11-18,900,"JPG, JUMLAH"
+r13_elektronik.jpg,clear,ELEKTRONIK MEGA GADGET,2026-11-19,141828,"JPG, thousands comma"
+r14_kedai_cermin_mata.pdf,clear,KEDAI CERMIN MATA TERANG,2026-11-20,4240,PDF text layer
+r15_parking.pdf,clear,PARKIR BANDAR CERIA,2026-11-21,2400,"PDF text layer, two dates"
+r16_kedai_kain_scan.pdf,clear,KEDAI KAIN INDAH SUTERA,2026-11-23,5150,"scanned PDF (image only, OCR)"
+r17_restoran_blur.png,blurred,RESTORAN ANJUNG SELERA,2026-11-24,4028,"blurred, low contrast (radius 1.5)"
+r18_kedai_runcit_blur.png,blurred,KEDAI RUNCIT AMAN DAMAI,2026-11-25,1740,"blurred, low contrast (radius 2.0)"
+r19_farmasi_blur.jpg,blurred,FARMASI CAHAYA RIA,2026-11-26,2130,"blurred, low contrast JPG (radius 2.5)"

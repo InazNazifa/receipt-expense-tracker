@@ -1,5 +1,6 @@
 """Statement CSV import: read the file, guess which column is which, check every row,
-mask card numbers, save the good rows and write the import log."""
+mask card numbers, save the good rows and write the import log. Also saves a receipt
+after the user has confirmed it (AC10)."""
 
 import csv
 import hashlib
@@ -14,7 +15,13 @@ from expenses import db
 from expenses.categorise import categorise_transaction
 from expenses.duplicates import flag_duplicates
 from expenses.model import load_model
-from expenses.validate import check_upload, mask_long_numbers, parse_amount, parse_date
+from expenses.validate import (
+    MAX_AMOUNT_SEN,
+    check_upload,
+    mask_long_numbers,
+    parse_amount,
+    parse_date,
+)
 
 # Header names we recognise, after lower-casing and removing spaces and punctuation.
 # Malay headers (tarikh, keterangan, jumlah) are included because local banks use them.
@@ -252,3 +259,45 @@ def import_csv(
         result.log_id = db.insert_import_log(conn, file_name, result.file_hash, result.rows_ok,
                                              result.rows_rejected, summarise_reasons(rejected))
     return result
+
+
+def save_confirmed_receipt(
+    conn: sqlite3.Connection,
+    merchant: str,
+    txn_date: str,
+    total_sen: int,
+    categorise: Callable[[sqlite3.Connection, db.Transaction], db.Transaction] | None = (
+        categorise_with_model
+    ),
+) -> db.Transaction:
+    """Save one receipt the user has confirmed on the form (AC10). The screen calls this
+    only when the user presses Confirm; reading a receipt never saves anything by itself.
+
+    Takes the values from the form, not the parser's guesses: merchant text, an ISO date
+    (YYYY-MM-DD, or a datetime.date) and the total paid in sen (positive). Raises
+    ValueError with a message if a value is missing or wrong. The receipt is saved as
+    spending (negative amount) with source 'receipt', categorised and checked for
+    duplicates like a statement row. The image itself is never passed in or stored."""
+    merchant = " ".join(mask_long_numbers(merchant or "").split())
+    if not merchant:
+        raise ValueError("Please enter the merchant.")
+    if not txn_date:
+        raise ValueError("Please enter the date.")
+    try:
+        iso_date = parse_date(str(txn_date))
+    except ValueError:
+        raise ValueError("The date is not valid. Use YYYY-MM-DD.") from None
+    if isinstance(total_sen, bool) or not isinstance(total_sen, int):
+        # ValueError, not TypeError: the screen shows every ValueError message to the user.
+        raise ValueError("Please enter the total.")  # noqa: TRY004
+    if not 0 < total_sen <= MAX_AMOUNT_SEN:
+        raise ValueError("The total must be more than RM 0.00 and at most RM 99,999,999.99.")
+
+    txn = db.Transaction(txn_date=iso_date, merchant=merchant, description=merchant,
+                         amount_sen=-total_sen, source="receipt")
+    if categorise is not None:
+        txn = categorise(conn, txn)
+    flag_duplicates(conn, [txn])
+    with conn:
+        db.insert_transactions(conn, [txn])
+    return txn

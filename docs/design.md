@@ -2,7 +2,8 @@
 
 Status: issues #1 (CSV import, database, sample data), #2 (categorise, corrections,
 duplicates), #5 (forecast, unusual spend, categorisation model), #3 + #4 (the Streamlit
-app) and #6 (Power BI report). Later issues extend this page.
+app), #6 (Power BI report) and #7 (receipt reading and confirm form). Later issues extend
+this page.
 
 ## Architecture
 
@@ -54,7 +55,7 @@ export all use (AC29).
 
 | Page | What it shows | Calls |
 |---|---|---|
-| Upload | "Use sample files only" notice (demo); sample file or own CSV (5 MB); masked preview of the first 10 lines; five column selectboxes pre-filled by `guess_mapping`; "already imported" warning with a confirm box (AC19); Import; result with rejected rows (masked); import log; note that receipt upload comes later | `read_upload`, `guess_mapping`, `find_previous_import`, `import_csv`, `db.fetch_import_log` |
+| Upload | "Use sample files only" notice (demo); sample file or own CSV (5 MB); masked preview of the first 10 lines; five column selectboxes pre-filled by `guess_mapping`; "already imported" warning with a confirm box (AC19); Import; result with rejected rows (masked); import log. Below it, **Upload a receipt** (issue #7): sample receipt or own jpg/png/pdf, Read receipt, then a form pre-filled with merchant, date, total (blank where not found) and the read text in an expander; Confirm and save / Cancel. Only the parsed draft is kept in `session_state`; after Confirm or Cancel it is deleted and the uploader gets a new key, so the bytes are dropped too (AC10) | `read_upload`, `guess_mapping`, `find_previous_import`, `import_csv`, `db.fetch_import_log`; `ocr.extract_text`, `parser.parse_receipt`, `importers.save_confirmed_receipt` |
 | Transactions | Filtered table with flags in words (possible duplicate, needs review, unusual: reason); category column editable; CSV export of the rows shown; keep/remove for flagged duplicates; "Delete all my data" after typing DELETE | `reports.transactions_table`, `correct_category`, `export.to_csv_bytes`, `keep_duplicate`, `remove_duplicate`, `db.delete_all` |
 | Dashboard | Total spend for the filtered period; latest month vs the month before (RM and %); top category; monthly trend, category breakdown and top 5 merchants as one-colour bars with the RM value on every bar plus a "Show as a table" expander; forecast sentence; unusual rows | `reports.summarise`, `monthly_trend`, `category_breakdown`, `top_merchants`, `forecast_from_transactions`, `forecast_text` |
 | Budgets | Month picker; form to set a limit in RM per category; per budget a progress bar with "Spent RM x of RM y, RM z left (n% used)" and an "Over budget by RM x.xx" error when strictly over | `budgets.parse_limit_rm`, `set_budget`, `budget_status` |
@@ -91,6 +92,35 @@ flowchart TD
   Q --> W[one DB transaction:<br/>insert rows + import_log]
   J --> W
 ```
+
+## Data flow: reading a receipt (issue #7)
+
+```mermaid
+flowchart TD
+  A[file name + bytes] --> B{ocr.check_receipt_upload<br/>type, 5 MB, magic bytes, decodes?}
+  B -- no --> X[ValueError message<br/>nothing saved]
+  B -- PDF with text layer --> T[pdfplumber text]
+  B -- image or scanned PDF --> O[clean_image in memory<br/>grayscale, enlarge, sharpen, autocontrast] --> Q[Tesseract --psm 4]
+  T --> P[parser.parse_receipt<br/>ReceiptDraft: merchant, date, total, raw text]
+  Q --> P
+  P --> F[confirm form in app.py<br/>user checks and edits]
+  F -- Cancel --> N[nothing saved, bytes dropped]
+  F -- Confirm --> S[importers.save_confirmed_receipt<br/>validate, mask, categorise, flag duplicates]
+  S --> D[(transactions, source = receipt)]
+```
+
+Modules follow the plan: `ocr.py` (file checks, PDF text, image clean-up, Tesseract) and
+`parser.py` (regular expressions for total, date, merchant; no I/O, so it is tested with plain
+strings). Saving lives in `importers.py` next to `import_csv` because it reuses the same
+categorise and duplicate steps.
+
+API for the screen:
+
+| Call | Returns / raises |
+|---|---|
+| `ocr.extract_text(file_name, data)` | the receipt's text; `ValueError` with a user message for a bad file or missing Tesseract |
+| `parser.parse_receipt(text)` | `ReceiptDraft(merchant, txn_date, total_sen, raw_text)`, any field may be `None` |
+| `importers.save_confirmed_receipt(conn, merchant, txn_date, total_sen)` | the saved `db.Transaction`; `ValueError` with a user message for a bad form value |
 
 ## Decisions
 
@@ -129,6 +159,13 @@ flowchart TD
 | Forecast takes `today` as a parameter | The current partial month is excluded; tests fix the date. |
 | Unusual spend (issue #5): robust z = 0.6745 x (x - median) / MAD > 3.5 against earlier rows of the same category, 10+ entries; MAD = 0 falls back to 3x median | Median and MAD are not dragged by the outliers they are looking for; earlier rows only, so a flag never changes later. |
 | `forecast.py` and `unusual.py` take a pandas DataFrame, not a DB connection | Pure functions, easy to test; the screen reads the rows and passes them in. |
+| Receipt fields not found are `None`, never guessed | A blank field is easy to spot on the form; a wrong guess may be confirmed without noticing. |
+| Total = largest amount on a TOTAL/GRAND TOTAL/JUMLAH line, after removing subtotal, cash and change lines | Total after tax or rounding is always at least the total before it; simpler than ordering rules. |
+| Receipt date reuses `validate.parse_date` after rewriting the match to `DD/MM/YYYY` | One date checker for statements and receipts; impossible dates are rejected the same way. |
+| OCR clean-up is grayscale, enlarge, sharpen, autocontrast; no fixed threshold | Tesseract already thresholds internally (Otsu), so a fixed threshold was not added; clear samples score 100% without it. Revisit if real photos need it. |
+| Receipt saved through `save_confirmed_receipt` with the form's values, not the draft | The user's corrections are what gets saved; the parser's guess is only a pre-fill (AC10). |
+| Receipt stored as spending (negative `amount_sen`), `file_hash` empty | Receipts are purchases; no file is kept, so there is nothing to hash against (AC10). |
+| Sample receipts drawn with Pillow's built-in font | Same letters on Windows and the Ubuntu CI, no font file in the repo. |
 | Pages chosen with a sidebar radio, not `st.navigation` | Simplest to read, and `AppTest` can switch pages by setting the radio. |
 | Filters in the sidebar, applied once by `reports.filter_transactions` | One filter function, one filtered DataFrame for table, dashboard and export, so they cannot disagree (AC29). Budgets ignore the filters: a budget is for a whole month and category. |
 | Unusual flags computed on the full history, before filtering | A flag depends on earlier rows; filtering first would change flags with the date range. |

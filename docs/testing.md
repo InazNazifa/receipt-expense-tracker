@@ -233,6 +233,60 @@ review (68 with rules only); 22 rows categorised by the model.
 rules -> model -> Other 122/360 = 33.9%, coverage 28.9%, accuracy of auto-categorised rows
 88.5%. Threshold 0.30. Full tables: `docs/methodology.md`.
 
+## Test cases (issue #7, receipt reading, logic part)
+
+`tests/test_receipts.py` (39 tests):
+
+| AC | What is checked | Test |
+|---|---|---|
+| AC8 | `.png` and `.pdf` accepted; `.gif`, empty, over 5 MB, a renamed program (`MZ...`) as `.png`, a PNG named `.jpg`, a cut-off PNG and a fake PDF each give a message | `test_png_and_pdf_are_accepted`, `test_bad_uploads_give_a_message` |
+| AC8 | A PDF with a text layer is read by pdfplumber and OCR is never called | `test_pdf_text_layer_is_read_without_ocr` |
+| AC8 | OCR reads merchant, date and total of a clear sample PNG (skipped if Tesseract is missing) | `test_ocr_reads_a_clear_sample_receipt` |
+| AC9 | Subtotal, SST, cash and change ignored; JUMLAH vs JUMLAH KECIL, TUNAI, BAKI; GRAND TOTAL after rounding; amount on next line; no total -> None; `TOTAL ITEMS: 3` is not money | `test_total_*`, `test_jumlah_*`, `test_grand_total_*`, `test_no_total_word_gives_none` |
+| AC9 | First of two dates; seven date layouts read day first; impossible date skipped | `test_first_of_two_dates_is_used`, `test_date_formats`, `test_impossible_date_*` |
+| AC9 | Merchant skips TAX INVOICE and digit/symbol lines; nothing found -> all None | `test_merchant_*`, `test_nothing_found_*` |
+| AC9 | Blurred images: measured, not unit-tested (results below) | `scripts/evaluate_receipts.py` |
+| AC10 | Reading writes no file; reading and parsing save nothing | `test_extract_text_writes_nothing_to_disk`, `test_reading_and_parsing_alone_save_nothing` |
+| AC10 | Confirmed receipt saved once with source `receipt`, negative amount, a category; card number masked; same receipt twice is flagged; bad form values give a message and save nothing | `test_confirmed_receipt_*`, `test_saved_receipt_*`, `test_bad_confirm_form_values_*` |
+| AC11 | Labels cover subtotal vs total, no total, two dates, JUMLAH, blurred; all files exist; folder under 2 MB | `test_sample_labels_cover_the_required_cases` |
+
+The confirm form in `app.py` is tested with Streamlit's `AppTest` in `tests/test_app.py`
+(demo mode; the four OCR tests are skipped if Tesseract is missing):
+
+| AC | What is checked | Test |
+|---|---|---|
+| AC8 | The Upload page offers the sample receipts | `test_upload_page_offers_sample_receipts` |
+| AC8, AC9 | Reading `r01_kedai_runcit.png` pre-fills Merchant `KEDAI RUNCIT SRI MURNI`, Date 2026-11-03, Total `44.79` | `test_sample_receipt_prefills_the_form` |
+| AC10 | Cancel: row count unchanged, draft removed from `session_state`, "Nothing was saved" shown | `test_cancel_saves_nothing_and_forgets_the_draft` |
+| AC10 | Confirm and save: exactly one new row, `source = 'receipt'`, amount -4479 sen, draft removed, message names the category | `test_confirm_saves_one_receipt_row` |
+| AC9, AC10 | Receipt with no total: Total field blank; confirming without filling it shows "Please enter the total." and saves nothing | `test_confirm_with_a_blank_total_shows_an_error_and_saves_nothing` |
+
+### Results (issue #7, logic part)
+
+Run 2026-12-04, branch `issue-7-ocr`, Windows 10, Python 3.12.14, pytest 9.2.0, ruff 0.17.6,
+Tesseract 5.5.3 (the OCR test ran, not skipped).
+
+```
+pytest -q          180 passed in 12.26s
+ruff check .       All checks passed!
+```
+
+**AC11** (`scripts/evaluate_receipts.py`): date + total correct on 16/16 clear receipts (100%,
+target 80%: met) and 0/3 blurred; time per receipt mean 0.35 s, max 0.64 s (target under 10 s:
+met). Full table and misses: `docs/methodology.md`.
+
+### Results (issue #7, confirm form, after merging main)
+
+Run 2026-12-04, branch `issue-7-ocr` with `origin/main` merged, Windows 10, Python 3.12.14,
+pytest 9.2.0, ruff 0.17.6, Tesseract 5.5.3 (no test skipped).
+
+```
+pytest -q          246 passed in 41.36s
+ruff check .       All checks passed!
+```
+
+The four receipt `AppTest` tests take 1.6-2.1 s each (one OCR run plus app reruns).
+
 ## Test cases (issue #6, Power BI report AC34)
 
 | AC | Case | Test |
