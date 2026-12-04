@@ -1,0 +1,1066 @@
+description,merchant,category,split
+RESTORAN NASI KANDAR BISTARI,Restoran Nasi Kandar Bistari,Food,train
+POS PURCHASE RESTRAN NASI KANDAR BISTARI KUANTAN REF505643,Restoran Nasi Kandar Bistari,Food,train
+POS PURCHASE RESTORAN NASI KANDAR BISTARI KUALA LUMPUR,Restoran Nasi Kandar Bistari,Food,train
+Restoran Nasi Kandar,Restoran Nasi Kandar Bistari,Food,train
+Restoran Nasi Kandar Bistari Kuantan Ref989569,Restoran Nasi Kandar Bistari,Food,train
+REST NASI KANDAR BISTARI REF678782,Restoran Nasi Kandar Bistari,Food,train
+Fpx Payment Rest Nasi Kandar Bistari Kota Bharu,Restoran Nasi Kandar Bistari,Food,train
+Card Txn Rest Nas Kandar Bistari,Restoran Nasi Kandar Bistari,Food,train
+CARD TXN REST NASI KANDAR BISTARI IPOH REF658202,Restoran Nasi Kandar Bistari,Food,train
+RESTORAN NASI KANDAR BISTARI KUALA LUMPUR REF316105,Restoran Nasi Kandar Bistari,Food,train
+IBG RESTORAN NASI KANDAR BISTARI,Restoran Nasi Kandar Bistari,Food,train
+CARD TXN REST NASI KANDAR BIS,Restoran Nasi Kandar Bistari,Food,train
+Fpx Payment Rest Nasi Kandar Bistari Kuantan,Restoran Nasi Kandar Bistari,Food,train
+REST NASI KANDAR BISTARI,Restoran Nasi Kandar Bistari,Food,train
+DEBIT CARD REST NASI KANDAR BISTARI JOHOR BAHRU REF752681,Restoran Nasi Kandar Bistari,Food,train
+DUITNOW QR KOPITAM LIMA BINTANG,Kopitiam Lima Bintang,Food,holdout
+KOPITIAM LIMA BIN PETALING JAYA,Kopitiam Lima Bintang,Food,holdout
+KOPITIM LIMA BINTANG KUANTAN,Kopitiam Lima Bintang,Food,holdout
+KOPITIAM LIMA BINTANG,Kopitiam Lima Bintang,Food,holdout
+KOPITIAM LIMA BINTANG,Kopitiam Lima Bintang,Food,holdout
+KOPTIAM LIMA BINTANG JOHOR BAHRU,Kopitiam Lima Bintang,Food,holdout
+DUITNOW QR KOPITIAM LIMA BINTANG KUANTAN,Kopitiam Lima Bintang,Food,holdout
+FPX PAYMENT KOPITIAM LIMA BINTANG,Kopitiam Lima Bintang,Food,holdout
+Fpx Payment Kopitiam Lima Bintang Penang,Kopitiam Lima Bintang,Food,holdout
+DEBIT CARD KOPITIAM LIMA BINTANG,Kopitiam Lima Bintang,Food,holdout
+IBG KOPITIAM LIMA BINTANG PENANG,Kopitiam Lima Bintang,Food,holdout
+DUITNOW QR KOPITIAM LIMA BIN KOTA BHARU REF703636,Kopitiam Lima Bintang,Food,holdout
+Card Txn Kopitiam Lima Bintang,Kopitiam Lima Bintang,Food,holdout
+CARD TXN KOPITIAM LIMA BINTANG,Kopitiam Lima Bintang,Food,holdout
+IBG KOPITIAM LIM BINTANG REF759180,Kopitiam Lima Bintang,Food,holdout
+REST SELER KAMPUNG PETALING JAYA,Restoran Selera Kampung,Food,train
+POS PURCHASE REST SELERA KA JOHOR BAHRU,Restoran Selera Kampung,Food,train
+IBG REST SELERA KAMPUNG,Restoran Selera Kampung,Food,train
+FPX PAYMENT RESTORAN SELERA KAMPUNG,Restoran Selera Kampung,Food,train
+RESTORAN SELERA KAMPUNG PETALING JAYA REF181208,Restoran Selera Kampung,Food,train
+REST SELERA KAMPUNG,Restoran Selera Kampung,Food,train
+DEBIT CARD RESTORAN SELER KAMPUNG PETALING JAYA,Restoran Selera Kampung,Food,train
+REST SELERA KAMPNG,Restoran Selera Kampung,Food,train
+FPX PAYMENT RESTORAN SELERA KAMPUNG,Restoran Selera Kampung,Food,train
+Ibg Rst Selera Kampung Ipoh,Restoran Selera Kampung,Food,train
+RESTORAN SELERA KAMPUNG KUALA LUMPUR,Restoran Selera Kampung,Food,train
+POS PURCHASE REST SELERA KAMPUNG,Restoran Selera Kampung,Food,train
+IBG REST SELERA KAMPUNG,Restoran Selera Kampung,Food,train
+REST SELERA KAMPUNG,Restoran Selera Kampung,Food,train
+RESTORAN SELERA KAMPUNG,Restoran Selera Kampung,Food,train
+WRUNG MAK TEH,Warung Mak Teh,Food,holdout
+CARD TXN WARUNG MAK TEH IPOH,Warung Mak Teh,Food,holdout
+CARD TXN WARUNG MAK TEH,Warung Mak Teh,Food,holdout
+POS PURCHASE WARUNG MAK TEH SHAH ALAM,Warung Mak Teh,Food,holdout
+WARUNG MAK TEH REF962298,Warung Mak Teh,Food,holdout
+Warung Mak Th,Warung Mak Teh,Food,holdout
+FPX PAYMENT WARUNG MAK TH KUANTAN,Warung Mak Teh,Food,holdout
+WARUNG MAK TEH,Warung Mak Teh,Food,holdout
+Card Txn Warung Mak Teh Kuantan,Warung Mak Teh,Food,holdout
+IBG WARUNG MAK TEH,Warung Mak Teh,Food,holdout
+POS PURCHASE WARUNG MAK TEH,Warung Mak Teh,Food,holdout
+FPX PAYMENT WARUNG MAK TEH REF699113,Warung Mak Teh,Food,holdout
+DEBIT CARD WARUNG MAK TH,Warung Mak Teh,Food,holdout
+DUITNOW QR WARUNG MAK TEH,Warung Mak Teh,Food,holdout
+WARUNG MAK TEH,Warung Mak Teh,Food,holdout
+DUITNOW QR KEDAI MAKAN AH SENG IPOH,Kedai Makan Ah Seng,Food,train
+KEDAI MAKAN AH SENG KOTA BHARU,Kedai Makan Ah Seng,Food,train
+KEDAI MAKAN AH SENG REF467710,Kedai Makan Ah Seng,Food,train
+KDI MAKAN AH SENG REF536397,Kedai Makan Ah Seng,Food,train
+POS PURCHASE KEDAI MAKAN AH SNG,Kedai Makan Ah Seng,Food,train
+FPX PAYMENT KEDAI MAKAN AH S,Kedai Makan Ah Seng,Food,train
+DUITNOW QR KEDAI MAKAN AH SENG,Kedai Makan Ah Seng,Food,train
+KEDAI MAKAN AH SENG SHAH ALAM,Kedai Makan Ah Seng,Food,train
+KDI MAKAN AH SENG,Kedai Makan Ah Seng,Food,train
+DEBIT CARD KEDAI MAKAN AH SEN JOHOR BAHRU,Kedai Makan Ah Seng,Food,train
+Fpx Payment Kedai Makan Ah Seng Kuala Lumpur,Kedai Makan Ah Seng,Food,train
+KDI MAKN AH SENG,Kedai Makan Ah Seng,Food,train
+KEDAI MAKAN AH SENG KUALA LUMPUR REF326804,Kedai Makan Ah Seng,Food,train
+Kedai Makan Ah S Petaling Jaya,Kedai Makan Ah Seng,Food,train
+Fpx Payment Kedai Makan Ah Seng,Kedai Makan Ah Seng,Food,train
+BISTRO DAUN PISANG KUANTAN,Bistro Daun Pisang,Food,train
+BISTRO DAUN PISANG,Bistro Daun Pisang,Food,train
+DEBIT CARD BISTRO DAUN PISANG PETALING JAYA,Bistro Daun Pisang,Food,train
+BISTRO DAUN PISANG,Bistro Daun Pisang,Food,train
+FPX PAYMENT BISTRO DAUN PISANG,Bistro Daun Pisang,Food,train
+BISTRO DAUN PISANG REF386628,Bistro Daun Pisang,Food,train
+Fpx Payment Bistro Daun Pisang Shah Alam,Bistro Daun Pisang,Food,train
+BISTRO DAUN PISANG PETALING JAYA,Bistro Daun Pisang,Food,train
+Fpx Payment Bistro Daun Pisang Kuala Lumpur,Bistro Daun Pisang,Food,train
+BISTRO DAUN PISANG,Bistro Daun Pisang,Food,train
+BISTRO DAUN PISANG KOTA BHARU,Bistro Daun Pisang,Food,train
+Bistro Dun Pisang,Bistro Daun Pisang,Food,train
+BISTRO DAUN PISANG,Bistro Daun Pisang,Food,train
+Bistro Daun Pisang Ipoh,Bistro Daun Pisang,Food,train
+POS PURCHASE BISTRO DAUN PISANG,Bistro Daun Pisang,Food,train
+CAFE KOPI SUSU PAGI,Cafe Kopi Susu Pagi,Food,train
+Duitnow Qr Cafe Kopi Susu Pagi,Cafe Kopi Susu Pagi,Food,train
+CFE KOPI SUSU PAGI REF187582,Cafe Kopi Susu Pagi,Food,train
+CAFE KOP SUSU PAGI KUANTAN REF402051,Cafe Kopi Susu Pagi,Food,train
+DEBIT CARD CAFE KOPI SUSU PAGI,Cafe Kopi Susu Pagi,Food,train
+CAFE KOPI SUSU PAGI PETALING JAYA,Cafe Kopi Susu Pagi,Food,train
+CAFE KOPI SUSU PAGI,Cafe Kopi Susu Pagi,Food,train
+DUITNOW QR CAFE KOPI SUSU PAG,Cafe Kopi Susu Pagi,Food,train
+DUITNOW QR CAFE KOPI SUSU PAG KOTA BHARU REF401659,Cafe Kopi Susu Pagi,Food,train
+CAFE KOPI SUSU P REF307666,Cafe Kopi Susu Pagi,Food,train
+Card Txn Cafe Kopi Susu Pagi Petaling Jaya,Cafe Kopi Susu Pagi,Food,train
+DEBIT CARD CAFE KPI SUSU PAGI PETALING JAYA,Cafe Kopi Susu Pagi,Food,train
+CAFE KOPI SUSU PAGI PETALING JAYA,Cafe Kopi Susu Pagi,Food,train
+FPX PAYMENT CAFE KOPI SUSU PAGI,Cafe Kopi Susu Pagi,Food,train
+CARD TXN CAFE KOPI SUSU PAGI PENANG REF351821,Cafe Kopi Susu Pagi,Food,train
+MAMAK CORNER 24 JAM,Mamak Corner 24 Jam,Food,train
+CARD TXN MAMAK CORNER 2 REF231041,Mamak Corner 24 Jam,Food,train
+FPX PAYMENT MAMAK CRNER 24 JAM,Mamak Corner 24 Jam,Food,train
+MAMAK CORNER 24 JAM,Mamak Corner 24 Jam,Food,train
+Mamak Corner 24 Jam,Mamak Corner 24 Jam,Food,train
+MAMAK CORNER 24 JAM PENANG,Mamak Corner 24 Jam,Food,train
+MAMAK CORNER 24 JAM KUANTAN,Mamak Corner 24 Jam,Food,train
+MAMAK CORNR 24 JAM,Mamak Corner 24 Jam,Food,train
+MAMAK CORNER 2 SHAH ALAM,Mamak Corner 24 Jam,Food,train
+IBG MAMAK CORNER 24 JAM,Mamak Corner 24 Jam,Food,train
+MAMAK CRNER 24 J,Mamak Corner 24 Jam,Food,train
+IBG MAMAK CORNER 24 JAM SHAH ALAM,Mamak Corner 24 Jam,Food,train
+Mmak Corner 24 Ja Ref196693,Mamak Corner 24 Jam,Food,train
+IBG MAMAK CORNER 24 JA,Mamak Corner 24 Jam,Food,train
+DUITNOW QR MAMAK CORNER 24 JAM,Mamak Corner 24 Jam,Food,train
+ROTI CANAI PAK AB,Roti Canai Pak Abu,Food,train
+ROTI CANAI PAK ABU KOTA BHARU,Roti Canai Pak Abu,Food,train
+POS PURCHASE ROTI CANAI PAK AB PENANG,Roti Canai Pak Abu,Food,train
+DEBIT CARD ROTI CANAI PAK ABU PENANG,Roti Canai Pak Abu,Food,train
+ROTI CANAI PAK ABU REF228134,Roti Canai Pak Abu,Food,train
+POS PURCHASE ROTI CANAI PAK ABU,Roti Canai Pak Abu,Food,train
+ROTI CANAI PAK ABU PENANG,Roti Canai Pak Abu,Food,train
+ROTI CANAI PAK ABU,Roti Canai Pak Abu,Food,train
+IBG ROTI CANAI PAK ABU JOHOR BAHRU,Roti Canai Pak Abu,Food,train
+Roti Canai Pak Abu Johor Bahru,Roti Canai Pak Abu,Food,train
+ROTI CANAI PAK ABU SHAH ALAM,Roti Canai Pak Abu,Food,train
+ROTI CANAI PAK ABU PENANG REF771443,Roti Canai Pak Abu,Food,train
+ROTI CANAI PAK ABU,Roti Canai Pak Abu,Food,train
+FPX PAYMENT RTI CANAI PAK ABU PENANG,Roti Canai Pak Abu,Food,train
+ROTI CANAI PAK ABU KUANTAN,Roti Canai Pak Abu,Food,train
+POS PURCHASE DAPUR LAKSA UTARA,Dapur Laksa Utara,Food,holdout
+DAPUR LAKSA UTARA,Dapur Laksa Utara,Food,holdout
+DAPUR LAKSA TARA JOHOR BAHRU,Dapur Laksa Utara,Food,holdout
+CARD TXN DAPUR LAKSA UT,Dapur Laksa Utara,Food,holdout
+DAPUR LAKSA UTARA PENANG REF651682,Dapur Laksa Utara,Food,holdout
+IBG DAPUR LAKSA UTARA IPOH,Dapur Laksa Utara,Food,holdout
+DAPUR LAKSA UTRA REF270312,Dapur Laksa Utara,Food,holdout
+DAPUR LAKSA UTARA,Dapur Laksa Utara,Food,holdout
+POS PURCHASE DAPUR LAKSA UTARA,Dapur Laksa Utara,Food,holdout
+DAPUR LAKSA UTARA,Dapur Laksa Utara,Food,holdout
+DUITNOW QR DAPUR LAKSA UTARA PENANG,Dapur Laksa Utara,Food,holdout
+DAPUR LAKSA UTARA REF763148,Dapur Laksa Utara,Food,holdout
+DAPUR LAKSA UTARA JOHOR BAHRU,Dapur Laksa Utara,Food,holdout
+DUITNOW QR DPUR LAKSA UTARA KOTA BHARU,Dapur Laksa Utara,Food,holdout
+DUITNOW QR DAPUR LAKSA UTARA,Dapur Laksa Utara,Food,holdout
+IBG MEDAN SELERA SE,Medan Selera Seksyen 2,Food,holdout
+MEDAN SELERA SEKSYEN 2 KOTA BHARU,Medan Selera Seksyen 2,Food,holdout
+DEBIT CARD MEDAN SELERA SEKSYEN 2,Medan Selera Seksyen 2,Food,holdout
+MEDAN SLERA SEK 2,Medan Selera Seksyen 2,Food,holdout
+IBG MEDAN SELERA SEKSYEN 2 KUANTAN,Medan Selera Seksyen 2,Food,holdout
+MEDAN SELERA SEK 2,Medan Selera Seksyen 2,Food,holdout
+MEDAN SELERA SEKSYEN 2 REF799020,Medan Selera Seksyen 2,Food,holdout
+MEDAN SELERA SE,Medan Selera Seksyen 2,Food,holdout
+MEDAN SELERA SEKSYEN 2,Medan Selera Seksyen 2,Food,holdout
+MEDAN SELERA S,Medan Selera Seksyen 2,Food,holdout
+MEDAN SELERA SEKSYEN 2,Medan Selera Seksyen 2,Food,holdout
+MEDAN SELERA SEKS,Medan Selera Seksyen 2,Food,holdout
+Duitnow Qr Medan Selera Sek 2,Medan Selera Seksyen 2,Food,holdout
+MEDAN SELERA SEK,Medan Selera Seksyen 2,Food,holdout
+MEDAN SELERA SEKSYEN 2 PETALING JAYA,Medan Selera Seksyen 2,Food,holdout
+BAKERI ROTI MANIS,Bakeri Roti Manis,Food,train
+BAKERI ROTI MA REF736388,Bakeri Roti Manis,Food,train
+BAKERI ROTI MANIS,Bakeri Roti Manis,Food,train
+BAKERI ROTI MANIS JOHOR BAHRU,Bakeri Roti Manis,Food,train
+BAKERI ROTI MANIS SHAH ALAM,Bakeri Roti Manis,Food,train
+CARD TXN BAKRI ROTI MANIS KUALA LUMPUR,Bakeri Roti Manis,Food,train
+BAKERI ROTI MANIS JOHOR BAHRU,Bakeri Roti Manis,Food,train
+CARD TXN BAKERI ROTI MANIS SHAH ALAM,Bakeri Roti Manis,Food,train
+BAKERI ROTI MANIS KUANTAN,Bakeri Roti Manis,Food,train
+BAKERI ROTI MANIS KOTA BHARU,Bakeri Roti Manis,Food,train
+CARD TXN BAKERI ROTI MANIS,Bakeri Roti Manis,Food,train
+DEBIT CARD BAKERI ROTI MANI,Bakeri Roti Manis,Food,train
+IBG BAKERI ROTI MANIS,Bakeri Roti Manis,Food,train
+BAKERI ROTI MANIS KUANTAN REF589665,Bakeri Roti Manis,Food,train
+BAKERI ROTI MANIS PENANG,Bakeri Roti Manis,Food,train
+PASARAYA SEGAR JAYA IPOH,Pasaraya Segar Jaya,Groceries,holdout
+DUITNOW QR PASARAYA SEGAR JAYA KOTA BHARU,Pasaraya Segar Jaya,Groceries,holdout
+PASARAYA SEGAR JAYA,Pasaraya Segar Jaya,Groceries,holdout
+CARD TXN PASARAYA SEGAR JAYA REF510560,Pasaraya Segar Jaya,Groceries,holdout
+PASARAYA SEGAR JAYA,Pasaraya Segar Jaya,Groceries,holdout
+POS PURCHASE PASARAYA SEGAR JAYA,Pasaraya Segar Jaya,Groceries,holdout
+CARD TXN PSRAYA SEGAR JAYA,Pasaraya Segar Jaya,Groceries,holdout
+PSRAYA SEGAR JAYA JOHOR BAHRU REF205448,Pasaraya Segar Jaya,Groceries,holdout
+PASARAYA SEGAR JAYA REF454139,Pasaraya Segar Jaya,Groceries,holdout
+IBG PSRAYA SEGAR JAYA,Pasaraya Segar Jaya,Groceries,holdout
+PASARAYA SEGAR JAYA,Pasaraya Segar Jaya,Groceries,holdout
+PSRAYA SEGAR JAYA,Pasaraya Segar Jaya,Groceries,holdout
+PASARAYA SEGAR JAYA REF868148,Pasaraya Segar Jaya,Groceries,holdout
+DUITNOW QR PASARAYA SEGAR KUANTAN,Pasaraya Segar Jaya,Groceries,holdout
+PSRAYA SEGAR JAYA PENANG,Pasaraya Segar Jaya,Groceries,holdout
+FPX PAYMENT KEDAI RUNCIT PAK AL,Kedai Runcit Pak Ali,Groceries,train
+DUITNOW QR KEDAI RUNCIT PAK ALI PETALING JAYA REF273523,Kedai Runcit Pak Ali,Groceries,train
+KDI RUNCIT PAK ALI REF801288,Kedai Runcit Pak Ali,Groceries,train
+KEDAI RUNCIT PAK ALI PENANG,Kedai Runcit Pak Ali,Groceries,train
+KEDAI RUNCIT PAK ALI REF150437,Kedai Runcit Pak Ali,Groceries,train
+KEDI RUNCIT PAK ALI,Kedai Runcit Pak Ali,Groceries,train
+Debit Card Kedai Runcit Pak Ali Penang,Kedai Runcit Pak Ali,Groceries,train
+KEDAI RUNCIT PAK ALI IPOH,Kedai Runcit Pak Ali,Groceries,train
+KDI RUNCIT PAK ALI KUALA LUMPUR,Kedai Runcit Pak Ali,Groceries,train
+Kedai Runcit Pak Ali,Kedai Runcit Pak Ali,Groceries,train
+FPX PAYMENT KEDAI RUNCIT PAK ALI KOTA BHARU,Kedai Runcit Pak Ali,Groceries,train
+KEDAI RUNCIT PAK ALI KOTA BHARU,Kedai Runcit Pak Ali,Groceries,train
+KEDAI RUNCIT PAK ALI,Kedai Runcit Pak Ali,Groceries,train
+CARD TXN KEDAI RUNCIT PAK ALI REF398123,Kedai Runcit Pak Ali,Groceries,train
+CARD TXN KEDAI RUNCIT PAK ALI SHAH ALAM,Kedai Runcit Pak Ali,Groceries,train
+IBG PASAR MINI HARMONI,Pasar Mini Harmoni,Groceries,holdout
+PASR MINI HARMONI,Pasar Mini Harmoni,Groceries,holdout
+PASAR MINI HARMON SHAH ALAM,Pasar Mini Harmoni,Groceries,holdout
+POS PURCHASE PASAR MINI HARMO,Pasar Mini Harmoni,Groceries,holdout
+Duitnow Qr Pasar Mini Harmoni,Pasar Mini Harmoni,Groceries,holdout
+PASAR MINI HARMONI SHAH ALAM,Pasar Mini Harmoni,Groceries,holdout
+POS PURCHASE PASAR MINI HARMONI,Pasar Mini Harmoni,Groceries,holdout
+PASAR MINI HARMONI,Pasar Mini Harmoni,Groceries,holdout
+FPX PAYMENT PASAR MINI HARMONI,Pasar Mini Harmoni,Groceries,holdout
+PASAR MINI HARMONI KOTA BHARU REF864343,Pasar Mini Harmoni,Groceries,holdout
+IBG PASAR MINI HARMONI KOTA BHARU,Pasar Mini Harmoni,Groceries,holdout
+POS PURCHASE PASAR MINI HARMONI REF950652,Pasar Mini Harmoni,Groceries,holdout
+PASAR MINI HARMONI,Pasar Mini Harmoni,Groceries,holdout
+FPX PAYMENT PASAR MINI HARMNI,Pasar Mini Harmoni,Groceries,holdout
+POS PURCHASE PASAR MINI HARMONI PENANG REF458769,Pasar Mini Harmoni,Groceries,holdout
+HYPERMART CAHAYA,Hypermart Cahaya,Groceries,train
+HYPERMART CAHAYA REF595976,Hypermart Cahaya,Groceries,train
+CARD TXN HYPERMART CAHAYA,Hypermart Cahaya,Groceries,train
+HYPERMRT CAHAYA KUANTAN,Hypermart Cahaya,Groceries,train
+FPX PAYMENT HYPERMART CAHAYA,Hypermart Cahaya,Groceries,train
+Hypermart Cahay,Hypermart Cahaya,Groceries,train
+HYPERMART CAHAYA,Hypermart Cahaya,Groceries,train
+HYPERMART CAHAYA REF420805,Hypermart Cahaya,Groceries,train
+DUITNOW QR HYPERMART CAHAYA,Hypermart Cahaya,Groceries,train
+Fpx Payment Hypermart Cahaya,Hypermart Cahaya,Groceries,train
+HYPERMART CAHAYA,Hypermart Cahaya,Groceries,train
+CARD TXN HYPERMART CAHAY KUANTAN,Hypermart Cahaya,Groceries,train
+DUITNOW QR HYPERMART CHAYA,Hypermart Cahaya,Groceries,train
+DEBIT CARD HYPERMART CAHAY SHAH ALAM REF387393,Hypermart Cahaya,Groceries,train
+Hypermart Cahaya Johor Bahru,Hypermart Cahaya,Groceries,train
+PASAR TANI SEKSYEN 7 IPOH,Pasar Tani Seksyen 7,Groceries,train
+CARD TXN PASAR TANI SEK 7 PENANG,Pasar Tani Seksyen 7,Groceries,train
+CARD TXN PASAR TANI SEKSYEN 7 KUALA LUMPUR,Pasar Tani Seksyen 7,Groceries,train
+CARD TXN PASAR TANI SEKSYEN 7 KUALA LUMPUR REF958934,Pasar Tani Seksyen 7,Groceries,train
+PASAR TANI SEKSYEN 7,Pasar Tani Seksyen 7,Groceries,train
+PSAR TANI SEK 7 JOHOR BAHRU REF533236,Pasar Tani Seksyen 7,Groceries,train
+PASAR TANI SEKSYEN 7,Pasar Tani Seksyen 7,Groceries,train
+PASAR TANI SEKSYEN 7,Pasar Tani Seksyen 7,Groceries,train
+CARD TXN PASAR TANI SEK 7,Pasar Tani Seksyen 7,Groceries,train
+DUITNOW QR PASAR TANI SEKSYEN 7,Pasar Tani Seksyen 7,Groceries,train
+CARD TXN PASAR TANI SEK 7 REF336032,Pasar Tani Seksyen 7,Groceries,train
+POS PURCHASE PASAR TANI SEKSY REF159996,Pasar Tani Seksyen 7,Groceries,train
+POS PURCHASE PASAR TANI SEKSYEN 7,Pasar Tani Seksyen 7,Groceries,train
+DUITNOW QR PASAR TANI SEK 7,Pasar Tani Seksyen 7,Groceries,train
+DUITNOW QR PASAR TANI SEKSYEN 7 KOTA BHARU,Pasar Tani Seksyen 7,Groceries,train
+KDI SAYUR AH MEI PETALING JAYA REF492074,Kedai Sayur Ah Mei,Groceries,train
+KEDAI SAYUR AH MEI,Kedai Sayur Ah Mei,Groceries,train
+KEDAI SAYUR AH MEI REF375962,Kedai Sayur Ah Mei,Groceries,train
+Ibg Kdi Sayur Ah Mei,Kedai Sayur Ah Mei,Groceries,train
+KEDAI SAYUR AH MEI SHAH ALAM REF171667,Kedai Sayur Ah Mei,Groceries,train
+POS PURCHASE KEDAI SAYUR AH MEI,Kedai Sayur Ah Mei,Groceries,train
+KEDAI SAYUR AH MEI,Kedai Sayur Ah Mei,Groceries,train
+KEDAI SAYUR AH MEI SHAH ALAM,Kedai Sayur Ah Mei,Groceries,train
+FPX PAYMENT KEDAI SAYUR AH MEI PETALING JAYA,Kedai Sayur Ah Mei,Groceries,train
+KDI SAYUR AH MEI,Kedai Sayur Ah Mei,Groceries,train
+Duitnow Qr Kedai Sayur Ah M Ref524441,Kedai Sayur Ah Mei,Groceries,train
+FPX PAYMENT KDI SAYUR AH MEI,Kedai Sayur Ah Mei,Groceries,train
+Debit Card Kd Sayur Ah Mei Ref393616,Kedai Sayur Ah Mei,Groceries,train
+IBG KEDAI SAYUR AH MEI,Kedai Sayur Ah Mei,Groceries,train
+CARD TXN KDI SAYUR AH MEI IPOH,Kedai Sayur Ah Mei,Groceries,train
+MART KELUARGA CERIA KUANTAN,Mart Keluarga Ceria,Groceries,holdout
+MART KELUARGA CERIA,Mart Keluarga Ceria,Groceries,holdout
+MART KELUARGA CERIA,Mart Keluarga Ceria,Groceries,holdout
+MART KELUARGA CERIA IPOH REF241561,Mart Keluarga Ceria,Groceries,holdout
+MART KELUARGA CERIA REF549904,Mart Keluarga Ceria,Groceries,holdout
+Duitnow Qr Mart Keluarga Ceria,Mart Keluarga Ceria,Groceries,holdout
+CARD TXN MART KELUARGA CERIA IPOH,Mart Keluarga Ceria,Groceries,holdout
+MART KELUARGA CERIA KOTA BHARU,Mart Keluarga Ceria,Groceries,holdout
+CARD TXN MART KELUARGA CERIA PETALING JAYA REF238740,Mart Keluarga Ceria,Groceries,holdout
+IBG MART KELUARGA CERIA,Mart Keluarga Ceria,Groceries,holdout
+IBG MART KELURGA CERIA,Mart Keluarga Ceria,Groceries,holdout
+IBG MART KELUARGA CERIA REF422292,Mart Keluarga Ceria,Groceries,holdout
+MART KELUARGA CERIA,Mart Keluarga Ceria,Groceries,holdout
+CARD TXN MART KELUARGA,Mart Keluarga Ceria,Groceries,holdout
+MART KELUARGA CERIA IPOH,Mart Keluarga Ceria,Groceries,holdout
+PSRAYA RAKYAT MURAH,Pasaraya Rakyat Murah,Groceries,train
+PASARAYA RAKYAT MURAH SHAH ALAM,Pasaraya Rakyat Murah,Groceries,train
+IBG PASARAYA RAKYAT MURAH,Pasaraya Rakyat Murah,Groceries,train
+IBG PASARAYA RAKYAT MURAH,Pasaraya Rakyat Murah,Groceries,train
+PSRAYA RAKYAT MURAH,Pasaraya Rakyat Murah,Groceries,train
+PASARAYA RAKYAT MURAH,Pasaraya Rakyat Murah,Groceries,train
+Ibg Pasaray Rakyat Murah Penang Ref962550,Pasaraya Rakyat Murah,Groceries,train
+CARD TXN PASARAYA RAKYAT MURAH KOTA BHARU REF538976,Pasaraya Rakyat Murah,Groceries,train
+PASARAYA RAKYAT MURAH KOTA BHARU,Pasaraya Rakyat Murah,Groceries,train
+Debit Card Pasaraya Rakyat M,Pasaraya Rakyat Murah,Groceries,train
+PASARAYA RAKYAT MURH,Pasaraya Rakyat Murah,Groceries,train
+CARD TXN PASARAYA RAKYAT MUR,Pasaraya Rakyat Murah,Groceries,train
+Pos Purchase Pasaraya Rakya,Pasaraya Rakyat Murah,Groceries,train
+FPX PAYMENT PASARAYA RAKYAT MURAH,Pasaraya Rakyat Murah,Groceries,train
+PASARAYA RAKYAT MURAH KOTA BHARU REF241348,Pasaraya Rakyat Murah,Groceries,train
+IBG GROCER HIJAU ORGANIK SHAH ALAM,Grocer Hijau Organik,Groceries,train
+DEBIT CARD GROCER HIJAU ORGANIK PETALING JAYA,Grocer Hijau Organik,Groceries,train
+Pos Purchase Grocer Hijau Organik Penang,Grocer Hijau Organik,Groceries,train
+GROCER HIJAU ORGANIK,Grocer Hijau Organik,Groceries,train
+FPX PAYMENT GROCER HIJAU O,Grocer Hijau Organik,Groceries,train
+GROCER HIJAU ORGANIK,Grocer Hijau Organik,Groceries,train
+GROCER HIJAU ORGNIK PETALING JAYA,Grocer Hijau Organik,Groceries,train
+GROCER HIJAU ORGANIK,Grocer Hijau Organik,Groceries,train
+Duitnow Qr Grocr Hijau Organik Penang Ref749037,Grocer Hijau Organik,Groceries,train
+DEBIT CARD GROCER HIJAU ORGANIK,Grocer Hijau Organik,Groceries,train
+GROCER HIJAU ORGNIK,Grocer Hijau Organik,Groceries,train
+DEBIT CARD GROCER HIJAU ORGANIK PETALING JAYA,Grocer Hijau Organik,Groceries,train
+IBG GROCER HIJU ORGANIK SHAH ALAM REF558567,Grocer Hijau Organik,Groceries,train
+FPX PAYMENT GROCER HIJAU ORGANIK PENANG,Grocer Hijau Organik,Groceries,train
+DUITNOW QR GROCR HIJAU ORGANIK,Grocer Hijau Organik,Groceries,train
+IBG STESEN MINYAK LAJU REF260367,Stesen Minyak Laju,Transport,train
+STESEN MNYAK LAJU,Stesen Minyak Laju,Transport,train
+STESEN MINYAK LAJU,Stesen Minyak Laju,Transport,train
+STESEN MINYAK LAJU,Stesen Minyak Laju,Transport,train
+STESEN MINYAK LAJU,Stesen Minyak Laju,Transport,train
+STESEN MINYAK LAJU,Stesen Minyak Laju,Transport,train
+STESEN MINYAK LAJU IPOH,Stesen Minyak Laju,Transport,train
+IBG STESEN MINYAK LAJU,Stesen Minyak Laju,Transport,train
+CARD TXN STESEN MINYAK LAJ IPOH,Stesen Minyak Laju,Transport,train
+STESEN MINYAK LAJU,Stesen Minyak Laju,Transport,train
+STSEN MINYAK LAJU,Stesen Minyak Laju,Transport,train
+DEBIT CARD STESEN MINYAK LAJU REF681376,Stesen Minyak Laju,Transport,train
+Stesen Minyak Laju Penang,Stesen Minyak Laju,Transport,train
+Stesen Minyak La,Stesen Minyak Laju,Transport,train
+Stesen Minyak Laju,Stesen Minyak Laju,Transport,train
+PETROL KENCNG S PETALING JAYA,Petrol Kencang Station,Transport,holdout
+PETROL KENCANG STN,Petrol Kencang Station,Transport,holdout
+PETROL KENCANG STN REF365505,Petrol Kencang Station,Transport,holdout
+Petrol Kencang Station Ref734202,Petrol Kencang Station,Transport,holdout
+CARD TXN PETROL KENCANG STN JOHOR BAHRU,Petrol Kencang Station,Transport,holdout
+DEBIT CARD PETROL KENCANG STATON,Petrol Kencang Station,Transport,holdout
+PETROL KENCANG STATIN,Petrol Kencang Station,Transport,holdout
+Petrol Kencang Station Shah Alam,Petrol Kencang Station,Transport,holdout
+PETROL KENCANG STN,Petrol Kencang Station,Transport,holdout
+PETROL KENCANG STN PETALING JAYA,Petrol Kencang Station,Transport,holdout
+PTROL KENCANG STN JOHOR BAHRU,Petrol Kencang Station,Transport,holdout
+Duitnow Qr Petrol Kencang Station Penang,Petrol Kencang Station,Transport,holdout
+PETRL KENCANG STATION SHAH ALAM REF793362,Petrol Kencang Station,Transport,holdout
+Ibg Petrol Kencang Station Ref143296,Petrol Kencang Station,Transport,holdout
+IBG PETROL KENCANG STATION,Petrol Kencang Station,Transport,holdout
+RIDEKITA E-HAILING,RideKita E-Hailing,Transport,holdout
+Card Txn Ridekita E-Hailing,RideKita E-Hailing,Transport,holdout
+DEBIT CARD RIDEKITA E-HAILING,RideKita E-Hailing,Transport,holdout
+IBG RIDEKITA E-HILING,RideKita E-Hailing,Transport,holdout
+RIDEKITA E-HAILING IPOH,RideKita E-Hailing,Transport,holdout
+DUITNOW QR RIDEKITA E-HAILING,RideKita E-Hailing,Transport,holdout
+RIDEKITA E-HILING,RideKita E-Hailing,Transport,holdout
+RIDEKITA E-HAILING,RideKita E-Hailing,Transport,holdout
+FPX PAYMENT RIDEKITA E-HAILING,RideKita E-Hailing,Transport,holdout
+RIDEKITA E-HAILING IPOH,RideKita E-Hailing,Transport,holdout
+RIDEKITA E-HAILING REF849596,RideKita E-Hailing,Transport,holdout
+RIDEKITA E-HAILING REF500546,RideKita E-Hailing,Transport,holdout
+POS PURCHASE RIDEKITA E-HAILING JOHOR BAHRU,RideKita E-Hailing,Transport,holdout
+RIDEKITA E-HAILING,RideKita E-Hailing,Transport,holdout
+CARD TXN RIDEKITA E-HAILING KOTA BHARU,RideKita E-Hailing,Transport,holdout
+PARKING BDR IN,Parking Bandar Indah,Transport,train
+PARKING BANDAR,Parking Bandar Indah,Transport,train
+PARKING BDR INDAH,Parking Bandar Indah,Transport,train
+PARKING BANDAR INDAH,Parking Bandar Indah,Transport,train
+FPX PAYMENT PARKING BDR INDAH,Parking Bandar Indah,Transport,train
+PARKING BDR INDA PETALING JAYA,Parking Bandar Indah,Transport,train
+PARKING BANDAR INDAH REF513357,Parking Bandar Indah,Transport,train
+Card Txn Parking Bdr Indah,Parking Bandar Indah,Transport,train
+PARKING BDR INDAH,Parking Bandar Indah,Transport,train
+FPX PAYMENT PARKING BANDAR INDAH,Parking Bandar Indah,Transport,train
+PARKING BANDAR INDAH JOHOR BAHRU,Parking Bandar Indah,Transport,train
+PARKNG BANDAR INDAH KOTA BHARU REF517857,Parking Bandar Indah,Transport,train
+CARD TXN PARKING BDR INDAH KUALA LUMPUR REF367638,Parking Bandar Indah,Transport,train
+Debit Card Parking Bandar Indah,Parking Bandar Indah,Transport,train
+PARKING BANDR INDAH,Parking Bandar Indah,Transport,train
+TOL LEBUHRAYA CONTOH,Tol Lebuhraya Contoh,Transport,holdout
+TOL LEBUHRAYA CON,Tol Lebuhraya Contoh,Transport,holdout
+IBG TOL LEBUHRAYA CONTOH IPOH,Tol Lebuhraya Contoh,Transport,holdout
+DEBIT CARD TOL LEBUHRAYA CONTOH,Tol Lebuhraya Contoh,Transport,holdout
+TOL LEBUHRAYA CO KOTA BHARU REF542681,Tol Lebuhraya Contoh,Transport,holdout
+Tol Lebuhraya Contoh Kuala Lumpur Ref330422,Tol Lebuhraya Contoh,Transport,holdout
+TOL LEBUHRAYA CONTOH KOTA BHARU,Tol Lebuhraya Contoh,Transport,holdout
+TOL LEBUHRAYA CONTOH SHAH ALAM,Tol Lebuhraya Contoh,Transport,holdout
+TOL LEBUHRAYA CONTOH,Tol Lebuhraya Contoh,Transport,holdout
+FPX PAYMENT TOL LEBUHRAYA CONTOH,Tol Lebuhraya Contoh,Transport,holdout
+Tol Lebuhraya Contoh,Tol Lebuhraya Contoh,Transport,holdout
+DEBIT CARD TOL LEBUHRAYA CONTOH PETALING JAYA,Tol Lebuhraya Contoh,Transport,holdout
+TOL LEBUHRAYA CONTOH REF897353,Tol Lebuhraya Contoh,Transport,holdout
+TOL LEBUHRAYA CONTOH,Tol Lebuhraya Contoh,Transport,holdout
+TOL LEBUHRAYA CONTOH,Tol Lebuhraya Contoh,Transport,holdout
+Pos Purchase Kad Transit Bandar Reload,Kad Transit Bandar Reload,Transport,train
+DUITNOW QR KAD TRANSIT BDR RELOAD IPOH,Kad Transit Bandar Reload,Transport,train
+KAD TRANSIT BANDAR R SHAH ALAM,Kad Transit Bandar Reload,Transport,train
+KAD TRANSIT BANDAR RELOAD,Kad Transit Bandar Reload,Transport,train
+KAD TRANSIT BDR RELOAD,Kad Transit Bandar Reload,Transport,train
+KAD TRANSIT BNDAR RELOAD PENANG,Kad Transit Bandar Reload,Transport,train
+KAD TRANSIT BDR RE REF800160,Kad Transit Bandar Reload,Transport,train
+KAD TRANSIT BANDAR RELOAD REF903255,Kad Transit Bandar Reload,Transport,train
+KAD TRANSIT BANDR RELOAD,Kad Transit Bandar Reload,Transport,train
+Kad Transit Bdr Reload,Kad Transit Bandar Reload,Transport,train
+KAD TRANSIT BDR RELOAD,Kad Transit Bandar Reload,Transport,train
+KAD TRANSIT BANDAR RELOAD KOTA BHARU,Kad Transit Bandar Reload,Transport,train
+KAD TRANSIT BANDAR RELOAD,Kad Transit Bandar Reload,Transport,train
+CARD TXN KAD TRANSIT BANDAR RELOAD KUANTAN,Kad Transit Bandar Reload,Transport,train
+DUITNOW QR KAD TRANSIT BANDAR RELAD,Kad Transit Bandar Reload,Transport,train
+BENGKEL KERETA AH KOW REF169591,Bengkel Kereta Ah Kow,Transport,train
+FPX PAYMENT BENGKEL KERETA AH KOW,Bengkel Kereta Ah Kow,Transport,train
+BENGKEL KERETA AH KOW,Bengkel Kereta Ah Kow,Transport,train
+IBG BENGKEL KERETA AH KOW,Bengkel Kereta Ah Kow,Transport,train
+DEBIT CARD BENGKEL KERETA AH KOW,Bengkel Kereta Ah Kow,Transport,train
+BENGKEL KERETA AH KOW,Bengkel Kereta Ah Kow,Transport,train
+BENGKEL KERETA AH KW,Bengkel Kereta Ah Kow,Transport,train
+IBG BENGKEL KERETA AH KOW,Bengkel Kereta Ah Kow,Transport,train
+BENGKEL KERETA AH KOW,Bengkel Kereta Ah Kow,Transport,train
+BENGKEL KERTA AH KOW REF811812,Bengkel Kereta Ah Kow,Transport,train
+BENGKEL KERETA AH KOW,Bengkel Kereta Ah Kow,Transport,train
+BENGKEL KERETA AH KOW,Bengkel Kereta Ah Kow,Transport,train
+BENGKEL KERETA AH PENANG,Bengkel Kereta Ah Kow,Transport,train
+BENGKEL KERETA AH KOW IPOH,Bengkel Kereta Ah Kow,Transport,train
+BENGKEL KERETA AH,Bengkel Kereta Ah Kow,Transport,train
+DEBIT CARD TEKSI BANDAR SDN BHD,Teksi Bandar Sdn Bhd,Transport,train
+DEBIT CARD TEKSI BDR,Teksi Bandar Sdn Bhd,Transport,train
+TEKSI BANDAR SDN BHD,Teksi Bandar Sdn Bhd,Transport,train
+Teksi Bandr Sdn Bhd Ref520499,Teksi Bandar Sdn Bhd,Transport,train
+IBG TEKSI BANDAR SDN BHD PETALING JAYA,Teksi Bandar Sdn Bhd,Transport,train
+FPX PAYMENT TEKSI BANDAR SDN BHD,Teksi Bandar Sdn Bhd,Transport,train
+TEKSI BANDAR SDN BHD,Teksi Bandar Sdn Bhd,Transport,train
+TEKS BANDAR SDN BH KUALA LUMPUR,Teksi Bandar Sdn Bhd,Transport,train
+IBG TEKSI BDR,Teksi Bandar Sdn Bhd,Transport,train
+TEKSI BDR,Teksi Bandar Sdn Bhd,Transport,train
+CARD TXN TEKSI BANDAR SDN BHD,Teksi Bandar Sdn Bhd,Transport,train
+TEKSI BANDAR SDN BHD,Teksi Bandar Sdn Bhd,Transport,train
+TEKSI BDR,Teksi Bandar Sdn Bhd,Transport,train
+Ibg Teksi Bdr,Teksi Bandar Sdn Bhd,Transport,train
+DEBIT CARD TEKSI BDR JOHOR BAHRU REF177570,Teksi Bandar Sdn Bhd,Transport,train
+DUITNOW QR BAS EKSPRES SELATAN REF822379,Bas Ekspres Selatan,Transport,train
+BAS EKSPRES SELATAN,Bas Ekspres Selatan,Transport,train
+CARD TXN BAS EKSPRES SELATA KUANTAN,Bas Ekspres Selatan,Transport,train
+Fpx Payment Bas Ekspres Selatn,Bas Ekspres Selatan,Transport,train
+IBG BAS EKSPRES SELATAN,Bas Ekspres Selatan,Transport,train
+BAS EKSPRES SELATAN REF332647,Bas Ekspres Selatan,Transport,train
+POS PURCHASE BAS EKSPRES SELATAN,Bas Ekspres Selatan,Transport,train
+IBG BAS EKSPRES SELATAN,Bas Ekspres Selatan,Transport,train
+BAS EKSPRES SELATAN,Bas Ekspres Selatan,Transport,train
+BAS EKSPRES SELATAN JOHOR BAHRU,Bas Ekspres Selatan,Transport,train
+BAS EKSPRES SELATAN,Bas Ekspres Selatan,Transport,train
+BAS EKSPRES SELTAN,Bas Ekspres Selatan,Transport,train
+BAS EKSPRS SELATAN SHAH ALAM,Bas Ekspres Selatan,Transport,train
+Ibg Bas Ekspres Selta,Bas Ekspres Selatan,Transport,train
+DUITNOW QR BAS EKSPRES SELATAN,Bas Ekspres Selatan,Transport,train
+DEBIT CARD BIL ELEKTRIK TENAGA MURNI,Bil Elektrik Tenaga Murni,Utilities,train
+IBG BIL ELEKTRIK TEN,Bil Elektrik Tenaga Murni,Utilities,train
+BIL ELEKTRIK TENAGA MURNI KUALA LUMPUR,Bil Elektrik Tenaga Murni,Utilities,train
+FPX PAYMENT BIL ELEKTRIK TENGA MURNI KUANTAN,Bil Elektrik Tenaga Murni,Utilities,train
+FPX PAYMENT BIL ELEKTRIK TENAGA MURNI,Bil Elektrik Tenaga Murni,Utilities,train
+Bil Elektrik Tenaga Murni,Bil Elektrik Tenaga Murni,Utilities,train
+BIL ELEKTRIK TEN,Bil Elektrik Tenaga Murni,Utilities,train
+BIL ELEKTRIK TENAGA MURNI,Bil Elektrik Tenaga Murni,Utilities,train
+DUITNOW QR BIL ELEKTRIK TENAGA MURNI REF332258,Bil Elektrik Tenaga Murni,Utilities,train
+IBG BIL ELEKTRIK TENAGA MURNI JOHOR BAHRU,Bil Elektrik Tenaga Murni,Utilities,train
+BIL ELEKTRIK TENAGA MURNI PETALING JAYA REF667671,Bil Elektrik Tenaga Murni,Utilities,train
+POS PURCHASE BIL ELEKTRIK TENAGA MURNI,Bil Elektrik Tenaga Murni,Utilities,train
+BIL ELEKTRIK TENAGA MRNI,Bil Elektrik Tenaga Murni,Utilities,train
+POS PURCHASE BIL ELEKTRIK TENAGA MURNI KUALA LUMPUR,Bil Elektrik Tenaga Murni,Utilities,train
+FPX PAYMENT BIL ELEKTRIK TENAGA MURNI SHAH ALAM,Bil Elektrik Tenaga Murni,Utilities,train
+CARD TXN AIR BERSIH NEGERI JOHOR BAHRU,Air Bersih Negeri Bhd,Utilities,train
+Pos Purchase Air Bersih Negeri Bhd Kota Bharu,Air Bersih Negeri Bhd,Utilities,train
+AIR BERSIH NEGRI BHD,Air Bersih Negeri Bhd,Utilities,train
+AIR BERSIH NEGERI BH PENANG,Air Bersih Negeri Bhd,Utilities,train
+Ibg Air Bersih Negeri Bhd Shah Alam,Air Bersih Negeri Bhd,Utilities,train
+IBG AIR BERSIH NEGERI BHD,Air Bersih Negeri Bhd,Utilities,train
+AIR BERSIH NEGERI BHD JOHOR BAHRU,Air Bersih Negeri Bhd,Utilities,train
+AIR BERSIH NEG PENANG,Air Bersih Negeri Bhd,Utilities,train
+DEBIT CARD AIR BERSIH NEG KUANTAN,Air Bersih Negeri Bhd,Utilities,train
+AIR BERSIH NEGERI BHD REF460886,Air Bersih Negeri Bhd,Utilities,train
+AIR BERSIH NEGERI BHD SHAH ALAM,Air Bersih Negeri Bhd,Utilities,train
+DUITNOW QR AIR BERSIH NEG,Air Bersih Negeri Bhd,Utilities,train
+CARD TXN AIR BERSIH NEGERI BHD KUANTAN,Air Bersih Negeri Bhd,Utilities,train
+Air Bersih Negeri Bhd,Air Bersih Negeri Bhd,Utilities,train
+AIR BERSIH NEGERI BHD KOTA BHARU REF505159,Air Bersih Negeri Bhd,Utilities,train
+PEMBETUNGAN BANDAR SDN BHD KUANTAN,Pembetungan Bandar Sdn Bhd,Utilities,train
+DUITNOW QR PEMBETUNGAN BA KUALA LUMPUR REF111177,Pembetungan Bandar Sdn Bhd,Utilities,train
+DUITNOW QR PEMBETUNGAN BANDAR SDN BHD KUALA LUMPUR,Pembetungan Bandar Sdn Bhd,Utilities,train
+Card Txn Pembetungan Bandar S,Pembetungan Bandar Sdn Bhd,Utilities,train
+DUITNOW QR PEMBETUNGAN BANDAR SDN BHD KUALA LUMPUR,Pembetungan Bandar Sdn Bhd,Utilities,train
+IBG PMBETUNGAN BAND IPOH,Pembetungan Bandar Sdn Bhd,Utilities,train
+PEMBETUNGAN BDR,Pembetungan Bandar Sdn Bhd,Utilities,train
+IBG PEMBETUNGAN BANDAR SDN BHD JOHOR BAHRU,Pembetungan Bandar Sdn Bhd,Utilities,train
+FPX PAYMENT PEMBETUNGN BDR JOHOR BAHRU,Pembetungan Bandar Sdn Bhd,Utilities,train
+PEMBETUNGAN BANDAR SDN BHD,Pembetungan Bandar Sdn Bhd,Utilities,train
+PEMBETUNGAN BANDAR SDN BHD,Pembetungan Bandar Sdn Bhd,Utilities,train
+CARD TXN PEMBETUNGAN BNDAR SDN BHD,Pembetungan Bandar Sdn Bhd,Utilities,train
+DUITNOW QR PEMBETUNGAN BANDR SDN BHD,Pembetungan Bandar Sdn Bhd,Utilities,train
+Pembetungan Bdr,Pembetungan Bandar Sdn Bhd,Utilities,train
+PEMBETUNGAN BAND,Pembetungan Bandar Sdn Bhd,Utilities,train
+FPX PAYMENT FIBERNET BROADBAND REF631566,Fibernet Broadband,Utilities,holdout
+FPX PAYMENT FIBERNET BROADBAND,Fibernet Broadband,Utilities,holdout
+FIBERNET BROADBAND IPOH,Fibernet Broadband,Utilities,holdout
+FIBERNET BRADBAND,Fibernet Broadband,Utilities,holdout
+Card Txn Fibernet Broadband Ref767401,Fibernet Broadband,Utilities,holdout
+POS PURCHASE FBERNET BROADBAND REF268881,Fibernet Broadband,Utilities,holdout
+FIBERNET BROADBND,Fibernet Broadband,Utilities,holdout
+FIBERNET BROADBAND IPOH,Fibernet Broadband,Utilities,holdout
+FIBERNET BROADBAND,Fibernet Broadband,Utilities,holdout
+Fibernet Broadband Shah Alam,Fibernet Broadband,Utilities,holdout
+IBG FIBERNET BROADBAND KUALA LUMPUR,Fibernet Broadband,Utilities,holdout
+FIBERNET BROADBAND REF263211,Fibernet Broadband,Utilities,holdout
+POS PURCHASE FIBERNET BROADBAND,Fibernet Broadband,Utilities,holdout
+DUITNOW QR FIBERNET BROADBAND,Fibernet Broadband,Utilities,holdout
+FIBERNET BROADBAND,Fibernet Broadband,Utilities,holdout
+Ibg Telco Mudah Pos Kuala Lumpur,Telco Mudah Postpaid,Utilities,train
+TELCO MUDAH POSTPAID,Telco Mudah Postpaid,Utilities,train
+TELCO MUDAH POSTPID PETALING JAYA,Telco Mudah Postpaid,Utilities,train
+FPX PAYMENT TELCO MUDAH POSTPAID,Telco Mudah Postpaid,Utilities,train
+TELCO MUDAH POST REF692290,Telco Mudah Postpaid,Utilities,train
+DUITNOW QR TELCO MUDAH POSTPAID REF177193,Telco Mudah Postpaid,Utilities,train
+TELCO MUDAH POSTPAID,Telco Mudah Postpaid,Utilities,train
+IBG TELCO MUDAH POSTPAID,Telco Mudah Postpaid,Utilities,train
+DEBIT CARD TELCO MUDAH POSTPAID,Telco Mudah Postpaid,Utilities,train
+TELCO MUDAH POSTPAID,Telco Mudah Postpaid,Utilities,train
+DEBIT CARD TELCO MUDAH POS,Telco Mudah Postpaid,Utilities,train
+TELCO MUDAH POSTPAID PENANG,Telco Mudah Postpaid,Utilities,train
+Duitnow Qr Telco Mudah Postpaid Penang,Telco Mudah Postpaid,Utilities,train
+TELCO MUDAH POSTP KUALA LUMPUR,Telco Mudah Postpaid,Utilities,train
+IBG TELCO MUDAH POSTPAID KUANTAN,Telco Mudah Postpaid,Utilities,train
+GAS MEMASAK H LEE,Gas Memasak Ah Lee,Utilities,holdout
+GAS MEMASAK AH LEE IPOH,Gas Memasak Ah Lee,Utilities,holdout
+GS MEMASAK AH LEE KOTA BHARU,Gas Memasak Ah Lee,Utilities,holdout
+FPX PAYMENT GAS MEMASAK AH LE REF302104,Gas Memasak Ah Lee,Utilities,holdout
+POS PURCHASE GAS MEMASAK AH LEE REF548725,Gas Memasak Ah Lee,Utilities,holdout
+Gas Memasak H Lee,Gas Memasak Ah Lee,Utilities,holdout
+GAS MEMSAK AH LEE REF993172,Gas Memasak Ah Lee,Utilities,holdout
+DEBIT CARD GAS MEMASAK AH LEE,Gas Memasak Ah Lee,Utilities,holdout
+IBG GAS MEMASAK AH LEE PETALING JAYA,Gas Memasak Ah Lee,Utilities,holdout
+IBG GAS MEMASAK AH LEE,Gas Memasak Ah Lee,Utilities,holdout
+DUITNOW QR GAS MEMASK AH LEE,Gas Memasak Ah Lee,Utilities,holdout
+POS PURCHASE GAS MEMASAK H LEE,Gas Memasak Ah Lee,Utilities,holdout
+GAS MEMASAK AH LEE,Gas Memasak Ah Lee,Utilities,holdout
+GAS MEMASAK AH LEE IPOH,Gas Memasak Ah Lee,Utilities,holdout
+GAS MEMASAK AH LE,Gas Memasak Ah Lee,Utilities,holdout
+POS PURCHASE SEWA RUMAH TAMAN MELATI REF891289,Sewa Rumah Taman Melati,Housing,holdout
+SEWA RMAH TAMAN MELATI REF871158,Sewa Rumah Taman Melati,Housing,holdout
+FPX PAYMENT SEWA RUMAH TAMAN MELATI PENANG,Sewa Rumah Taman Melati,Housing,holdout
+DEBIT CARD SEWA RUMAH TAMAN,Sewa Rumah Taman Melati,Housing,holdout
+DEBIT CARD SEWA RUMAH TAMAN MELATI,Sewa Rumah Taman Melati,Housing,holdout
+POS PURCHASE SEWA RUMAH TAMAN MELATI JOHOR BAHRU,Sewa Rumah Taman Melati,Housing,holdout
+CARD TXN SEWA RUMAH TAMAN MELATI,Sewa Rumah Taman Melati,Housing,holdout
+SEWA RUMAH TAMAN MELATI,Sewa Rumah Taman Melati,Housing,holdout
+SEWA RUMAH TAMAN,Sewa Rumah Taman Melati,Housing,holdout
+POS PURCHASE SEWA RUMAH TAMAN MELATI PETALING JAYA,Sewa Rumah Taman Melati,Housing,holdout
+SEWA RUMAH TAMAN JOHOR BAHRU,Sewa Rumah Taman Melati,Housing,holdout
+SEWA RUMAH TAMAN MELATI,Sewa Rumah Taman Melati,Housing,holdout
+FPX PAYMENT SEWA RUMAH TAMAN MELATI,Sewa Rumah Taman Melati,Housing,holdout
+SEWA RUMAH TAMAN MELATI,Sewa Rumah Taman Melati,Housing,holdout
+CARD TXN SEWA RUMAH TAMAN MELTI,Sewa Rumah Taman Melati,Housing,holdout
+PENGURUSAN KONDO SERI,Pengurusan Kondo Seri,Housing,train
+PENGURUSAN KONDO SERI,Pengurusan Kondo Seri,Housing,train
+CARD TXN PENGURUSAN KONDO SERI,Pengurusan Kondo Seri,Housing,train
+FPX PAYMENT PENGURUSAN KONDO SERI PETALING JAYA,Pengurusan Kondo Seri,Housing,train
+PENGURUSAN KON,Pengurusan Kondo Seri,Housing,train
+CARD TXN PENGURUSAN KONDO SER KOTA BHARU,Pengurusan Kondo Seri,Housing,train
+PENGURUSAN KONDO SERI IPOH,Pengurusan Kondo Seri,Housing,train
+PENGURUSAN KOND PETALING JAYA,Pengurusan Kondo Seri,Housing,train
+CARD TXN PENGURUSAN KONDO SER,Pengurusan Kondo Seri,Housing,train
+DUITNOW QR PENGURUSAN KONDO SERI KOTA BHARU,Pengurusan Kondo Seri,Housing,train
+IBG PENGURUSAN KONDO S,Pengurusan Kondo Seri,Housing,train
+PENGURUSAN KONDO SERI,Pengurusan Kondo Seri,Housing,train
+CARD TXN PENGURUSAN KONDO SER,Pengurusan Kondo Seri,Housing,train
+POS PURCHASE PENGURUSAN KONDO SERI KUANTAN,Pengurusan Kondo Seri,Housing,train
+PENGURUSAN KONDO SERI REF938674,Pengurusan Kondo Seri,Housing,train
+FPX PAYMENT CUKAI PINTU MAJLIS BDRAN SHAH ALAM REF685810,Cukai Pintu Majlis Bandaran,Housing,train
+DEBIT CARD CUKAI PINTU MAJLIS BANDARAN REF636878,Cukai Pintu Majlis Bandaran,Housing,train
+DEBIT CARD CUKAI PINTU MA,Cukai Pintu Majlis Bandaran,Housing,train
+DEBIT CARD CUKAI PINTU MAJLIS BANDARAN,Cukai Pintu Majlis Bandaran,Housing,train
+FPX PAYMENT CUKAI PINTU MAJLIS BANDARAN PENANG,Cukai Pintu Majlis Bandaran,Housing,train
+CUKAI PINTU MAJLIS B,Cukai Pintu Majlis Bandaran,Housing,train
+CUKAI PINTU MAJLIS B,Cukai Pintu Majlis Bandaran,Housing,train
+FPX PAYMENT CUKAI PINTU MAJLIS BANDARAN PETALING JAYA,Cukai Pintu Majlis Bandaran,Housing,train
+FPX PAYMENT CUKAI PINTU MAJLIS BANDARAN KUALA LUMPUR,Cukai Pintu Majlis Bandaran,Housing,train
+CARD TXN CUKAI PINTU MAJLIS BANDARAN,Cukai Pintu Majlis Bandaran,Housing,train
+CUKAI PINTU MAJLIS B KUANTAN,Cukai Pintu Majlis Bandaran,Housing,train
+CUKAI PINTU MAJLIS BANDARAN,Cukai Pintu Majlis Bandaran,Housing,train
+CUKAI PINTU MAJLIS BANDARAN,Cukai Pintu Majlis Bandaran,Housing,train
+POS PURCHASE CUKAI PINTU MAJLIS BDRAN SHAH ALAM,Cukai Pintu Majlis Bandaran,Housing,train
+POS PURCHASE CUKAI PINTU MAJLIS BANDARAN,Cukai Pintu Majlis Bandaran,Housing,train
+INSURANS RUMAH LINDUNG PENANG,Insurans Rumah Lindung,Housing,train
+INSURANS RUMAH LINDUNG,Insurans Rumah Lindung,Housing,train
+CARD TXN INSURANS RUMAH LI,Insurans Rumah Lindung,Housing,train
+CARD TXN INSURANS RUMAH LINDUNG REF805971,Insurans Rumah Lindung,Housing,train
+DUITNOW QR INSURANS RUMAH,Insurans Rumah Lindung,Housing,train
+INSURANS RUMAH LIN,Insurans Rumah Lindung,Housing,train
+INSURANS RUMAH LIND IPOH,Insurans Rumah Lindung,Housing,train
+INSURANS RUMAH LNDU,Insurans Rumah Lindung,Housing,train
+Insurans Rumah Lindung Penang Ref486685,Insurans Rumah Lindung,Housing,train
+CARD TXN INSURANS RUMAH LI,Insurans Rumah Lindung,Housing,train
+Fpx Payment Insurans Rumah Lindung,Insurans Rumah Lindung,Housing,train
+DUITNOW QR INSURANS RUMAH LINDUNG KOTA BHARU,Insurans Rumah Lindung,Housing,train
+IBG INSURANS RUMAH LINDUNG,Insurans Rumah Lindung,Housing,train
+CARD TXN INSURANS RUMAH LINDUNG,Insurans Rumah Lindung,Housing,train
+Fpx Payment Insurans Rumah Lindung,Insurans Rumah Lindung,Housing,train
+KEDAI PERKAKAS RUMAH JAYA REF344546,Kedai Perkakas Rumah Jaya,Housing,holdout
+FPX PAYMENT KEDAI PERKAKAS RUMAH JAYA,Kedai Perkakas Rumah Jaya,Housing,holdout
+DEBIT CARD KDI PRKAKAS RUMAH JAYA,Kedai Perkakas Rumah Jaya,Housing,holdout
+KDI PERKAKAS RUMAH JAYA,Kedai Perkakas Rumah Jaya,Housing,holdout
+KDI PERKAKAS RUMAH JAYA KUALA LUMPUR REF218838,Kedai Perkakas Rumah Jaya,Housing,holdout
+KEDAI PERKAKAS RUMAH JAYA REF337172,Kedai Perkakas Rumah Jaya,Housing,holdout
+CARD TXN KEDAI PERKAKAS PETALING JAYA REF178674,Kedai Perkakas Rumah Jaya,Housing,holdout
+KEDAI PERKAKAS RUMAH JAYA,Kedai Perkakas Rumah Jaya,Housing,holdout
+IBG KEDAI PERKAKAS RUMAH JAYA,Kedai Perkakas Rumah Jaya,Housing,holdout
+KEDAI PERKAKAS RUMAH JAYA,Kedai Perkakas Rumah Jaya,Housing,holdout
+IBG KDI PERKAKAS RUMAH JAYA,Kedai Perkakas Rumah Jaya,Housing,holdout
+KDI PERKAKAS RUMAH JAYA SHAH ALAM,Kedai Perkakas Rumah Jaya,Housing,holdout
+KEDAI PERKAKAS RUMAH JAYA,Kedai Perkakas Rumah Jaya,Housing,holdout
+DUITNOW QR KDI PERKAKAS RUMAH JAYA KUALA LUMPUR,Kedai Perkakas Rumah Jaya,Housing,holdout
+IBG KEDAI PERKAKAS RUMA,Kedai Perkakas Rumah Jaya,Housing,holdout
+KLINIK KESIHATAN KELUARGA IPOH,Klinik Kesihatan Keluarga,Health,train
+FPX PAYMENT KLINIK KESIHATAN KELUARGA,Klinik Kesihatan Keluarga,Health,train
+Fpx Payment Kln Kesihatan Kluarga Kuala Lumpur,Klinik Kesihatan Keluarga,Health,train
+POS PURCHASE KLINIK KESIHATAN KELUARGA KUANTAN,Klinik Kesihatan Keluarga,Health,train
+Klinik Kesihatan Keluarga Ref118931,Klinik Kesihatan Keluarga,Health,train
+DUITNOW QR KLINIK KESIHATAN KELUARGA PETALING JAYA REF265469,Klinik Kesihatan Keluarga,Health,train
+KLINIK KESIHATAN KELUARGA REF628462,Klinik Kesihatan Keluarga,Health,train
+KLINIK KESIHATAN KELURGA,Klinik Kesihatan Keluarga,Health,train
+CARD TXN KLN KESIHATAN KELUARGA KUANTAN,Klinik Kesihatan Keluarga,Health,train
+FPX PAYMENT KLINIK KESIHATAN KELUARGA,Klinik Kesihatan Keluarga,Health,train
+DUITNOW QR KLINIK KESIHATAN KELUARGA PENANG,Klinik Kesihatan Keluarga,Health,train
+KLINIK KESIHATAN K PETALING JAYA,Klinik Kesihatan Keluarga,Health,train
+KLINIK KESIHATA PETALING JAYA,Klinik Kesihatan Keluarga,Health,train
+IBG KLINIK KSIHATAN KELUARGA SHAH ALAM,Klinik Kesihatan Keluarga,Health,train
+KLINIK KESIHATAN KELUARGA PENANG,Klinik Kesihatan Keluarga,Health,train
+CARD TXN FARMASI SIHAT SELALU KUANTAN REF515607,Farmasi Sihat Selalu,Health,train
+Farmasi Sihat Selalu Penang Ref522173,Farmasi Sihat Selalu,Health,train
+FARMASI SIHAT SELALU PETALING JAYA,Farmasi Sihat Selalu,Health,train
+IBG FARMASI SIHAT SELALU,Farmasi Sihat Selalu,Health,train
+FARMASI SIHAT SELALU,Farmasi Sihat Selalu,Health,train
+CARD TXN FARMASI SIHAT SELALU,Farmasi Sihat Selalu,Health,train
+DEBIT CARD FARMASI SIHAT SELALU KUANTAN,Farmasi Sihat Selalu,Health,train
+FARMASI SIHAT SELALU,Farmasi Sihat Selalu,Health,train
+FARMASI SIHAT SELALU,Farmasi Sihat Selalu,Health,train
+DUITNOW QR FARMASI SIHAT SELALU REF373648,Farmasi Sihat Selalu,Health,train
+FARMASI SIHAT SELALU REF452782,Farmasi Sihat Selalu,Health,train
+IBG FARMASI SIHAT SELALU,Farmasi Sihat Selalu,Health,train
+CARD TXN FARMASI SIHAT SELALU,Farmasi Sihat Selalu,Health,train
+FARMASI SIHAT SELALU JOHOR BAHRU,Farmasi Sihat Selalu,Health,train
+DUITNOW QR FARMASI SIHAT SEL JOHOR BAHRU,Farmasi Sihat Selalu,Health,train
+Ibg Klinik Gigi Senyum Shah Alam,Klinik Gigi Senyum,Health,train
+KLINIK GIGI SENYUM,Klinik Gigi Senyum,Health,train
+POS PURCHASE KLINIK GIGI SENYUM,Klinik Gigi Senyum,Health,train
+KLINIK GIGI SENYUM PENANG,Klinik Gigi Senyum,Health,train
+KLN GIGI SENYUM KUALA LUMPUR,Klinik Gigi Senyum,Health,train
+KLINIK GIG SENYUM,Klinik Gigi Senyum,Health,train
+CARD TXN KLN GIGI SENYUM,Klinik Gigi Senyum,Health,train
+IBG KLN GIGI SENYUM JOHOR BAHRU,Klinik Gigi Senyum,Health,train
+DEBIT CARD KLINIK GIGI SENYUM JOHOR BAHRU,Klinik Gigi Senyum,Health,train
+POS PURCHASE KLN GIGI SENYUM REF975777,Klinik Gigi Senyum,Health,train
+FPX PAYMENT KLN GIGI SNYUM,Klinik Gigi Senyum,Health,train
+IBG KLN GIGI SENYUM SHAH ALAM,Klinik Gigi Senyum,Health,train
+IBG KLINIK GIGI SENYUM IPOH,Klinik Gigi Senyum,Health,train
+KLN GIGI SENYUM,Klinik Gigi Senyum,Health,train
+Kln Gigi Senym,Klinik Gigi Senyum,Health,train
+FPX PAYMENT HOSPITAL PAKAR DAMAI JOHOR BAHRU,Hospital Pakar Damai,Health,train
+FPX PAYMENT HOSPITAL PAKAR DAMAI,Hospital Pakar Damai,Health,train
+POS PURCHASE HOSPITAL PAKAR DAMAI,Hospital Pakar Damai,Health,train
+HOSPITAL PAKAR D JOHOR BAHRU,Hospital Pakar Damai,Health,train
+DEBIT CARD HOSPITAL PAKAR DAMAI,Hospital Pakar Damai,Health,train
+CARD TXN HOSPITAL PAKAR PENANG,Hospital Pakar Damai,Health,train
+DUITNOW QR HOSPITAL PAKAR DAMAI PETALING JAYA,Hospital Pakar Damai,Health,train
+HOSPITAL PAKAR DAMAI KOTA BHARU,Hospital Pakar Damai,Health,train
+IBG HOSPITAL PAKAR DAMAI PENANG,Hospital Pakar Damai,Health,train
+CARD TXN HOSPITAL PAKAR DAMAI,Hospital Pakar Damai,Health,train
+CARD TXN HOSPITAL PAKAR DAMAI,Hospital Pakar Damai,Health,train
+Ibg Hospital Pakar Damai,Hospital Pakar Damai,Health,train
+HOSPITAL PAKAR DAMAI KUANTAN,Hospital Pakar Damai,Health,train
+DEBIT CARD HOSPITAL PAKAR DAMAI REF611802,Hospital Pakar Damai,Health,train
+CARD TXN HOSPITAL PAKAR DAMA KUALA LUMPUR,Hospital Pakar Damai,Health,train
+OPTIK MATA JELAS KOTA BHARU,Optik Mata Jelas,Health,holdout
+OPTIK MAT JELAS IPOH,Optik Mata Jelas,Health,holdout
+FPX PAYMENT OPTIK MATA JLAS KUANTAN,Optik Mata Jelas,Health,holdout
+Optik Mata Jelas Johor Bahru,Optik Mata Jelas,Health,holdout
+OPTIK MATA JELS KUALA LUMPUR,Optik Mata Jelas,Health,holdout
+Optik Mata Jels Ref635125,Optik Mata Jelas,Health,holdout
+Pos Purchase Optik Mata Jelas Penang Ref510756,Optik Mata Jelas,Health,holdout
+FPX PAYMENT OPTIK MATA JELAS REF263496,Optik Mata Jelas,Health,holdout
+CARD TXN OPTIK MATA JELAS KOTA BHARU REF773769,Optik Mata Jelas,Health,holdout
+OPTIK MATA JELAS,Optik Mata Jelas,Health,holdout
+POS PURCHASE OPTIK MATA JELAS REF244775,Optik Mata Jelas,Health,holdout
+FPX PAYMENT OPTIK MAT JELAS KUANTAN,Optik Mata Jelas,Health,holdout
+CARD TXN OPTIK MATA JELAS REF571368,Optik Mata Jelas,Health,holdout
+OPTIK MATA JELAS,Optik Mata Jelas,Health,holdout
+OPTIK MATA JELAS KOTA BHARU,Optik Mata Jelas,Health,holdout
+GYM BADAN CERGAS,Gym Badan Cergas,Health,holdout
+Debit Card Gym Badan Cergas,Gym Badan Cergas,Health,holdout
+GYM BADAN CERGA,Gym Badan Cergas,Health,holdout
+POS PURCHASE GYM BADAN CERGAS KUANTAN,Gym Badan Cergas,Health,holdout
+GYM BADAN CERGAS PENANG,Gym Badan Cergas,Health,holdout
+POS PURCHASE GYM BADAN CERGAS,Gym Badan Cergas,Health,holdout
+CARD TXN GYM BADAN CERGAS REF642243,Gym Badan Cergas,Health,holdout
+GYM BADAN CERGAS,Gym Badan Cergas,Health,holdout
+Gym Badan Cergas,Gym Badan Cergas,Health,holdout
+POS PURCHASE GYM BADAN CERGAS REF599153,Gym Badan Cergas,Health,holdout
+GYM BADAN CERGAS PETALING JAYA REF427917,Gym Badan Cergas,Health,holdout
+FPX PAYMENT GYM BADAN CERGAS SHAH ALAM,Gym Badan Cergas,Health,holdout
+GYM BADAN CERGAS SHAH ALAM,Gym Badan Cergas,Health,holdout
+Debit Card Gym Badan Crgas Ipoh,Gym Badan Cergas,Health,holdout
+GYM BADAN CERGAS,Gym Badan Cergas,Health,holdout
+Kedai Kasut Langkah,Kedai Kasut Langkah,Shopping,holdout
+KEDAI KASUT LANGKAH KUANTAN REF751584,Kedai Kasut Langkah,Shopping,holdout
+Debit Card Kedai Kasut Langka Ref729799,Kedai Kasut Langkah,Shopping,holdout
+DUITNOW QR KEDAI KASUT LANGKAH,Kedai Kasut Langkah,Shopping,holdout
+KEDAI KASUT LANGKAH IPOH,Kedai Kasut Langkah,Shopping,holdout
+Kdi Kasut Lngkah,Kedai Kasut Langkah,Shopping,holdout
+KEDAI KSUT LANGKAH JOHOR BAHRU,Kedai Kasut Langkah,Shopping,holdout
+DEBIT CARD KEDAI KASUT LANGKAH,Kedai Kasut Langkah,Shopping,holdout
+KEDAI KAST LANGKAH JOHOR BAHRU,Kedai Kasut Langkah,Shopping,holdout
+KEDAI KASUT LANGKAH KUANTAN,Kedai Kasut Langkah,Shopping,holdout
+KEDAI KASUT LANGKAH KUANTAN,Kedai Kasut Langkah,Shopping,holdout
+KEDAI KASUT LANGKAH,Kedai Kasut Langkah,Shopping,holdout
+KEDAI KASUT LANGKAH REF907489,Kedai Kasut Langkah,Shopping,holdout
+DUITNOW QR KDI KASUT LANGKAH JOHOR BAHRU REF269253,Kedai Kasut Langkah,Shopping,holdout
+KEDAI KASUT LANGKAH,Kedai Kasut Langkah,Shopping,holdout
+POS PURCHASE BUTIK BAJU AYU,Butik Baju Ayu,Shopping,train
+BUTIK BAJU AYU PENANG,Butik Baju Ayu,Shopping,train
+BUTIK BAJU AYU SHAH ALAM REF145851,Butik Baju Ayu,Shopping,train
+BUTIK BAJU AYU KUANTAN,Butik Baju Ayu,Shopping,train
+BUTIK BAJU AYU PENANG,Butik Baju Ayu,Shopping,train
+BUTIK BAJU AYU IPOH REF628896,Butik Baju Ayu,Shopping,train
+DUITNOW QR BUTIK BAJU AYU PETALING JAYA,Butik Baju Ayu,Shopping,train
+IBG BUTIK BAJU AYU JOHOR BAHRU,Butik Baju Ayu,Shopping,train
+BUTIK BAJU AYU JOHOR BAHRU,Butik Baju Ayu,Shopping,train
+Fpx Payment Butik Baju Ayu Kuantan,Butik Baju Ayu,Shopping,train
+BUTIK BAJU AYU REF866993,Butik Baju Ayu,Shopping,train
+Butik Baju Ayu Shah Alam,Butik Baju Ayu,Shopping,train
+FPX PAYMENT BUTIK BAJU AYU KOTA BHARU,Butik Baju Ayu,Shopping,train
+DEBIT CARD BUTIK BAJU AYU JOHOR BAHRU,Butik Baju Ayu,Shopping,train
+BUTIK BAJU AYU JOHOR BAHRU,Butik Baju Ayu,Shopping,train
+Kdi Elektronik Pintar Shah Alam,Kedai Elektronik Pintar,Shopping,holdout
+DEBIT CARD KEDAI ELEKTRONIK,Kedai Elektronik Pintar,Shopping,holdout
+KEDAI ELEKTRONIK PINTAR,Kedai Elektronik Pintar,Shopping,holdout
+POS PURCHASE KEDAI ELEKTRONI JOHOR BAHRU REF118451,Kedai Elektronik Pintar,Shopping,holdout
+KDI ELEKTRONIK PINTAR REF736099,Kedai Elektronik Pintar,Shopping,holdout
+FPX PAYMENT KEDAI ELEKTRNIK PINTAR,Kedai Elektronik Pintar,Shopping,holdout
+KEDAI ELEKTRONIK PINTAR,Kedai Elektronik Pintar,Shopping,holdout
+IBG KEDAI ELEKTRONIK PINTAR,Kedai Elektronik Pintar,Shopping,holdout
+KDI ELEKTRONIK PINTAR SHAH ALAM,Kedai Elektronik Pintar,Shopping,holdout
+DEBIT CARD KEDAI ELEKTRONIK PINTAR KUANTAN REF380668,Kedai Elektronik Pintar,Shopping,holdout
+KEDI ELEKTRONIK PINT KOTA BHARU,Kedai Elektronik Pintar,Shopping,holdout
+KDI ELEKTRONIK PINTAR KUANTAN,Kedai Elektronik Pintar,Shopping,holdout
+KEDAI ELEKTRONIK,Kedai Elektronik Pintar,Shopping,holdout
+KDI ELEKTRONIK PINTAR,Kedai Elektronik Pintar,Shopping,holdout
+IBG KDI ELEKTRONIK PINTAR JOHOR BAHRU,Kedai Elektronik Pintar,Shopping,holdout
+CARD TXN SHOPLAJU ONLINE PETALING JAYA,ShopLaju Online,Shopping,train
+SHOPLAJU ONLINE,ShopLaju Online,Shopping,train
+POS PURCHASE SHOPLAJU ONLINE REF302417,ShopLaju Online,Shopping,train
+SHOPLAJU ONLINE REF612238,ShopLaju Online,Shopping,train
+DUITNOW QR SHOPLAJU ONLINE JOHOR BAHRU,ShopLaju Online,Shopping,train
+SHOPLAJU ONLINE,ShopLaju Online,Shopping,train
+FPX PAYMENT SHOPLAJU ONLINE KOTA BHARU,ShopLaju Online,Shopping,train
+DUITNOW QR SHOPLAJU NLINE,ShopLaju Online,Shopping,train
+CARD TXN SHOPLAJU ONLINE,ShopLaju Online,Shopping,train
+CARD TXN SHOPLAJU ONLINE,ShopLaju Online,Shopping,train
+FPX PAYMENT SHOPLAJU ONLINE REF323947,ShopLaju Online,Shopping,train
+DEBIT CARD SHOPLAJU ONLINE PENANG,ShopLaju Online,Shopping,train
+FPX PAYMENT SHOPLAJU ONLINE,ShopLaju Online,Shopping,train
+Shoplaju Online Kota Bharu,ShopLaju Online,Shopping,train
+Fpx Payment Shoplaju Online Penang Ref560862,ShopLaju Online,Shopping,train
+Card Txn Mutiara Hijau Sdn Bhd Ref511514,Mutiara Hijau Sdn Bhd,Shopping,train
+POS PURCHASE MUTIARA HIJAU SDN BHD,Mutiara Hijau Sdn Bhd,Shopping,train
+DEBIT CARD MUTIRA HIJAU SDN BHD REF638314,Mutiara Hijau Sdn Bhd,Shopping,train
+CARD TXN MUTIARA HJAU SDN BHD PETALING JAYA,Mutiara Hijau Sdn Bhd,Shopping,train
+DEBIT CARD MUTIARA HIJAU,Mutiara Hijau Sdn Bhd,Shopping,train
+IBG MUTIARA HIJAU SDN BHD REF881798,Mutiara Hijau Sdn Bhd,Shopping,train
+MUTIARA HIJAU SDN BHD,Mutiara Hijau Sdn Bhd,Shopping,train
+MUTIARA HIJAU,Mutiara Hijau Sdn Bhd,Shopping,train
+MUTIARA HIJAU SDN BHD REF871531,Mutiara Hijau Sdn Bhd,Shopping,train
+FPX PAYMENT MUTARA HIJAU SDN BHD KUANTAN REF353269,Mutiara Hijau Sdn Bhd,Shopping,train
+FPX PAYMENT MUTIAR HIJAU SHAH ALAM REF285539,Mutiara Hijau Sdn Bhd,Shopping,train
+POS PURCHASE MUTIARA HIJAU SDN BHD,Mutiara Hijau Sdn Bhd,Shopping,train
+DUITNOW QR MUTIARA HIJAU S IPOH,Mutiara Hijau Sdn Bhd,Shopping,train
+FPX PAYMENT MUTIARA HIJAU SDN BHD,Mutiara Hijau Sdn Bhd,Shopping,train
+MUTIARA HIJAU REF226268,Mutiara Hijau Sdn Bhd,Shopping,train
+KDI SERBA DUA RINGGIT REF548587,Kedai Serba Dua Ringgit,Shopping,train
+CARD TXN KEDAI SERBA DU,Kedai Serba Dua Ringgit,Shopping,train
+KEDAI SERBA DUA RINGGIT KOTA BHARU,Kedai Serba Dua Ringgit,Shopping,train
+KDAI SERBA DUA R SHAH ALAM,Kedai Serba Dua Ringgit,Shopping,train
+KEDI SERBA DUA RINGGIT,Kedai Serba Dua Ringgit,Shopping,train
+CARD TXN KDI SERBA DUA RINGGIT PENANG,Kedai Serba Dua Ringgit,Shopping,train
+CARD TXN KEDAI SERBA DUA RINGGIT,Kedai Serba Dua Ringgit,Shopping,train
+KDI SERBA DUA RINGGIT,Kedai Serba Dua Ringgit,Shopping,train
+FPX PAYMENT KDI SERBA DUA RINGGIT,Kedai Serba Dua Ringgit,Shopping,train
+KEDAI SERBA DUA RINGGIT,Kedai Serba Dua Ringgit,Shopping,train
+POS PURCHASE KDI SERBA DUA R PENANG,Kedai Serba Dua Ringgit,Shopping,train
+IBG KEDAI SERBA DU KUALA LUMPUR,Kedai Serba Dua Ringgit,Shopping,train
+KEDAI SERBA DUA RINGGIT,Kedai Serba Dua Ringgit,Shopping,train
+KEDAI SERBA DUA RINGGIT IPOH,Kedai Serba Dua Ringgit,Shopping,train
+IBG KEDAI SERBA DUA RINGGIT KUALA LUMPUR,Kedai Serba Dua Ringgit,Shopping,train
+PUSAT BELI-BELAH UTAMA,Pusat Beli-Belah Utama,Shopping,train
+PUSAT BELI-BELA,Pusat Beli-Belah Utama,Shopping,train
+IBG PUSAT BELI-BELAH UTAMA JOHOR BAHRU REF153357,Pusat Beli-Belah Utama,Shopping,train
+IBG PUSAT BEL-BELAH UTAMA REF158602,Pusat Beli-Belah Utama,Shopping,train
+PUSAT BELI-BELAH UTAMA,Pusat Beli-Belah Utama,Shopping,train
+PUSAT BELI-BELAH UTAMA PETALING JAYA,Pusat Beli-Belah Utama,Shopping,train
+CARD TXN PUSAT BELI-BELAH,Pusat Beli-Belah Utama,Shopping,train
+Card Txn Pusat Beli-Belah Ut,Pusat Beli-Belah Utama,Shopping,train
+DUITNOW QR PUSAT BELI-BELAH UTAMA,Pusat Beli-Belah Utama,Shopping,train
+DEBIT CARD PUSAT BELI-BELA SHAH ALAM,Pusat Beli-Belah Utama,Shopping,train
+POS PURCHASE PUSAT BELI-BELAH UTAMA KOTA BHARU,Pusat Beli-Belah Utama,Shopping,train
+DEBIT CARD PUSAT BLI-BELAH UTAMA,Pusat Beli-Belah Utama,Shopping,train
+PUSAT BELI-BELAH,Pusat Beli-Belah Utama,Shopping,train
+PUSAT BELI-BELAH UTAMA,Pusat Beli-Belah Utama,Shopping,train
+FPX PAYMENT PUSAT BELI-BELAH UTAMA,Pusat Beli-Belah Utama,Shopping,train
+DEBIT CARD PAWAGAM BNTANG,Pawagam Bintang Cinema,Entertainment,holdout
+PAWAGAM BINTAN KUANTAN,Pawagam Bintang Cinema,Entertainment,holdout
+DEBIT CARD PAWAGAM BINTANG CINEMA REF905974,Pawagam Bintang Cinema,Entertainment,holdout
+PAWAGAM BINTANG CINEMA,Pawagam Bintang Cinema,Entertainment,holdout
+Duitnow Qr Pawagam Bintang Cinema Kuantan,Pawagam Bintang Cinema,Entertainment,holdout
+DUITNOW QR PAWAGAM BINTANG CIN,Pawagam Bintang Cinema,Entertainment,holdout
+DUITNOW QR PAWAGAM BINTANG REF676225,Pawagam Bintang Cinema,Entertainment,holdout
+FPX PAYMENT PAWAGAM BINTANG CINEMA IPOH,Pawagam Bintang Cinema,Entertainment,holdout
+Duitnow Qr Pwagam Bintang Cin,Pawagam Bintang Cinema,Entertainment,holdout
+DUITNOW QR PAWAGAM BINTANG CINEMA REF918410,Pawagam Bintang Cinema,Entertainment,holdout
+FPX PAYMENT PAWAGAM BINTANG CIN REF290847,Pawagam Bintang Cinema,Entertainment,holdout
+PAWAGAM BINTANG CINEMA,Pawagam Bintang Cinema,Entertainment,holdout
+IBG PAWAGAM BINTANG CINEMA REF706957,Pawagam Bintang Cinema,Entertainment,holdout
+PAWAGAM BNTANG CIN,Pawagam Bintang Cinema,Entertainment,holdout
+PAWAGAM BINTANG CINEMA,Pawagam Bintang Cinema,Entertainment,holdout
+STRIMFLX LANGGANAN,StrimFlix Langganan,Entertainment,holdout
+STRIMFLIX LANGGAN,StrimFlix Langganan,Entertainment,holdout
+DUITNOW QR STRIMFLIX LANGGANAN,StrimFlix Langganan,Entertainment,holdout
+STRIMFLIX LANGGANAN SHAH ALAM,StrimFlix Langganan,Entertainment,holdout
+IBG STRIMFLIX LANGGANAN,StrimFlix Langganan,Entertainment,holdout
+STRIMFLIX LANGGANAN REF915008,StrimFlix Langganan,Entertainment,holdout
+STRIMFLIX LANGGANAN PENANG,StrimFlix Langganan,Entertainment,holdout
+FPX PAYMENT STRIMFLIX LANGGANAN IPOH,StrimFlix Langganan,Entertainment,holdout
+STRIMFLIX LANGGANAN PENANG,StrimFlix Langganan,Entertainment,holdout
+DEBIT CARD STRIMFLIX LANGGANAN IPOH,StrimFlix Langganan,Entertainment,holdout
+STRIMFLIX LANGGANAN IPOH,StrimFlix Langganan,Entertainment,holdout
+FPX PAYMENT STRIMFLIX LANGGANAN KUALA LUMPUR,StrimFlix Langganan,Entertainment,holdout
+CARD TXN STRIMFLIX LANGGANAN,StrimFlix Langganan,Entertainment,holdout
+FPX PAYMENT STRIMFLIX LANGGANAN,StrimFlix Langganan,Entertainment,holdout
+STRIMFLIX LANGGANAN,StrimFlix Langganan,Entertainment,holdout
+DEBIT CARD KARAKE SUARA EMAS KOTA BHARU,Karaoke Suara Emas,Entertainment,train
+KARAOKE SUARA EMAS JOHOR BAHRU,Karaoke Suara Emas,Entertainment,train
+KARAOKE SUARA EMAS KUANTAN REF548187,Karaoke Suara Emas,Entertainment,train
+DEBIT CARD KARAOKE SUARA EMAS,Karaoke Suara Emas,Entertainment,train
+KARAOKE SUARA EMAS REF929359,Karaoke Suara Emas,Entertainment,train
+CARD TXN KARAOKE SUARA EMAS,Karaoke Suara Emas,Entertainment,train
+KARAOKE SUARA EMAS KOTA BHARU,Karaoke Suara Emas,Entertainment,train
+KARAOKE SUARA EMAS,Karaoke Suara Emas,Entertainment,train
+DUITNOW QR KARAOKE SUARA EMAS,Karaoke Suara Emas,Entertainment,train
+DEBIT CARD KARAOKE SUARA EMAS REF306639,Karaoke Suara Emas,Entertainment,train
+KARAOKE SUARA EMAS,Karaoke Suara Emas,Entertainment,train
+POS PURCHASE KARAOKE SUAR EMAS,Karaoke Suara Emas,Entertainment,train
+KARAOKE SUARA E PENANG,Karaoke Suara Emas,Entertainment,train
+DEBIT CARD KARAOKE SARA EMA KOTA BHARU,Karaoke Suara Emas,Entertainment,train
+KARAOKE SUARA EMAS,Karaoke Suara Emas,Entertainment,train
+TAMAN TEMA AIR RIA KUANTAN REF839085,Taman Tema Air Ria,Entertainment,train
+TAMAN TEMA AIR,Taman Tema Air Ria,Entertainment,train
+Taman Tema Air Ria,Taman Tema Air Ria,Entertainment,train
+CARD TXN TAMAN TEMA AIR R KOTA BHARU,Taman Tema Air Ria,Entertainment,train
+TAMAN TEMA AIR RI,Taman Tema Air Ria,Entertainment,train
+DEBIT CARD TAMAN TEMA AIR RIA SHAH ALAM,Taman Tema Air Ria,Entertainment,train
+IBG TAMAN TEMA AIR RIA KUALA LUMPUR,Taman Tema Air Ria,Entertainment,train
+Fpx Payment Taman Tema Air Ria Kuantan,Taman Tema Air Ria,Entertainment,train
+DUITNOW QR TAMAN TMA AIR RIA KUANTAN REF675029,Taman Tema Air Ria,Entertainment,train
+TAMAN TEMA AIR RIA JOHOR BAHRU,Taman Tema Air Ria,Entertainment,train
+TAMAN TEMA AIR RIA KUANTAN,Taman Tema Air Ria,Entertainment,train
+TAMAN TEMA AIR RIA,Taman Tema Air Ria,Entertainment,train
+IBG TAMAN TEMA AIR RIA KUALA LUMPUR REF262010,Taman Tema Air Ria,Entertainment,train
+TAMAN TEMA AIR RIA,Taman Tema Air Ria,Entertainment,train
+TAMAN TEMA AIR RIA KOTA BHARU,Taman Tema Air Ria,Entertainment,train
+POS PURCHASE BOLING PIN PANTAS,Boling Pin Pantas,Entertainment,train
+CARD TXN BLING PIN PANT SHAH ALAM,Boling Pin Pantas,Entertainment,train
+FPX PAYMENT BOLING PIN PANTAS,Boling Pin Pantas,Entertainment,train
+BOLING PIN PANTAS,Boling Pin Pantas,Entertainment,train
+IBG BOLING PIN PANTAS SHAH ALAM,Boling Pin Pantas,Entertainment,train
+DEBIT CARD BOLING PIN PANTAS,Boling Pin Pantas,Entertainment,train
+BOLING PIN PANTAS,Boling Pin Pantas,Entertainment,train
+DUITNOW QR BOLING PIN PANTAS REF466568,Boling Pin Pantas,Entertainment,train
+CARD TXN BOLING PIN PANTAS REF371373,Boling Pin Pantas,Entertainment,train
+BOLING PIN PANTAS REF622519,Boling Pin Pantas,Entertainment,train
+DUITNOW QR BOLING PIN PANTAS REF450099,Boling Pin Pantas,Entertainment,train
+CARD TXN BOLING PIN PANTAS KOTA BHARU,Boling Pin Pantas,Entertainment,train
+BOLING PIN PANTAS REF960405,Boling Pin Pantas,Entertainment,train
+Boling Pin Pant,Boling Pin Pantas,Entertainment,train
+BOLING PIN PANTAS JOHOR BAHRU REF871889,Boling Pin Pantas,Entertainment,train
+Debit Card Tiket Konsert Muda Petaling Jaya,Tiket Konsert Mudah,Entertainment,train
+FPX PAYMENT TIKET KONSERT MUDAH KUANTAN,Tiket Konsert Mudah,Entertainment,train
+FPX PAYMENT TIKT KONSERT MUDAH KUANTAN,Tiket Konsert Mudah,Entertainment,train
+TIKET KONSERT MUDAH,Tiket Konsert Mudah,Entertainment,train
+TIKET KONSERT MUDAH SHAH ALAM,Tiket Konsert Mudah,Entertainment,train
+TIKT KONSERT MUDAH SHAH ALAM REF418582,Tiket Konsert Mudah,Entertainment,train
+IBG TIKET KONSERT MUDAH REF598027,Tiket Konsert Mudah,Entertainment,train
+FPX PAYMENT TIKET KONSERT MUDAH,Tiket Konsert Mudah,Entertainment,train
+TIKET KONSRT MUDAH JOHOR BAHRU,Tiket Konsert Mudah,Entertainment,train
+Tiket Konsert Mudah,Tiket Konsert Mudah,Entertainment,train
+TIKET KONSERT MUDAH JOHOR BAHRU,Tiket Konsert Mudah,Entertainment,train
+TIKET KONSERT MUDAH PETALING JAYA REF431293,Tiket Konsert Mudah,Entertainment,train
+TIKET KONSERT MUDAH,Tiket Konsert Mudah,Entertainment,train
+POS PURCHASE TIKET KONSERT MUDAH,Tiket Konsert Mudah,Entertainment,train
+DEBIT CARD TIKET KNSERT MUDAH JOHOR BAHRU,Tiket Konsert Mudah,Entertainment,train
+KDI GAME DIGITAL REF510708,Kedai Game Digital,Entertainment,train
+DUITNOW QR KDI GAME DIGITAL,Kedai Game Digital,Entertainment,train
+KEDAI GAME DIGITAL REF555461,Kedai Game Digital,Entertainment,train
+DEBIT CARD KEDAI GAME DIGITAL KUALA LUMPUR,Kedai Game Digital,Entertainment,train
+KDI GAME DIGITAL SHAH ALAM,Kedai Game Digital,Entertainment,train
+FPX PAYMENT KDI GAME DIGITAL,Kedai Game Digital,Entertainment,train
+DUITNOW QR KEDAI GAME DIGITAL,Kedai Game Digital,Entertainment,train
+KDI GME DIGITAL KUALA LUMPUR,Kedai Game Digital,Entertainment,train
+Ibg Kdi Game Digital,Kedai Game Digital,Entertainment,train
+KDI GAME DIGITAL IPOH,Kedai Game Digital,Entertainment,train
+FPX PAYMENT KDI GAME DIGITAL,Kedai Game Digital,Entertainment,train
+DUITNOW QR KDAI GAME DIGITAL,Kedai Game Digital,Entertainment,train
+KEDAI GAME DIGITAL KOTA BHARU,Kedai Game Digital,Entertainment,train
+IBG KEDAI GAME DIGITAL SHAH ALAM,Kedai Game Digital,Entertainment,train
+KDI GAME DIGITAL,Kedai Game Digital,Entertainment,train
+IBG PUSAT TUISYEN CEMERLANG IPOH,Pusat Tuisyen Cemerlang,Education,train
+DUITNOW QR PUSAT TUISYEN CEMERL,Pusat Tuisyen Cemerlang,Education,train
+Duitnow Qr Pusat Tuisyen Cemerlang,Pusat Tuisyen Cemerlang,Education,train
+DUITNOW QR PUSAT TUISYEN CEMRLANG IPOH REF584016,Pusat Tuisyen Cemerlang,Education,train
+PUSAT TUISYEN CEMERLANG,Pusat Tuisyen Cemerlang,Education,train
+FPX PAYMENT PUSAT TUISYEN CEMERLANG KUANTAN REF536496,Pusat Tuisyen Cemerlang,Education,train
+DEBIT CARD PUSAT TUISYEN CEMERLANG REF941790,Pusat Tuisyen Cemerlang,Education,train
+DUITNOW QR PUSAT TUISYEN CEM,Pusat Tuisyen Cemerlang,Education,train
+PUSAT TUISYEN CEMERLANG IPOH,Pusat Tuisyen Cemerlang,Education,train
+IBG PUSAT TUISYEN CEME KOTA BHARU,Pusat Tuisyen Cemerlang,Education,train
+FPX PAYMENT PUSAT TUISYEN CEMERLANG IPOH,Pusat Tuisyen Cemerlang,Education,train
+Pusat Tuisyen Cemrlang,Pusat Tuisyen Cemerlang,Education,train
+PUSAT TUISYEN CEME,Pusat Tuisyen Cemerlang,Education,train
+FPX PAYMENT PUSAT TUISYEN CEMERLANG REF827585,Pusat Tuisyen Cemerlang,Education,train
+Ibg Pusat Tuisyen Cemerlang,Pusat Tuisyen Cemerlang,Education,train
+KDI BUKU ILMU REF630745,Kedai Buku Ilmu,Education,holdout
+DEBIT CARD KEDAI BUKU ILMU SHAH ALAM,Kedai Buku Ilmu,Education,holdout
+KDI BUKU ILMU,Kedai Buku Ilmu,Education,holdout
+KEDAI BUKU ILMU,Kedai Buku Ilmu,Education,holdout
+FPX PAYMENT KDI BUKU ILMU,Kedai Buku Ilmu,Education,holdout
+KEDAI BUKU ILMU SHAH ALAM,Kedai Buku Ilmu,Education,holdout
+DUITNOW QR KDI BUKU ILM,Kedai Buku Ilmu,Education,holdout
+DEBIT CARD KDI BUKU ILMU PENANG,Kedai Buku Ilmu,Education,holdout
+IBG KEDAI BUKU ILMU,Kedai Buku Ilmu,Education,holdout
+KDI BUKU LMU,Kedai Buku Ilmu,Education,holdout
+Kedai Buku Ilmu Ipoh,Kedai Buku Ilmu,Education,holdout
+IBG KEDAI BUKU ILMU SHAH ALAM,Kedai Buku Ilmu,Education,holdout
+POS PURCHASE KEDAI BUKU ILMU,Kedai Buku Ilmu,Education,holdout
+CARD TXN KDI BKU ILMU JOHOR BAHRU,Kedai Buku Ilmu,Education,holdout
+KDI BUKU ILMU,Kedai Buku Ilmu,Education,holdout
+KOLEJ KOMUNITI CONTOH,Kolej Komuniti Contoh,Education,train
+KOLEJ KOMUNITI CONTOH,Kolej Komuniti Contoh,Education,train
+DUITNOW QR KOLEJ KOMUNITI CONTOH,Kolej Komuniti Contoh,Education,train
+DUITNOW QR KOLEJ KOMUNITI CONTOH IPOH,Kolej Komuniti Contoh,Education,train
+DEBIT CARD KOLEJ KOMUNITI CONTOH,Kolej Komuniti Contoh,Education,train
+POS PURCHASE KOLEJ KOMUNITI CONTOH KUANTAN REF224650,Kolej Komuniti Contoh,Education,train
+IBG KOLEJ KOMUNITI CONTOH,Kolej Komuniti Contoh,Education,train
+POS PURCHASE KOLEJ KOMUNITI CO KOTA BHARU,Kolej Komuniti Contoh,Education,train
+KOLEJ KOMUNITI CONTOH,Kolej Komuniti Contoh,Education,train
+KOLEJ KOMUNITI CONTOH KUANTAN,Kolej Komuniti Contoh,Education,train
+DEBIT CARD KOLEJ KOMUNITI CO REF227986,Kolej Komuniti Contoh,Education,train
+DEBIT CARD KOLEJ KOMUNITI CONTOH SHAH ALAM,Kolej Komuniti Contoh,Education,train
+KOLEJ KOMUNITI CONTOH PETALING JAYA,Kolej Komuniti Contoh,Education,train
+KOLEJ KOMUNITI CONTOH KOTA BHARU REF240137,Kolej Komuniti Contoh,Education,train
+IBG KOLEJ KOMUNITI CONTOH,Kolej Komuniti Contoh,Education,train
+KURSUS ONLINE PANDAI,Kursus Online Pandai,Education,holdout
+DUITNOW QR KURSUS ONLINE PANDAI KOTA BHARU,Kursus Online Pandai,Education,holdout
+POS PURCHASE KURSUS ONLIN PANDAI,Kursus Online Pandai,Education,holdout
+DUITNOW QR KURSUS ONLINE PANDAI,Kursus Online Pandai,Education,holdout
+POS PURCHASE KURSUS ONLINE PANDAI,Kursus Online Pandai,Education,holdout
+DEBIT CARD KURSUS ONLINE PANDAI,Kursus Online Pandai,Education,holdout
+KURSUS ONLINE PANDAI PETALING JAYA,Kursus Online Pandai,Education,holdout
+KURSUS ONLINE PANDAI,Kursus Online Pandai,Education,holdout
+Kursus Online Pandai Kuantan,Kursus Online Pandai,Education,holdout
+IBG KURSUS NLINE PANDAI SHAH ALAM,Kursus Online Pandai,Education,holdout
+Pos Purchase Kursus Online Pandai,Kursus Online Pandai,Education,holdout
+POS PURCHASE KURSUS ONLINE PANDAI JOHOR BAHRU,Kursus Online Pandai,Education,holdout
+KURSUS ONLNE PANDAI KOTA BHARU REF391908,Kursus Online Pandai,Education,holdout
+DUITNOW QR KURSUS ONLINE PANDAI,Kursus Online Pandai,Education,holdout
+KURSUS ONLINE PANDAI REF368976,Kursus Online Pandai,Education,holdout
+DUITNOW QR TADIKA CERIA KIDS,Tadika Ceria Kids,Education,train
+Pos Purchase Tadika Cria Kids,Tadika Ceria Kids,Education,train
+Debit Card Tadika Ceria Kids Kuala Lumpur,Tadika Ceria Kids,Education,train
+IBG TADIKA CERIA KIDS,Tadika Ceria Kids,Education,train
+TADIKA CERIA KIDS,Tadika Ceria Kids,Education,train
+IBG TADIKA CERIA KIDS KUANTAN,Tadika Ceria Kids,Education,train
+CARD TXN TADIKA CERIA KIDS PETALING JAYA,Tadika Ceria Kids,Education,train
+FPX PAYMENT TADIKA CERIA KIDS REF224758,Tadika Ceria Kids,Education,train
+POS PURCHASE TADIKA CERIA KIDS JOHOR BAHRU REF213051,Tadika Ceria Kids,Education,train
+IBG TDIKA CERIA KIDS PENANG REF586290,Tadika Ceria Kids,Education,train
+DEBIT CARD TADIKA CRIA KIDS PENANG,Tadika Ceria Kids,Education,train
+Fpx Payment Tadika Ceria Kids,Tadika Ceria Kids,Education,train
+FPX PAYMENT TADIKA CERIA KIDS,Tadika Ceria Kids,Education,train
+FPX PAYMENT TADIKA CERIA KDS PENANG,Tadika Ceria Kids,Education,train
+CARD TXN TADIKA CERIA KIDS PENANG,Tadika Ceria Kids,Education,train
+IBG DUITNOW TRANSFER SIT PENANG REF686157,DuitNow Transfer Siti,Other,train
+Duitnow Transfer Siti Ref564325,DuitNow Transfer Siti,Other,train
+FPX PAYMENT DUITNOW TRANSFER SITI REF557417,DuitNow Transfer Siti,Other,train
+DUITNOW TRANSFER SITI PENANG,DuitNow Transfer Siti,Other,train
+DUITNOW TRANSFER SITI,DuitNow Transfer Siti,Other,train
+CARD TXN DUITNOW TRANSF,DuitNow Transfer Siti,Other,train
+IBG DUITNOW TRANSFER SITI REF367519,DuitNow Transfer Siti,Other,train
+DUITNOW TRANSFER SITI JOHOR BAHRU,DuitNow Transfer Siti,Other,train
+DUITNOW QR DUITNOW TRANSFER SITI PENANG,DuitNow Transfer Siti,Other,train
+DUITNOW TRANSF,DuitNow Transfer Siti,Other,train
+Fpx Payment Ditnow Transfer Siti,DuitNow Transfer Siti,Other,train
+DUITNOW TRANSFER,DuitNow Transfer Siti,Other,train
+Pos Purchase Duitnow Transfer Si Ref501649,DuitNow Transfer Siti,Other,train
+DUITNOW TRANSFER SITI,DuitNow Transfer Siti,Other,train
+Debit Card Duitnow Transf,DuitNow Transfer Siti,Other,train
+CARD TXN ATM CASH WITHDRAWAL,ATM Cash Withdrawal,Other,holdout
+POS PURCHASE ATM CASH WITHDRAWL,ATM Cash Withdrawal,Other,holdout
+DEBIT CARD ATM CASH WITHDRAWAL,ATM Cash Withdrawal,Other,holdout
+ATM CASH WITHDRAWAL,ATM Cash Withdrawal,Other,holdout
+IBG ATM CASH WITHDRAWAL,ATM Cash Withdrawal,Other,holdout
+ATM CASH WTHDRAWAL PETALING JAYA,ATM Cash Withdrawal,Other,holdout
+ATM CASH WITHDRWAL,ATM Cash Withdrawal,Other,holdout
+DUITNOW QR ATM CASH WITHDRAWAL REF652838,ATM Cash Withdrawal,Other,holdout
+ATM CASH WTHDRAWAL,ATM Cash Withdrawal,Other,holdout
+Pos Purchase Atm Cash Withdrawal Ref824750,ATM Cash Withdrawal,Other,holdout
+CARD TXN ATM CASH WITHDRAWAL,ATM Cash Withdrawal,Other,holdout
+CARD TXN ATM CASH WITHDRAWAL,ATM Cash Withdrawal,Other,holdout
+CARD TXN ATM CASH WITHDRAWAL JOHOR BAHRU,ATM Cash Withdrawal,Other,holdout
+DUITNOW QR ATM CASH WITHDRAWAL KOTA BHARU,ATM Cash Withdrawal,Other,holdout
+ATM CASH WITHDRAWAL,ATM Cash Withdrawal,Other,holdout
+DEBIT CARD CAJ PERKHIDMATA,Caj Perkhidmatan Bank,Other,train
+DUITNOW QR CJ PERKHIDMATAN BANK,Caj Perkhidmatan Bank,Other,train
+CAJ PERKHIDMATAN BANK JOHOR BAHRU,Caj Perkhidmatan Bank,Other,train
+CAJ PERKHIDMATAN BANK REF452831,Caj Perkhidmatan Bank,Other,train
+FPX PAYMENT CAJ PERKHIDMTAN BANK,Caj Perkhidmatan Bank,Other,train
+Ibg Caj Perkhidmatan Bank,Caj Perkhidmatan Bank,Other,train
+DEBIT CARD CAJ PERKHIDMATN BANK,Caj Perkhidmatan Bank,Other,train
+CAJ PERKHDMATAN BANK KUALA LUMPUR,Caj Perkhidmatan Bank,Other,train
+FPX PAYMENT CAJ PERKHIDMAT,Caj Perkhidmatan Bank,Other,train
+Caj Perkhidmatan Bank,Caj Perkhidmatan Bank,Other,train
+CARD TXN CAJ PERKHIDMATAN BANK REF639570,Caj Perkhidmatan Bank,Other,train
+Caj Perkhidmatan Bank Kuantan,Caj Perkhidmatan Bank,Other,train
+CAJ PERKHIDMATAN BANK REF605793,Caj Perkhidmatan Bank,Other,train
+DUITNOW QR CAJ PERKHIDMATAN BANK,Caj Perkhidmatan Bank,Other,train
+IBG CAJ PERKHIDMAT PENANG,Caj Perkhidmatan Bank,Other,train
+DERMA MASJID KARIAH KUALA LUMPUR,Derma Masjid Kariah,Other,train
+DUITNOW QR DERMA MASJID KARIAH,Derma Masjid Kariah,Other,train
+DERMA MASJID KARIAH PENANG,Derma Masjid Kariah,Other,train
+DERMA MASJID KARIAH IPOH,Derma Masjid Kariah,Other,train
+DERMA MASJID KARIAH,Derma Masjid Kariah,Other,train
+DERMA MASJID KARIAH REF988436,Derma Masjid Kariah,Other,train
+POS PURCHASE DERMA MASJID KARI,Derma Masjid Kariah,Other,train
+DERMA MASJID KARIAH SHAH ALAM REF965334,Derma Masjid Kariah,Other,train
+POS PURCHASE DERMA MASJID KARIAH JOHOR BAHRU,Derma Masjid Kariah,Other,train
+CARD TXN DERMA MASJID KARIAH,Derma Masjid Kariah,Other,train
+CARD TXN DERMA MASJID KARIAH,Derma Masjid Kariah,Other,train
+DERMA MASJID KARAH,Derma Masjid Kariah,Other,train
+DEBIT CARD DERMA MASJID KARIAH SHAH ALAM,Derma Masjid Kariah,Other,train
+DERMA MASJID KARIAH,Derma Masjid Kariah,Other,train
+DERMA MASJID K JOHOR BAHRU,Derma Masjid Kariah,Other,train
+POS PURCHASE KIRIMAN POS KILAT,Kiriman Pos Kilat,Other,holdout
+CARD TXN KIRIMAN POS KILA,Kiriman Pos Kilat,Other,holdout
+DUITNOW QR KIRIMAN POS KILAT REF728774,Kiriman Pos Kilat,Other,holdout
+DEBIT CARD KIRIMAN POS KILAT,Kiriman Pos Kilat,Other,holdout
+IBG KIRIMAN PS KILAT PETALING JAYA,Kiriman Pos Kilat,Other,holdout
+Kiriman Pos Kilat,Kiriman Pos Kilat,Other,holdout
+KIRIMAN POS KILAT PETALING JAYA,Kiriman Pos Kilat,Other,holdout
+DEBIT CARD KIRIMAN POS KILAT,Kiriman Pos Kilat,Other,holdout
+CARD TXN KIRIMAN POS KILAT KOTA BHARU,Kiriman Pos Kilat,Other,holdout
+KIRIMAN POS KILAT,Kiriman Pos Kilat,Other,holdout
+KIRIMAN POS KILAT,Kiriman Pos Kilat,Other,holdout
+Duitnow Qr Kiriman Pos Kilat Petaling Jaya,Kiriman Pos Kilat,Other,holdout
+KIRIMAN POS KILAT IPOH,Kiriman Pos Kilat,Other,holdout
+DEBIT CARD KIRIMAN POS KI REF301900,Kiriman Pos Kilat,Other,holdout
+KIRIMAN POS KILAT,Kiriman Pos Kilat,Other,holdout
