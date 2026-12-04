@@ -11,6 +11,8 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 
 from expenses import db
+from expenses.categorise import categorise_transaction
+from expenses.duplicates import flag_duplicates
 from expenses.validate import check_upload, mask_long_numbers, parse_amount, parse_date
 
 # Header names we recognise, after lower-casing and removing spaces and punctuation.
@@ -192,19 +194,28 @@ def summarise_reasons(rejected: list[RejectedRow]) -> str:
     return "; ".join(f"{reason}: {n}" for reason, n in counts.most_common()) or "none"
 
 
+def file_hash(data: bytes) -> str:
+    """SHA-256 of the file's bytes: the same content always gives the same hash (AC19)."""
+    return hashlib.sha256(data).hexdigest()
+
+
 def import_csv(
     conn: sqlite3.Connection,
     file_name: str,
     data: bytes,
     mapping: ColumnMapping | None = None,
-    categorise: Callable[[sqlite3.Connection, db.Transaction], db.Transaction] | None = None,
+    categorise: Callable[[sqlite3.Connection, db.Transaction], db.Transaction] | None = (
+        categorise_transaction
+    ),
 ) -> ImportResult:
     """Import a statement CSV. File-level problems raise ImportProblem and save nothing.
     Otherwise good rows are saved, bad rows are returned with reasons, and one import_log
     row is written, all in one database transaction.
 
-    `categorise` is the hook for issue #2: it receives each transaction before saving and
-    returns it with category fields filled in."""
+    `categorise` receives each transaction before saving and returns it with the category
+    fields filled in; the default is the rules in categorise.py (AC12, AC13). Pass None to
+    save rows uncategorised. Every row is checked for possible duplicates (AC18). The caller
+    checks duplicates.find_previous_import first to warn about a re-imported file (AC19)."""
     try:
         text = check_upload(file_name, data)
     except ValueError as problem:
@@ -214,12 +225,13 @@ def import_csv(
         mapping = guess_mapping(header)
     transactions, rejected = apply_mapping(header, rows, mapping)
 
-    result = ImportResult(file_name=file_name, file_hash=hashlib.sha256(data).hexdigest(),
+    result = ImportResult(file_name=file_name, file_hash=file_hash(data),
                           data_rows=len(rows), transactions=transactions, rejected=rejected)
     for t in transactions:
         t.file_hash = result.file_hash
     if categorise is not None:
         result.transactions = [categorise(conn, t) for t in transactions]
+    flag_duplicates(conn, result.transactions)
 
     with conn:  # commit everything together, or nothing if an error happens
         db.insert_transactions(conn, result.transactions)

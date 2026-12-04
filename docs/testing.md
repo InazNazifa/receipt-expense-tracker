@@ -41,13 +41,34 @@ Tests use an in-memory SQLite database (`db.connect(":memory:")`) and the commit
 | Sample data | Generator reproduces the committed files byte for byte; 150+ row month; 6 months; labelled set 1,000+ rows, split by merchant, all 10 categories in hold-out | `test_sample_data.py` |
 | #2 hook | `categorise` callback fills category before saving | `test_categorise_hook_runs_before_saving` |
 
+## Test cases (issue #2)
+
+| AC | Case | Test |
+|---|---|---|
+| AC7 | November sample (177 rows) imported and categorised under 60 s; time printed | `test_categorise.py::test_sample_month_imported_and_categorised_in_under_60_seconds` |
+| AC12 | After importing the sample, every row has category 1-10, confidence 0-1, source rule/model/user; review rows are Other | `test_every_imported_row_has_a_category` |
+| AC13 | Keyword rule gives category, 0.9, `rule`; unknown merchant gives Other, 0.0, flagged for review; user rule beats keyword rule | `test_keyword_rule_gives_category_with_confidence_0_9`, `test_unknown_merchant_is_other_and_flagged_for_review`, `test_user_rule_beats_keyword_rule` |
+| AC13 | Whole-word matching (`rest` not in `interest`, `pasar` not in `pasaraya`); longest pattern wins | `test_whole_word_matching`, `test_longer_keyword_wins_over_shorter` |
+| AC13 | Model slot is used only when no rule matches | `test_model_slot_runs_only_when_no_rule_matches` |
+| AC14 | Precision/recall/accuracy on a hand-worked example; the measured hold-out figure appears in `methodology.md`; no keyword is a hold-out merchant name | `test_evaluate_rules.py` (2), `test_seed_rules_never_use_a_holdout_merchant_name` |
+| AC16 | Correction sets category, confidence 1.0, source `user`, clears review, is committed | `test_correction_sets_user_category_and_persists` |
+| AC16 | Unknown category, empty category, unknown id: `ValueError`, nothing changed | `test_bad_correction_gives_message_and_changes_nothing` (3 cases) |
+| AC17 | Correct one merchant, import a second file (with a `REF` number and a bank prefix): user's category wins over the keyword rule | `test_correction_is_used_for_the_next_import` |
+| AC17 | Correcting again updates the same user rule; `REF` number dropped from the pattern | `test_correcting_again_updates_the_rule`, `test_rule_pattern_drops_reference_number` |
+| AC18 | Same date + amount + merchant (case and spaces ignored) in a later file, or twice in one file, is flagged; nothing deleted | `test_duplicates.py::test_same_date_amount_merchant_in_a_later_file_is_flagged`, `test_repeat_within_one_file_is_flagged` |
+| AC18 | Different day, amount or merchant: not flagged | `test_near_misses_are_not_flagged` (3 cases) |
+| AC18 | Keep clears the flag; remove deletes only flagged rows | `test_user_keeps_a_flagged_row`, `test_user_removes_a_flagged_row_only` |
+| AC19 | Earlier import of the same file found by hash; a different file is not | `test_previous_import_of_the_same_file_is_found` |
+| AC18 + AC19 | Re-importing anyway flags every repeated row | `test_reimporting_anyway_flags_every_row` |
+| AC30 (logic) | `delete_all` removes user rules, keeps all seed rules | `test_db.py::test_delete_all_empties_user_tables_and_keeps_reference_data` (updated) |
+
 ## Latest results
 
-Run 2026-12-04, branch `issue-1-csv-import`, Windows 10, Python 3.12.14, pytest 9.2.0,
+Run 2026-12-04, branch `issue-2-categorise`, Windows 10, Python 3.12.14, pytest 9.2.0,
 ruff 0.17.6.
 
 ```
-pytest -q          86 passed in 0.39s
+pytest -q          113 passed in 1.17s
 ruff check .       All checks passed!
 ```
 
@@ -55,11 +76,21 @@ ruff check .       All checks passed!
 |---|---|
 | `tests/test_validate.py` | 42 |
 | `tests/test_importers.py` | 29 |
+| `tests/test_categorise.py` | 16 |
 | `tests/test_db.py` | 10 |
+| `tests/test_duplicates.py` | 9 |
 | `tests/test_sample_data.py` | 4 |
+| `tests/test_evaluate_rules.py` | 2 |
 | `tests/test_smoke.py` | 1 |
 
-Import of the sample files (in-memory database, same machine, import only, no categorisation):
+**AC7:** `statement_bank_a_2026_11.csv`, 177 rows, imported **and categorised** in 0.060-0.062 s
+(three runs, in-memory database). Target under 60 s: met. After this import 68 of 177 rows are
+Other with `needs_review`, and 0 are flagged as duplicates.
+
+**AC14:** rules only, hold-out merchants: 99/360 = 27.5% (target 85%: missed). Training
+merchants: 669/705 = 94.9%. Per-category figures in `docs/methodology.md`.
+
+Issue #1 import timings (import only, no categorisation), kept for reference:
 
 | File | Data rows | OK | Rejected | Time |
 |---|---|---|---|---|
@@ -71,4 +102,3 @@ Import of the sample files (in-memory database, same machine, import only, no ca
 `bad_rows.csv` reason summary: `bad date: 2; empty description: 1; non-numeric amount: 1;
 amount out of range: 1; wrong number of columns: 1; missing amount: 1`.
 
-AC7 (import **and categorise** under 60 s) is measured in issue #2, once categorisation exists.

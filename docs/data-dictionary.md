@@ -17,13 +17,13 @@ One row per money movement.
 | merchant | TEXT, not null | Who was paid | any text; 12+ digit runs masked | CSV import: same as the cleaned description (statements have no merchant column) |
 | description | TEXT, not null | Statement text | any text; whitespace collapsed; 12+ digit runs masked to last 4 | CSV description column |
 | amount_sen | INTEGER, not null | Amount in sen | -9,999,999,999 to 9,999,999,999; negative = spending | CSV amount, or credit minus debit |
-| category_id | INTEGER, FK categories | Category | 1-10, or empty until categorised | issue #2 (categorisation); empty after issue #1 |
-| confidence | REAL | How sure the category is | 0 to 1, or empty | issue #2 (rule 1.0 / 0.9, model graded) |
-| category_source | TEXT | What set the category | `rule`, `model`, `user`, or empty | issue #2 |
-| needs_review | INTEGER | Category is a guess the user should check | 0, 1 (default 0) | issue #2 (set when the result is "Other") |
+| category_id | INTEGER, FK categories | Category | 1-10 (empty only if imported with `categorise=None`) | `categorise.py`: user rule, keyword rule, else 10 Other; or the user's correction |
+| confidence | REAL | How sure the category is | 0 to 1 | user rule or correction 1.0; keyword rule 0.9; Other (nothing matched) 0.0; model graded (issue #5) |
+| category_source | TEXT | What set the category | `rule` (built-in keyword, or the Other fallback), `model`, `user` (correction or the user's saved rule) | `categorise.py` |
+| needs_review | INTEGER | Category is a guess the user should check | 0, 1 (default 0) | 1 when nothing matched and the row became Other; cleared by a correction |
 | source | TEXT, not null | How the row came in | `csv`, `receipt`, `manual` | importer (`csv`) |
 | file_hash | TEXT | SHA-256 of the file it came from | 64 hex chars, or empty | importer |
-| is_duplicate_flag | INTEGER | Same date, amount and merchant as an earlier row | 0, 1 (default 0) | issue #2 (duplicate check) |
+| is_duplicate_flag | INTEGER | Same date, amount and merchant (trimmed, case-folded) as a saved row or an earlier row in the same file | 0, 1 (default 0) | `duplicates.flag_duplicates` on import; cleared by `keep_duplicate` |
 | created_at | TEXT, not null | When the row was saved (UTC) | `YYYY-MM-DD HH:MM:SS` | database default |
 
 Indexes: `txn_date`; `(txn_date, amount_sen, merchant)` for the duplicate check.
@@ -39,16 +39,20 @@ Fixed list, seeded by the schema. Ids are fixed so code and tests can refer to t
 
 ## merchant_rules
 
-Text patterns that decide a category (used from issue #2).
+Text patterns that decide a category. A pattern matches when it appears in the merchant as
+whole words, ignoring case; the longest matching pattern wins; `user` rules are checked before
+`seed` rules.
 
 | Column | Type | Meaning | Allowed values |
 |---|---|---|---|
 | id | INTEGER PK | Rule id | auto |
-| pattern | TEXT, not null | Text to look for in the merchant | any text |
+| pattern | TEXT, not null | Text to look for in the merchant | lower case; `seed`: a keyword such as `restoran`; `user`: the corrected merchant, case-folded, trailing `REF<digits>` removed |
 | category_id | INTEGER, FK categories, not null | Category to give | 1-10 |
 | created_by | TEXT, not null | Who made the rule | `seed` (built-in keyword), `user` (from a correction) |
 
-Unique on `(pattern, created_by)`.
+Unique on `(pattern, created_by)`. The 90 `seed` rows are inserted by `sql/schema.sql`
+(the only list of built-in keywords). A second correction of the same merchant updates the
+user rule's category.
 
 ## budgets
 

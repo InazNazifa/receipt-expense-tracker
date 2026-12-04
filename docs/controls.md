@@ -1,6 +1,7 @@
 # Controls
 
-Status: issue #1 (CSV import). Later issues add export escaping, delete-all screen, privacy notice.
+Status: issues #1 (CSV import) and #2 (categorise, corrections, duplicates). Later issues add
+export escaping, delete-all screen, privacy notice.
 
 ## Input checks: uploaded CSV (AC1, AC6)
 
@@ -59,6 +60,24 @@ never reaches the database. Example: `CARD 4111111111111111 PAYMENT` becomes
 - File problems: `ImportProblem` (a `ValueError`) with a message for the screen; no crash.
 - Row problems: collected as rejected rows; the import continues.
 - The insert of rows plus the log row is one database transaction: an error saves nothing.
+
+## Categorisation and corrections (issue #2)
+
+| Control | How |
+|---|---|
+| Every row categorised | `import_csv` categorises by default; unmatched rows become Other with `needs_review = 1` (AC12, AC13) |
+| Correction input checked | `correct_category` refuses a category not in the fixed list or an unknown transaction id with a `ValueError` message; nothing changes |
+| Correction is atomic | the row update and the user rule are one database transaction |
+| Rule text is data | patterns are matched with `re.escape`, so a merchant containing `.*` or `(` cannot act as a regular expression; stored with placeholders |
+| Fair accuracy figure | keywords chosen from training merchants only; a test checks no keyword is a hold-out merchant name; the real figure is published (AC14, `docs/methodology.md`) |
+
+## Duplicates (issue #2)
+
+| Control | How |
+|---|---|
+| Nothing deleted automatically | possible duplicates are only flagged (AC18) |
+| Removal limited to flagged rows | `remove_duplicate` deletes only where `is_duplicate_flag = 1`; any other id returns False |
+| Re-import warning | `find_previous_import` returns the earlier import of the same file hash so the screen can ask first (AC19); if the user goes on, every repeated row is flagged |
 
 ## Privacy and data
 
