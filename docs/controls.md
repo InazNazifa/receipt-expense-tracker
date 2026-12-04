@@ -1,8 +1,8 @@
 # Controls
 
-Status: issues #1 (CSV import), #2 (categorise, corrections, duplicates), #5 (model),
-#3 + #4 (the app: export escaping, delete-all, demo mode, budgets input, no network calls) and
-#7 (receipt upload and confirm form).
+Status: v1.0.0. Covers issues #1 (CSV import), #2 (categorise, corrections, duplicates),
+#5 (model), #3 + #4 (the app: export escaping, delete-all, demo mode, budgets input, no
+network calls) and #7 (receipt upload and confirm form), plus responsible-AI notes at the end.
 
 ## Input checks: uploaded CSV (AC1, AC6)
 
@@ -181,3 +181,20 @@ only" and the sidebar says demo mode. Local mode keeps the data in the SQLite fi
   computer's public IP to print an "External URL". A normal local start
   (`streamlit run app.py`) does not. This is Streamlit's code, not the app's; no user data is
   in that request.
+
+## Responsible AI
+
+The app uses two automated guessers: the categorisation model (TF-IDF + logistic
+regression, AC15) and OCR on receipts (Tesseract, AC8-AC11). Neither makes a decision with
+consequences on its own.
+
+| Concern | Control |
+|---|---|
+| **Model limits are published, not hidden** | On merchants it has never seen the shipped pipeline is right 33.9% of the time (rules alone 27.5%, target 85% missed); the figures, confusion matrices and caveats (made-up data, hold-out seen while choosing settings) are in `docs/methodology.md`, the README and `docs/limitations.md`. The About page tells users to check rows marked "needs review". |
+| **Low confidence goes to a person** | Below the 0.30 threshold the model gives no answer: the row is Other with the **needs review** flag, shown in words in the table. When the model answers, `category_source = model` and its confidence are stored and exported, so every guess can be traced. |
+| **The user always wins** | The user's own rules and corrections come first and the model can never override them (AC13, tested); any category can be changed in the table (AC16). |
+| **A human confirms every OCR result** | Receipt fields are only a pre-fill. Nothing is saved until the user presses Confirm and save; fields not found are left blank rather than guessed; the text read is shown so the user can check it (AC10, tested). Blurred receipts are known to fail (0/3), including one confident wrong value, and the user guide says so. |
+| **Made-up training and test data** | The model is trained and measured only on made-up merchants from `scripts/make_sample_data.py`; no real person's data was used. This avoids privacy risk but means accuracy on real statements is unknown and probably lower; stated wherever the figures appear. |
+| **No automated decisions with consequences** | The app never deletes a duplicate, never moves money, never saves a receipt or changes a category without the user, and sends nothing anywhere. Unusual-spend and duplicate flags, budgets and the forecast are prompts to look, labelled as a rough guide and "not financial advice". |
+| **Bias and fairness** | The tool makes no decisions about people; the only harm from a wrong category is a wrong personal total, which the user can see and correct. Merchant names in Malay and English are both in the training data; other languages are not tested. |
+| **Reproducible and reviewable** | Training is deterministic (`scripts/train.py`), the model file is committed, evaluation scripts are in the repo, and a test checks the published figures match the model. |

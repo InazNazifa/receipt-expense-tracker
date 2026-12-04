@@ -1,7 +1,12 @@
 # Methodology
 
-Sections: categorisation (issue #2), the categorisation model (AC15), forecast and unusual
-spend (issue #5), receipt reading (issue #7, AC9, AC11).
+Sections: categorisation and corrections (issue #2), rules accuracy (AC14), the
+categorisation model (AC15), duplicates, speed (AC7), receipt reading (issue #7, AC9, AC11),
+forecast and unusual spend (issue #5). All figures were measured on made-up data on
+2026-12-04 and are re-measured whenever rules, model or data change
+(`docs/maintenance.md`). Assumptions are listed in `docs/requirements.md` section 7; the
+main ones used here are day-first dates (6), spend = debits only (7), "full month" (8),
+the duplicate key (9) and fixed rule confidences (10).
 
 ## Categorisation (AC12, AC13)
 
@@ -273,7 +278,9 @@ importing again. If the user goes ahead, every row of the repeat is flagged as a
 Importing and categorising the November sample statement (177 rows,
 `statement_bank_a_2026_11.csv`) into an in-memory database took **0.06 s** (three runs:
 0.060-0.062 s; Windows 10 laptop, Python 3.12.14). Target under 60 s: met.
-Test: `tests/test_categorise.py::test_sample_month_imported_and_categorised_in_under_60_seconds`.
+Test: `tests/test_categorise.py::test_sample_month_imported_and_categorised_in_under_60_seconds`
+(rules only). With the model, the app's default, the same import takes 0.11-0.13 s (three
+runs, 2026-12-04).
 
 ## Receipt reading (AC11)
 
@@ -466,12 +473,15 @@ outliers are caught; the unit tests do that with a planted one.
 ### In the app: stored categories, and "Other" skipped (issues #3, #4)
 
 The app checks unusual spend against the **stored** category, not the generator's label.
-With the rules-only categoriser, 365 of the 1,027 demo rows are Other, and Other mixes
-everything the rules did not recognise. A first run of the demo flagged **56 rows, all in
-Other** (for example a RM 129.00 broadband bill "4.3× the usual RM 29.94 for Other"): noise,
-not unusual spending. So `unusual.SKIPPED_CATEGORIES = {"Other"}`: rows in Other are never
-flagged (test: `test_other_category_is_never_flagged`). After the change the demo flags
-**0 rows**. The water bill above is in Utilities in the app too, but is not flagged there:
-the rules put the RM 129.00 broadband bill in Other, so the app's Utilities history has a
-different median from the labelled one. Better categories (the model, issue #5) will bring more rows into real categories
-and back under the check.
+Before the model was added, the rules-only categoriser left 365 of the 1,027 demo rows in
+Other, and Other mixes everything the rules did not recognise. A first run of the demo
+flagged **56 rows, all in Other** (for example a RM 129.00 broadband bill "4.3× the usual
+RM 29.94 for Other"): noise, not unusual spending. So `unusual.SKIPPED_CATEGORIES = {"Other"}`:
+rows in Other are never flagged (test: `test_other_category_is_never_flagged`).
+
+**Current demo (model on, 2026-12-04):** 254 of 1,027 rows are Other (242 need review),
+111 rows are categorised by the model, and **0 rows are flagged unusual**. The water bill
+above is not flagged in the app, because the app's Utilities history differs from the
+labelled one (the RM 129.00 broadband bill is not in Utilities there), so the median is
+different. This is luck of categorisation, not a fix: the per-category false positive can
+still happen with real data (`docs/limitations.md`).
