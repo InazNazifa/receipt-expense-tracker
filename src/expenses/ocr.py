@@ -13,7 +13,7 @@ import pdfplumber
 import pytesseract
 from PIL import Image, ImageFilter, ImageOps
 
-from expenses.validate import MAX_FILE_BYTES
+from expenses.validate import MAX_FILE_BYTES, too_big_message
 
 # The first bytes of each file type we accept. A renamed .exe starts with "MZ", so it
 # fails this check whatever its name says.
@@ -36,8 +36,7 @@ def check_receipt_upload(file_name: str, data: bytes) -> str:
     if suffix not in MAGIC_BYTES:
         raise ValueError(f"'{file_name}' is not a .jpg, .png or .pdf file.")
     if len(data) > MAX_FILE_BYTES:
-        size_mb = len(data) / (1024 * 1024)
-        raise ValueError(f"The file is {size_mb:.1f} MB. The limit is 5 MB.")
+        raise ValueError(too_big_message(len(data)))
     if not data:
         raise ValueError("The file is empty.")
     if not data.startswith(MAGIC_BYTES[suffix]):

@@ -10,14 +10,15 @@ ruff check .
 Tests use an in-memory SQLite database (`db.connect(":memory:")`) and the committed files in
 `data/sample/`. CI runs both commands on every push and pull request (`.github/workflows/ci.yml`).
 
-## Latest results (v1.0.0, full suite on `main`)
+## Latest results (full suite)
 
-Run 2026-12-04 on branch `issue-8-docs` (docs only, code identical to `main` at `9a7ed29`),
+Run 2026-12-04 on branch `issue-9-uat-fixes` (from `main` at `4aba994`, with the UAT
+dry-run fixes below),
 Windows 10, Python 3.12.14, pytest 9.2.0, ruff 0.17.6, Streamlit 1.68.0, scikit-learn 1.9.1,
 Tesseract 5.5.3 (no test skipped).
 
 ```
-python -m pytest -q    256 passed in 42.42s
+python -m pytest -q    260 passed in 46.08s
 ruff check .           All checks passed!
 ```
 
@@ -25,23 +26,23 @@ ruff check .           All checks passed!
 |---|---|---|---|---|
 | `test_validate.py` | 42 | | `test_forecast.py` | 12 |
 | `test_receipts.py` | 39 | | `test_db.py` | 10 |
-| `test_importers.py` | 29 | | `test_demo.py` | 10 |
+| `test_importers.py` | 32 | | `test_demo.py` | 10 |
 | `test_budgets.py` | 17 | | `test_model.py` | 10 |
-| `test_app.py` | 16 | | `test_duplicates.py` | 9 |
+| `test_app.py` | 17 | | `test_duplicates.py` | 9 |
 | `test_categorise.py` | 16 | | `test_unusual.py` | 7 |
 | `test_reports.py` | 14 | | `test_export_powerbi.py` | 6 |
 | `test_export.py` | 5 | | `test_powerbi_project.py` | 4 |
 | `test_sample_data.py` | 4 | | `test_no_network.py` | 3 |
 | `test_evaluate_rules.py` | 2 | | `test_smoke.py` | 1 |
 
-Most of the 42 s is Streamlit `AppTest` (each test starts the app and loads the demo data)
+Most of the 46 s is Streamlit `AppTest` (each test starts the app and loads the demo data)
 and the one-time scikit-learn import. Without Tesseract the OCR tests are skipped, not failed.
 
 Headline measurements on the same day (scripts in `scripts/`, details in `docs/methodology.md`):
 
 | Measure | Result | Target |
 |---|---|---|
-| AC7: November sample, 177 rows, imported and categorised | 0.06 s rules only (test); 0.11-0.13 s with the model, the app's default (three runs) | under 60 s: met |
+| AC7: November sample, 177 rows, imported and categorised with the app's default (rules + model, model loaded first) | 0.144-0.149 s (test, three runs); rules only 0.06 s | under 60 s: met |
 | AC14: rules only, 360 hold-out rows | 99/360 = 27.5% | 85%: **missed**, published |
 | AC15: rules -> model -> Other, same rows | 122/360 = 33.9% (model only 25.8%) | beat rules: met; 85%: missed |
 | AC11: date + total on clear sample receipts | 16/16 = 100%; blurred 0/3 | 80%: met |
@@ -63,11 +64,11 @@ in `tests/`. The per-issue tables further down give every case.
 |---|---|---|
 | AC1 | CSV only, 5 MB max, binary refused, nothing saved | `test_validate.py::test_oversize_file_rejected`, `test_wrong_extension_rejected`, `test_renamed_binary_rejected`; `test_importers.py::test_file_problems_give_message_and_save_nothing` |
 | AC2 | Column mapping guessed and changeable; 3 header styles | `test_importers.py::test_guess_bank_a_headers` (and `_b_`, `_c_`, Malay), `test_each_sample_statement_imports_every_row`, `test_user_can_override_the_guessed_mapping`; `test_app.py::test_import_a_sample_file_from_the_upload_page` |
-| AC3 | Rejected rows listed with line and reason; none dropped | `test_importers.py::test_bad_rows_file`, `test_blank_lines_are_not_counted_as_data_rows` |
+| AC3 | Rejected rows listed with line and reason (with the bad value, masked); none dropped | `test_importers.py::test_bad_rows_file`, `test_blank_lines_are_not_counted_as_data_rows`, `test_bad_value_in_a_reason_is_masked_and_cut_short`, `test_empty_looking_amounts_give_one_reason`, `test_debit_credit_reasons_name_the_column` |
 | AC4 | Integer sen, rounding, negatives, day-first dates | `test_validate.py::test_parse_amount`, `test_parse_amount_rejects`, `test_parse_date`, `test_parse_date_rejects` |
 | AC5 | One import_log row per import, shown in the app | `test_importers.py::test_import_writes_one_log_row`; `test_app.py::test_import_a_sample_file_from_the_upload_page` |
 | AC6 | Empty, header-only, missing column: message, no crash | `test_importers.py::test_file_problems_give_message_and_save_nothing`, `test_missing_column_message_lists_the_columns_found` |
-| AC7 | 150+ row month in under 60 s | `test_categorise.py::test_sample_month_imported_and_categorised_in_under_60_seconds` (rules only); with the model: measurement above |
+| AC7 | 150+ row month in under 60 s | `test_categorise.py::test_sample_month_imported_and_categorised_in_under_60_seconds` (app default: rules + model; asserts the model categorised some rows) |
 | AC8 | jpg/png/pdf, 5 MB, PDF text vs OCR, bad files refused | `test_receipts.py::test_png_and_pdf_are_accepted`, `test_bad_uploads_give_a_message`, `test_pdf_text_layer_is_read_without_ocr`, `test_ocr_reads_a_clear_sample_receipt`; `test_app.py::test_upload_page_offers_sample_receipts` |
 | AC9 | Total / date / merchant rules; blanks when not found | `test_receipts.py::test_total_*`, `test_jumlah_*`, `test_no_total_word_gives_none`, `test_first_of_two_dates_is_used`, `test_merchant_*`; `test_app.py::test_sample_receipt_prefills_the_form`; blurred: `scripts/evaluate_receipts.py` |
 | AC10 | Confirm before save; cancel saves nothing; file not kept | `test_receipts.py::test_extract_text_writes_nothing_to_disk`, `test_reading_and_parsing_alone_save_nothing`; `test_app.py::test_cancel_saves_nothing_and_forgets_the_draft`, `test_confirm_saves_one_receipt_row` |
@@ -97,6 +98,20 @@ in `tests/`. The per-issue tables further down give every case.
 | AC34 | Power BI report, measures, totals equal the app | `test_export_powerbi.py::test_fact_month_totals_equal_app_monthly_spend` and 5 more; `test_powerbi_project.py` (pages, fields, measures, M queries); Desktop check in `powerbi/README.md` "Built in Power BI Desktop" (Nov 2026 Total Spend RM 9,820.95, six months RM 62,735.55) |
 
 User acceptance by a real person: `docs/uat.md` (not yet run).
+
+## Test cases (issue #9, UAT dry-run fixes)
+
+| Fix | Case | Test |
+|---|---|---|
+| 1 | File just over 5 MB says "over the 5 MB limit (5.00 MB)"; 6 MB says 6.00 MB; receipts use the same message | `test_validate.py::test_oversize_file_rejected`, `test_receipts.py::test_bad_uploads_give_a_message` |
+| 2 | Each `bad_rows.csv` row has a short kind (for the log summary) and a detailed reason naming the value; summary still `bad date: 2; ...` | `test_importers.py::test_bad_rows_file`, `test_import_writes_one_log_row` |
+| 2 | Card number in a bad date is masked in the reason; long values cut to 40 characters | `test_bad_value_in_a_reason_is_masked_and_cut_short` |
+| 2 | Empty, `()` and `RM` amounts all give "missing amount" / "amount is empty"; debit/credit reasons name the column | `test_empty_looking_amounts_give_one_reason`, `test_debit_credit_reasons_name_the_column` |
+| 3 | Demo import log names the history "Demo sample history (loaded at start)" | `test_demo.py::test_demo_database_has_the_sample_and_budgets`, `test_app.py::test_demo_sample_month_explains_why_every_row_is_a_duplicate` |
+| 4 | Importing a sample month in demo explains why every row is a possible duplicate | `test_app.py::test_demo_sample_month_explains_why_every_row_is_a_duplicate` |
+| 5 | Receipt message says "Saved spending of RM 44.79" and the table value -RM 44.79 | `test_app.py::test_confirm_saves_one_receipt_row` |
+| 6 | About page states rules 27.5%, rules + model 33.9%, unsure rows go to review | `test_app.py::test_every_page_renders_in_demo_mode[About]` (renders); wording checked by reading `page_about` |
+| 7 | AC7 timed on the app's default path (rules + model, model loaded before timing) | `test_categorise.py::test_sample_month_imported_and_categorised_in_under_60_seconds` |
 
 ## Historical per-issue runs
 

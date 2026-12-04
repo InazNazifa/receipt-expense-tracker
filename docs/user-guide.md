@@ -25,16 +25,19 @@ Budgets, About.
    amount or debit/credit.
 4. Click **Import**.
 5. Read the result: how many rows were saved and how many were rejected. Each rejected row
-   is listed with its row number in the file and the reason (for example "bad date"). Fix
+   is listed with its row number in the file and the reason, naming the bad value (for
+   example "amount 'abc' is not a number"). Fix
    those rows in the file and import them again if you need them.
-6. The **Import log** lists every import with its counts.
+6. The **Import log** lists every import with its counts. In the demo, the first entry,
+   "Demo sample history (loaded at start)", is the sample data loaded for you.
 
 If you pick a file you have already imported, the app warns you and names the earlier
 import. Tick **Import it again anyway** only if you really mean to; every row would then be
 added a second time and flagged as a possible duplicate.
 
 In the demo, the three sample statements are September to November from the same history
-that is already loaded, so their rows are flagged as possible duplicates. That shows the
+that is already loaded, so their rows are flagged as possible duplicates (the message says
+so). That shows the
 duplicate check working.
 
 ![Upload page: sample file chosen, preview and column mapping](screenshots/upload.jpg)
@@ -110,7 +113,8 @@ built.
    A blank field means it could not be found; fill it in. Correct anything read wrongly:
    blurred photos are often misread. Open **Text read from the receipt** to see what the app
    saw.
-4. Click **Confirm and save** to add the receipt as one spending row. The message shows the
+4. Click **Confirm and save** to add the receipt as one spending row. The message says
+   "Saved spending of RM x" (spending shows as a negative amount in the table) and the
    category it was given; you can change it on the Transactions page like any row. If the same
    date, amount and merchant are already saved, it is flagged as a possible duplicate.
 5. Or click **Cancel**: nothing is saved.

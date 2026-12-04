@@ -21,6 +21,9 @@ ROOT = Path(__file__).resolve().parents[2]
 SAMPLE_DIR = ROOT / "data" / "sample"
 DEMO_FILE = SAMPLE_DIR / "transactions.csv"
 DEFAULT_DB_PATH = ROOT / "data" / "private" / "expenses.db"
+# Name shown in the import log for the history loaded at start, so a visitor does not
+# think they imported it.
+DEMO_LOG_NAME = "Demo sample history (loaded at start)"
 # Limits in sen for the latest month of the sample. Food is set below the sample's spend so
 # the "Over budget" message can be seen straight away.
 DEMO_BUDGETS_SEN = {"Food": 100_000, "Groceries": 120_000, "Transport": 80_000,
@@ -46,7 +49,8 @@ def load_demo_data(conn: sqlite3.Connection) -> None:
     """Import the sample history through the normal importer and categoriser, so the demo
     shows what the app really does (including rows left as Other for review), then set
     the demo budgets for the latest month in it."""
-    import_csv(conn, DEMO_FILE.name, DEMO_FILE.read_bytes())
+    result = import_csv(conn, DEMO_FILE.name, DEMO_FILE.read_bytes())
+    db.rename_import(conn, result.log_id, DEMO_LOG_NAME)
     latest_month = db.latest_month(conn)
     for category, limit_sen in DEMO_BUDGETS_SEN.items():
         budgets.set_budget(conn, category, latest_month, limit_sen)

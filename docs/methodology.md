@@ -276,11 +276,12 @@ importing again. If the user goes ahead, every row of the repeat is flagged as a
 ## Speed (AC7)
 
 Importing and categorising the November sample statement (177 rows,
-`statement_bank_a_2026_11.csv`) into an in-memory database took **0.06 s** (three runs:
-0.060-0.062 s; Windows 10 laptop, Python 3.12.14). Target under 60 s: met.
+`statement_bank_a_2026_11.csv`) into an in-memory database with the app's default
+categoriser (rules, then the model; model loaded once before timing, as the app does) took
+**0.14-0.15 s** (three runs, 2026-12-04; Windows 10 laptop, Python 3.12.14). Rules only:
+0.06 s. Target under 60 s: met.
 Test: `tests/test_categorise.py::test_sample_month_imported_and_categorised_in_under_60_seconds`
-(rules only). With the model, the app's default, the same import takes 0.11-0.13 s (three
-runs, 2026-12-04).
+(times the default path and checks the model categorised some rows).
 
 ## Receipt reading (AC11)
 

@@ -76,15 +76,17 @@ no usable columns) save nothing, so they write no log row.
 | Column | Type | Meaning | Allowed values |
 |---|---|---|---|
 | id | INTEGER PK | Import id | auto |
-| file_name | TEXT, not null | Name of the uploaded file | any text |
+| file_name | TEXT, not null | Name of the uploaded file | any text; in demo mode the history loaded at start is named `Demo sample history (loaded at start)` (`demo.DEMO_LOG_NAME`) |
 | file_hash | TEXT, not null | SHA-256 of the file's bytes (for the "already imported" warning, AC19) | 64 hex chars |
 | imported_at | TEXT, not null | When (UTC) | `YYYY-MM-DD HH:MM:SS` |
 | rows_ok | INTEGER, not null | Rows saved | 0 or more |
 | rows_rejected | INTEGER, not null | Rows rejected | 0 or more; rows_ok + rows_rejected = data rows |
 | reason_summary | TEXT, not null | Count per reason, most common first | e.g. `bad date: 2; empty description: 1`, or `none` |
 
-Row rejection reasons: `bad date`, `empty description`, `non-numeric amount`,
-`amount out of range`, `missing amount`, `wrong number of columns`.
+Row rejection kinds (counted in `reason_summary`): `bad date`, `empty description`,
+`non-numeric amount`, `amount out of range`, `missing amount`, `wrong number of columns`.
+The detailed reason with the bad value is shown on screen only, not stored (see
+`docs/controls.md`).
 
 ## Sample files
 

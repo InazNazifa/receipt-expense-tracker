@@ -5,7 +5,6 @@ import pytest
 
 from expenses import db
 from expenses.categorise import (
-    categorise_transaction,
     choose_category,
     correct_category,
     load_rules,
@@ -13,6 +12,7 @@ from expenses.categorise import (
     rule_pattern_for,
 )
 from expenses.importers import import_csv
+from expenses.model import load_model
 
 SAMPLE = Path(__file__).resolve().parents[1] / "data" / "sample"
 FOOD, GROCERIES, TRANSPORT, OTHER = 1, 2, 3, 10
@@ -97,10 +97,11 @@ def test_every_imported_row_has_a_category(conn):  # AC12
 
 def test_sample_month_imported_and_categorised_in_under_60_seconds(conn):  # AC7
     data = (SAMPLE / "statement_bank_a_2026_11.csv").read_bytes()
+    load_model()  # loaded once, as the app does at start; the import below uses it
     start = time.perf_counter()
-    result = import_csv(conn, "statement_bank_a_2026_11.csv", data,
-                        categorise=categorise_transaction)
+    result = import_csv(conn, "statement_bank_a_2026_11.csv", data)  # app default: rules + model
     seconds = time.perf_counter() - start
+    assert any(t.category_source == "model" for t in result.transactions)  # model really ran
     print(f"AC7: {result.rows_ok} rows imported and categorised in {seconds:.3f} s")
     assert result.rows_ok >= 150
     assert seconds < 60
