@@ -100,6 +100,16 @@ def read_csv(text: str) -> tuple[list[str], list[tuple[int, list[str]]]]:
     return header, rows
 
 
+def read_upload(file_name: str, data: bytes) -> tuple[list[str], list[tuple[int, list[str]]]]:
+    """Check the uploaded file and split it into header and rows. Raises ImportProblem.
+    The Upload page calls this to show the mapping before importing."""
+    try:
+        text = check_upload(file_name, data)
+    except ValueError as problem:
+        raise ImportProblem(str(problem)) from None
+    return read_csv(text)
+
+
 def _normalise(header: str) -> str:
     return re.sub(r"[^a-z0-9]", "", header.lower())
 
@@ -224,11 +234,7 @@ def import_csv(
     AC15); pass categorise_transaction for rules only. Pass None to
     save rows uncategorised. Every row is checked for possible duplicates (AC18). The caller
     checks duplicates.find_previous_import first to warn about a re-imported file (AC19)."""
-    try:
-        text = check_upload(file_name, data)
-    except ValueError as problem:
-        raise ImportProblem(str(problem)) from None
-    header, rows = read_csv(text)
+    header, rows = read_upload(file_name, data)
     if mapping is None:
         mapping = guess_mapping(header)
     transactions, rejected = apply_mapping(header, rows, mapping)
