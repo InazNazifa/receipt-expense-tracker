@@ -56,7 +56,7 @@ def test_import_a_sample_file_from_the_upload_page(app):  # AC2, AC3, AC5
 def test_dashboard_shows_figures_and_forecast(app):  # AC27, AC22
     go_to(app, "Dashboard")
     labels = [m.label for m in app.metric]
-    assert "Total spend (filtered period)" in labels and "Top category" in labels
+    assert "Total spend (filtered period)" in labels and "Top category (excl. Other)" in labels
     assert any("Next month" in m.value or "Not enough data" in m.value for m in app.markdown)
 
 

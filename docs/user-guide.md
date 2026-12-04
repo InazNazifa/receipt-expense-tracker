@@ -67,7 +67,7 @@ your mind, just do not type the word.
 - **Total spend** for the filtered period. Money coming in (salary, refunds) is not spend.
 - **Latest month vs the month before**, in RM and percent. A minus sign means you spent
   less.
-- **Top category**: where most of the money went.
+- **Top category (excl. Other)**: the named category where most of the money went. "Other" is left out because you cannot act on it; categorise those rows on the Transactions page instead.
 - **Monthly trend**, **By category** and **Top 5 merchants**: every bar shows its amount, and
   **Show as a table** lists the same figures.
 - **Next month forecast**: with at least 3 full months of data, the average of the last 3

@@ -96,7 +96,12 @@ def summarise(df: pd.DataFrame) -> Summary:
     previous_spend = int(by_month[before]) if before in by_month.index else None
     change = latest_spend - previous_spend if previous_spend is not None else None
     pct = change / previous_spend * 100 if previous_spend else None
+    # "Other" is not a category anyone can act on, so the top category skips it;
+    # it falls back to Other only when nothing else has spend.
     by_category = spend.groupby("category")["spend_sen"].sum()
+    named = by_category.drop("Other", errors="ignore")
+    if not named.empty:
+        by_category = named
     return Summary(total, latest, latest_spend, before, previous_spend, change, pct,
                    by_category.idxmax(), int(by_category.max()))
 

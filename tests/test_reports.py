@@ -135,3 +135,9 @@ def test_forecast_text():  # AC22
     text = reports.forecast_text(Forecast(message="Baseline.", method="baseline", point_sen=10000,
                                           low_sen=9000, high_sen=11000, months_used=3))
     assert "RM 100.00" in text and "RM 90.00 to RM 110.00" in text
+
+
+def test_top_category_skips_other():
+    df = pd.DataFrame({"txn_date": ["2026-11-01", "2026-11-02"], "amount_sen": [-9000, -100],
+                       "category": ["Other", "Food"]})
+    assert reports.summarise(df).top_category == "Food"

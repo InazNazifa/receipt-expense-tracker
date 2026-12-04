@@ -286,7 +286,7 @@ def page_dashboard(all_rows: pd.DataFrame, shown: pd.DataFrame) -> None:
                       reports.format_rm(s.latest_spend_sen),
                       delta=f"{sign}{reports.format_rm(s.change_sen)}{pct}",
                       delta_color="inverse")
-    top.metric("Top category", s.top_category or "None",
+    top.metric("Top category (excl. Other)", s.top_category or "None",
                reports.format_rm(s.top_category_spend_sen) if s.top_category else None,
                delta_color="off")
 
