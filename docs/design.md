@@ -1,7 +1,7 @@
 # Design
 
-Status: issues #1 (CSV import, database, sample data) and #2 (categorise, corrections,
-duplicates). Later issues extend this page.
+Status: issues #1 (CSV import, database, sample data), #2 (categorise, corrections,
+duplicates) and #5 (forecast, unusual spend, categorisation model). Later issues extend this page.
 
 ## Architecture
 
@@ -18,7 +18,7 @@ flowchart LR
   U[Uploaded CSV bytes] --> I
   S --> I
   I --> V
-  I -->|categorise hook| C[categorise.py<br/>user rule, keyword rule, model slot, Other]
+  I -->|categorise hook| C[categorise.py<br/>user rule, keyword rule, model, Other]
   I --> P[duplicates.py<br/>flag same date + amount + merchant]
   C --> D
   P --> D
@@ -43,7 +43,7 @@ flowchart TD
   M --> R[for each row:<br/>column count, parse_date, mask + description, parse_amount]
   R -- one reason per bad row --> J[rejected rows]
   R --> T[Transaction objects<br/>amount in sen]
-  T --> K[categorise: user rule, then keyword rule,<br/>then model slot, else Other + needs_review]
+  T --> K[categorise: user rule, then keyword rule,<br/>then model, else Other + needs_review]
   K --> Q[flag duplicates against saved rows<br/>and earlier rows in the file]
   Q --> W[one DB transaction:<br/>insert rows + import_log]
   J --> W
@@ -69,7 +69,11 @@ flowchart TD
 | Rules match whole words, longest pattern first | Stops `rest` matching `interest` and `pasar` matching `pasaraya`; a specific phrase beats a single word. |
 | A saved user rule gives source `user`, confidence 1.0 | It is the user's own decision carried forward; `rule` means the built-in list. See methodology. |
 | User rule pattern = merchant without a trailing `REF123456` | The reference changes on every line; without stripping it a correction would never match again. |
-| `model` argument between keyword rules and Other, unused | Issue #5 plugs its model in without changing the order or the importer. |
+| `model` argument between keyword rules and Other | The model (AC15) plugs in without changing the order; user rules and keywords always win over it. |
+| Model (AC15): TF-IDF char_wb 2-5 n-grams + logistic regression in one sklearn `Pipeline`, saved with joblib to `models/categoriser.joblib` and committed | Small (about 450 KB), no extra dependency, the app works without a training step. One `Pipeline` object means the vectoriser and classifier can never get out of step. |
+| Model threshold 0.30 = lowest candidate whose merchant-grouped 5-fold CV guesses are right at least 50% of the time; chosen on training merchants only | The hold-out stays a fair test; "right more often than wrong" is a simple, explainable bar for answering instead of asking the user. Details and numbers: `docs/methodology.md`. |
+| Default import step `importers.categorise_with_model` (rules, then `model.load_model()`), loaded once and cached | Measured better than rules alone on hold-out merchants (33.9% vs 27.5%), so it is the default (AC15); if the file is missing it is rules only. `categorise_transaction` alone stays available for rules-only. |
+| `scripts/evaluate_model.py` reuses `evaluate()` from `scripts/evaluate_rules.py` and `choose_category` | (a), (b), (c) are scored by the same code and the same decision function the app runs. |
 | Duplicates flagged in `import_csv` before insert, never deleted | AC18: the user decides; earlier rows in the same file count too. |
 | Only flagged rows can be removed by `remove_duplicate` | A wrong id from the screen can never delete an ordinary transaction. |
 | Re-imported file detected by content hash, decision left to the screen | AC19 asks the user first; `find_previous_import` gives the screen the earlier import to name. |
