@@ -1,0 +1,7 @@
+[server]
+# AC1: the uploader refuses files over 5 MB (the importer checks again).
+maxUploadSize = 5
+
+[browser]
+# Privacy notice: send no usage statistics to Streamlit.
+gatherUsageStats = false

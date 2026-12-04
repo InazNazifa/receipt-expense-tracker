@@ -45,3 +45,10 @@ def test_outlier_before_10_entries_is_not_flagged():
     rows += [{"txn_date": f"2026-06-{d:02d}", "amount_sen": -1000, "category": "Food"}
              for d in range(2, 12)]
     assert not flag_unusual(pd.DataFrame(rows))["unusual"].any()
+
+
+def test_other_category_is_never_flagged():
+    rows = [{"txn_date": f"2026-06-{d:02d}", "amount_sen": -a, "category": "Other"}
+            for d, a in enumerate(USUAL_FOOD, start=1)]
+    rows.append({"txn_date": "2026-06-20", "amount_sen": -450000, "category": "Other"})
+    assert not flag_unusual(pd.DataFrame(rows))["unusual"].any()

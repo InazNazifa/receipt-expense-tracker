@@ -1,8 +1,8 @@
 # Controls
 
-Status: issues #1 (CSV import), #2 (categorise, corrections, duplicates), #5 (model) and #7
-(receipt reading, logic part). Later issues add
-export escaping, delete-all screen, privacy notice.
+Status: issues #1 (CSV import), #2 (categorise, corrections, duplicates), #5 (model),
+#3 + #4 (the app: export escaping, delete-all, demo mode, budgets input, no network calls) and
+#7 (receipt upload and confirm form).
 
 ## Input checks: uploaded CSV (AC1, AC6)
 
@@ -127,4 +127,57 @@ never reaches the database. Example: `CARD 4111111111111111 PAYMENT` becomes
 - Sample data is made up by `scripts/make_sample_data.py` and `scripts/make_sample_receipts.py`
   (MIT); see `data/sample/README.md`.
 - The database file (`*.db`) and `data/private/` are git-ignored.
-- `db.delete_all` empties transactions, budgets, import log and user rules (screen in issue #3).
+- `db.delete_all` empties transactions, budgets, import log and user rules; the screen is
+  below.
+
+## Screens (issues #3, #4)
+
+| Control | How | AC |
+|---|---|---|
+| Upload size | `.streamlit/config.toml` `maxUploadSize = 5` stops bigger files in the browser; `check_upload` checks again in Python | AC1 |
+| Upload type | the uploader only offers `.csv`; `check_upload` still refuses other extensions and binary content | AC1 |
+| Masked display | the file preview and the rejected-rows table pass every line through `mask_long_numbers`, so a card number in a rejected row is never shown in full | AC31 |
+| Re-import | the same file hash shows a warning naming the earlier import; Import stays disabled until "Import it again anyway" is ticked | AC19 |
+| Budget input | `parse_limit_rm` reuses `parse_amount`; zero, negative, empty or non-numeric gives "Please enter the limit as a number in RM..." or "The limit must be more than RM 0.00."; nothing saved; the schema's `CHECK (limit_sen > 0)` is the last line | AC20 |
+| Category edit | only the category column of the table is editable, and only to one of the 10 categories (`SelectboxColumn`); `correct_category` checks again | AC16 |
+| Duplicate removal | only rows with the flag can be removed (`remove_duplicate`) | AC18 |
+| Delete all my data | the button is disabled until DELETE is typed; not typing it (cancel) changes nothing; categories and built-in rules stay because they are reference data | AC30 |
+
+## Export (AC25, AC26)
+
+- Every field of each row shown (after the same filters as the table), amounts in RM text
+  and in sen.
+- **Formula injection:** in `merchant` and `description`, a value starting with `=`, `+`, `-`,
+  `@`, tab or carriage return gets a leading `'`, so Excel or Google Sheets shows it as text
+  instead of running it. `=HYPERLINK("http://x","y")` is exported as
+  `'=HYPERLINK("http://x","y")`. Amount columns are never changed (a negative amount still
+  starts with `-`). Tab and carriage return go beyond AC26, following OWASP's CSV injection
+  advice.
+- The file is built in memory and handed to the browser; nothing is written on the server.
+
+## Demo mode (AC32)
+
+| Setting | Result |
+|---|---|
+| `DEMO_MODE=1` (or `true`, `yes`, `on`) | demo mode |
+| `DEMO_MODE=0` (or `false`, `no`, `off`) | local mode |
+| neither set, `EXPENSES_DB_PATH` empty | demo mode (safe default for a hosted copy) |
+| `EXPENSES_DB_PATH` set | local mode, data in that file |
+
+Demo mode opens a new in-memory SQLite database per browser session and loads the sample
+history and four budgets. Uploads and edits stay in that session only and nothing is written
+to disk; a new session starts again from the sample. The Upload page shows "Use sample files
+only" and the sidebar says demo mode. Local mode keeps the data in the SQLite file
+(`data/private/expenses.db` by default, git-ignored).
+
+## No outbound network calls (AC33)
+
+- `tests/test_no_network.py` reads every import in `app.py` and `src/` and fails if any
+  networking module is imported (`socket`, `ssl`, `http`, `urllib`, `requests`, `httpx`,
+  `aiohttp`, `smtplib` and others) or if `__import__` is called.
+- `.streamlit/config.toml` sets `gatherUsageStats = false`, so Streamlit sends no usage
+  statistics (also tested).
+- Known limit: when started with `--server.headless true`, Streamlit itself looks up the
+  computer's public IP to print an "External URL". A normal local start
+  (`streamlit run app.py`) does not. This is Streamlit's code, not the app's; no user data is
+  in that request.
