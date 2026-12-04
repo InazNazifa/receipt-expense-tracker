@@ -322,3 +322,10 @@ Checks done once before commit, outside pytest (they need Power BI Desktop's own
   visualContainer 2.15.0, pagesMetadata 1.1.0, versionMetadata 1.0.0): 0 errors.
 - Not yet checked: opening the project in Desktop, refreshing (runs the M queries) and the
   DAX results. Expected values to compare are in `powerbi/README.md`.
+
+### Power BI Desktop check (AC34, 2026-12-04)
+
+`powerbi/ExpenseTracker.pbip` opened and refreshed in Power BI Desktop 2.160 without repair;
+saved as `powerbi/ExpenseTracker.pbix`. Nov 2026: Total Spend RM 9,820.95, Previous Month
+RM 10,932.86, Month-on-Month -10.2%, 3-Month Average RM 10,391.12; six-month total
+RM 62,735.55, equal to the app's dashboard. Screenshots in `powerbi/screenshots/`.
