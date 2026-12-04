@@ -1,19 +1,10 @@
 # Changelog
 
 ## [Unreleased]
-- UAT dry-run fixes (issue #9): size message "over the 5 MB limit (5.00 MB)" for CSV and
-  receipts; rejected rows give a detailed reason with the bad value (masked, cut to 40
-  characters) while the import log still counts short kinds; empty-looking amounts (`()`,
-  `RM`) are "missing amount"; demo import log names the start-up history "Demo sample
-  history (loaded at start)"; importing a sample month in demo explains why every row is a
-  possible duplicate; receipt message "Saved spending of RM x" with the table's signed value;
-  About page states the measured categorisation figures (27.5% rules, 33.9% with the model);
-  AC7 test times the app's default path with the model. Docs: controls, data dictionary,
-  user guide, methodology, testing, limitations.
 
 ## [1.0.0] - 2026-12-04
 
-First release. All 34 acceptance criteria in `docs/requirements.md` built; 256 tests pass,
+First release. All 34 acceptance criteria in `docs/requirements.md` built; 260 tests pass,
 ruff clean. Demo: https://receipt-expense-tracker-demo.streamlit.app
 
 Summary:
@@ -44,3 +35,14 @@ Details by issue:
 - Streamlit app (issues #3 and #4): Upload (sample files, column mapping, masked preview, re-import warning, rejected rows, import log), Transactions (sidebar filters, flags in words, category correction in the table, keep/remove duplicates, CSV export with formula escaping, delete all my data), Dashboard (total, month-on-month change, top category, trend, category breakdown, top 5 merchants with labelled bars and tables, forecast, unusual rows), Budgets (limits in RM, progress with spent/remaining/%, over-budget message), About (privacy, limitations, AI assistance). New modules `reports.py`, `export.py`, `budgets.py`, `demo.py`. Demo mode with in-memory sample data per session. Unusual spend no longer checks the catch-all Other category. Fixed leftover merge markers in this file. Docs: README, user guide, deployment, design (screens), controls, data dictionary (export), testing.
 - Categorisation model (issue #5, AC15): TF-IDF character n-grams + logistic regression between keyword rules and Other, threshold 0.30 chosen by merchant-grouped CV on training data, committed `models/categoriser.joblib`, `scripts/train.py` (deterministic) and `scripts/evaluate_model.py`. Hold-out merchants: rules only 27.5%, model only 25.8%, rules -> model -> Other 33.9% (coverage 28.9%, auto-categorised accuracy 88.5%), so the model is on by default in `import_csv`. Removed leftover merge-conflict markers in this file. Docs: methodology, design, controls, testing, new maintenance.
 - Power BI report (issue #6, AC34): `scripts/export_powerbi.py` writes star-schema CSVs to `powerbi/data/` (fact Transactions with positive spend only, Category, Merchant, made-up Budgets), deterministic and tested so Total Spend per month equals the app's `monthly_spend`. Power BI Project `powerbi/ExpenseTracker.pbip` (TMDL model: Power Query with a `DataFolder` parameter, Date table, 5 relationships, measures Total Spend, Previous Month, Month-on-Month %, Budget, Variance, 3-Month Average; PBIR report: Overview, Category detail, Budget vs actual). `.pbix` and screenshots then saved from Power BI Desktop 2.160; Nov 2026 and six-month totals match the app. Docs: `powerbi/README.md`, design, data dictionary, testing.
+
+### UAT dry-run fixes
+- UAT dry-run fixes (issue #9): size message "over the 5 MB limit (5.00 MB)" for CSV and
+  receipts; rejected rows give a detailed reason with the bad value (masked, cut to 40
+  characters) while the import log still counts short kinds; empty-looking amounts (`()`,
+  `RM`) are "missing amount"; demo import log names the start-up history "Demo sample
+  history (loaded at start)"; importing a sample month in demo explains why every row is a
+  possible duplicate; receipt message "Saved spending of RM x" with the table's signed value;
+  About page states the measured categorisation figures (27.5% rules, 33.9% with the model);
+  AC7 test times the app's default path with the model. Docs: controls, data dictionary,
+  user guide, methodology, testing, limitations.
