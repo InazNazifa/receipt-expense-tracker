@@ -78,3 +78,7 @@ flowchart TD
 | All tables created up front, `CREATE TABLE IF NOT EXISTS` | Later issues do not need migrations; running the schema twice is safe. Added `needs_review` (AC13) and `import_log.file_hash` (AC19) to the plan's model for this reason. |
 | Named queries in `sql/reports.sql`, loaded by `db.read_query` | SQL stays in `.sql` files (shared standard) and is tested. |
 | Sample data from a seeded script, committed | Anyone can regenerate it and a test proves the committed files match. |
+| Forecast (issue #5): baseline = mean of last 3 full months, range = their min-max; SES only with 12+ months and only if it wins on 6 held-back months (rolling one-step MAE) | Min-max needs no assumption on 3 points and is what the user really spent; SES is a few lines, so no statsmodels. Details: `docs/methodology.md`. |
+| Forecast takes `today` as a parameter | The current partial month is excluded; tests fix the date. |
+| Unusual spend (issue #5): robust z = 0.6745 x (x - median) / MAD > 3.5 against earlier rows of the same category, 10+ entries; MAD = 0 falls back to 3x median | Median and MAD are not dragged by the outliers they are looking for; earlier rows only, so a flag never changes later. |
+| `forecast.py` and `unusual.py` take a pandas DataFrame, not a DB connection | Pure functions, easy to test; the screen reads the rows and passes them in. |
