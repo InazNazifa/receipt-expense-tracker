@@ -79,6 +79,8 @@ def test_dashboard_shows_figures_and_forecast(app):  # AC27, AC22
     labels = [m.label for m in app.metric]
     assert "Total spend (filtered period)" in labels and "Top category (excl. Other)" in labels
     assert any("Next month" in m.value or "Not enough data" in m.value for m in app.markdown)
+    # The demo has rows in "Other", so the first action is to review them.
+    assert any("need review" in w.value for w in app.warning)
 
 
 def test_budget_page_shows_over_budget_message(app):  # AC21

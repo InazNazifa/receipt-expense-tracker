@@ -46,3 +46,9 @@ Details by issue:
   About page states the measured categorisation figures (27.5% rules, 33.9% with the model);
   AC7 test times the app's default path with the model. Docs: controls, data dictionary,
   user guide, methodology, testing, limitations.
+
+### Acceptance review fixes
+- Dashboard: "N transactions need review" prompt when rows are in Other; one-line "what to
+  do" captions under the monthly trend, top merchants, forecast and unusual spending
+  (requirements section 5); the forecast says what its range is (lowest to highest of the
+  last 3 months, or plus/minus past error for smoothing), not a probability.
