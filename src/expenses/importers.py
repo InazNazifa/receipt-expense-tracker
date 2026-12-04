@@ -62,11 +62,21 @@ class ColumnMapping:
         return missing
 
 
+class RowProblem(ValueError):
+    """Why one row was rejected. The message is the detailed reason shown beside the row,
+    with the bad value (masked); `kind` is the short reason counted in the import log."""
+
+    def __init__(self, kind: str, detail: str):
+        super().__init__(detail)
+        self.kind = kind
+
+
 @dataclass
 class RejectedRow:
     row_number: int  # line number in the file; the header is line 1
-    reason: str
+    reason: str  # detailed, e.g. "amount 'abc' is not a number"
     raw: list[str]
+    kind: str  # short, e.g. "non-numeric amount"; used by summarise_reasons
 
 
 @dataclass
@@ -168,8 +178,8 @@ def apply_mapping(
     for line_number, values in rows:
         try:
             transactions.append(_row_to_transaction(values, len(header), position, mapping))
-        except ValueError as problem:
-            rejected.append(RejectedRow(line_number, str(problem), values))
+        except RowProblem as problem:
+            rejected.append(RejectedRow(line_number, str(problem), values, problem.kind))
     return transactions, rejected
 
 
@@ -177,15 +187,16 @@ def _row_to_transaction(
     values: list[str], expected_columns: int, position: dict[str, int], mapping: ColumnMapping
 ) -> db.Transaction:
     if len(values) != expected_columns:
-        raise ValueError("wrong number of columns")
+        raise RowProblem("wrong number of columns", "wrong number of columns "
+                         f"(expected {expected_columns}, found {len(values)})")
 
     def cell(column: str | None) -> str:
         return values[position[column]].strip() if column else ""
 
-    txn_date = parse_date(cell(mapping.date))
+    txn_date = _date_from_cell(cell(mapping.date))
     description = " ".join(mask_long_numbers(cell(mapping.description)).split())
     if not description:
-        raise ValueError("empty description")
+        raise RowProblem("empty description", "description is empty")
     amount_sen = _amount_from_row(cell(mapping.amount), cell(mapping.debit),
                                   cell(mapping.credit), mapping)
     # The statement has no separate merchant field, so the cleaned description is used.
@@ -194,21 +205,50 @@ def _row_to_transaction(
                           amount_sen=amount_sen)
 
 
+def _shown(value: str) -> str:
+    """A cell value for a message: card numbers masked (AC31), long text cut short."""
+    value = mask_long_numbers(value)
+    return f"'{value[:40]}...'" if len(value) > 40 else f"'{value}'"
+
+
+def _date_from_cell(value: str) -> str:
+    if not value:
+        raise RowProblem("bad date", "date is empty")
+    try:
+        return parse_date(value)
+    except ValueError:
+        raise RowProblem("bad date", f"date {_shown(value)} is not a valid date "
+                         "(use DD/MM/YYYY, YYYY-MM-DD or DD-Mon-YYYY)") from None
+
+
+def _amount_from_cell(value: str, label: str) -> int:
+    try:
+        return parse_amount(value)
+    except ValueError as problem:
+        kind = str(problem)  # parse_amount's short reason
+        detail = {
+            "missing amount": f"{label} is empty",
+            "non-numeric amount": f"{label} {_shown(value)} is not a number",
+            "amount out of range": f"{label} {_shown(value)} is more than RM 99,999,999.99",
+        }[kind]
+        raise RowProblem(kind, detail) from None
+
+
 def _amount_from_row(amount: str, debit: str, credit: str, mapping: ColumnMapping) -> int:
     if mapping.amount:
-        return parse_amount(amount)
+        return _amount_from_cell(amount, "amount")
     # Debit/credit files: money out is in the debit column, money in is in the credit
     # column. Some banks fill the unused column with 0.00, so treat it as zero.
     if not debit and not credit:
-        raise ValueError("missing amount")
-    debit_sen = abs(parse_amount(debit)) if debit else 0
-    credit_sen = abs(parse_amount(credit)) if credit else 0
+        raise RowProblem("missing amount", "debit and credit are both empty")
+    debit_sen = abs(_amount_from_cell(debit, "debit")) if debit else 0
+    credit_sen = abs(_amount_from_cell(credit, "credit")) if credit else 0
     return credit_sen - debit_sen
 
 
 def summarise_reasons(rejected: list[RejectedRow]) -> str:
     """'bad date: 2; empty description: 1', or 'none' when nothing was rejected."""
-    counts = Counter(r.reason for r in rejected)
+    counts = Counter(r.kind for r in rejected)  # short kinds, so values do not split groups
     return "; ".join(f"{reason}: {n}" for reason, n in counts.most_common()) or "none"
 
 

@@ -216,8 +216,10 @@ def confirm_receipt(conn, draft) -> None:
             st.error(str(problem))
             return
         names = {i: name for name, i in db.category_ids(conn).items()}
-        message = (f"Saved: {txn.merchant}, {txn.txn_date}, "
-                   f"{reports.format_rm(-txn.amount_sen)}, category {names[txn.category_id]}.")
+        # Receipts are spending: say so, because the table shows the amount as negative.
+        message = (f"Saved spending of {reports.format_rm(-txn.amount_sen)}: {txn.merchant}, "
+                   f"{txn.txn_date}, category {names[txn.category_id]}. It shows as "
+                   f"{reports.format_rm(txn.amount_sen)} in the Transactions table.")
         if txn.is_duplicate_flag:
             message += " Possible duplicate: check it on the Transactions page."
         finish_receipt(message)
@@ -256,8 +258,12 @@ def show_last_import() -> None:
                f"{result.rows_rejected} rejected, out of {result.data_rows} data rows.")
     flagged = sum(t.is_duplicate_flag for t in result.transactions)
     if flagged:
-        st.info(f"{flagged} rows are flagged as possible duplicates. Check them on the "
-                "Transactions page.")
+        message = (f"{flagged} rows are flagged as possible duplicates. Check them on the "
+                   "Transactions page.")
+        if st.session_state.demo and flagged == result.rows_ok:
+            message += (" This month is already in the demo history, so every row matches "
+                        "a row that was there before.")
+        st.info(message)
     if result.rejected:
         st.subheader("Rejected rows")
         st.dataframe(pd.DataFrame({
@@ -451,7 +457,8 @@ def page_about() -> None:
 **What it does.** Turns a bank statement CSV, or a receipt photo or PDF, into categorised
 spending. It guesses the columns, rejects bad rows with a reason, reads a receipt's
 merchant, date and total for you to confirm, gives each transaction a category (your own
-rules first, then built-in keyword rules, else "Other" for you to review), flags possible
+rules first, then built-in keyword rules, then a small machine-learning model, else "Other"
+for you to review), flags possible
 duplicates and unusual amounts, tracks monthly budgets, forecasts next month's spend and
 exports everything as CSV.
 
@@ -466,9 +473,10 @@ files only. Its data lives in your browser session and is gone when the session 
 - Malaysian ringgit (MYR) only; dates are read day-first.
 - Receipts: printed receipts only (photo or PDF), no handwriting. Always check what was
   read before confirming: blurred photos are often read wrongly (see `docs/methodology.md`).
-- Categories come from keyword rules tested on made-up data; on merchants the rules have
-  never seen, they were right only about 1 time in 4 (see `docs/methodology.md`), so check
-  rows marked "needs review".
+- Categories come from keyword rules and a small model, both tested on made-up data only.
+  On merchants they had never seen, rules alone were right 27.5% of the time and rules plus
+  the model 33.9% (see `docs/methodology.md`). Anything the tool is unsure about goes to
+  "Other" marked "needs review", so check those rows.
 - The forecast needs at least 3 full months and is a rough guide, not financial advice.
 - Refunds are not subtracted from spend or budgets.
 

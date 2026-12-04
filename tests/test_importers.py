@@ -98,8 +98,8 @@ def test_debit_credit_with_zero_in_unused_column(conn):
 
 def test_bad_rows_file(conn):
     result = import_csv(conn, "bad_rows.csv", sample_bytes("bad_rows.csv"))
-    reasons = {r.row_number: r.reason for r in result.rejected}
-    assert reasons == {
+    kinds = {r.row_number: r.kind for r in result.rejected}
+    assert kinds == {
         3: "bad date",
         4: "bad date",
         5: "empty description",
@@ -107,6 +107,18 @@ def test_bad_rows_file(conn):
         7: "amount out of range",
         8: "wrong number of columns",
         9: "missing amount",
+    }
+    # The reason shown beside each row names the bad value, so the user can fix it.
+    formats = "(use DD/MM/YYYY, YYYY-MM-DD or DD-Mon-YYYY)"
+    reasons = {r.row_number: r.reason for r in result.rejected}
+    assert reasons == {
+        3: f"date '31/02/2026' is not a valid date {formats}",
+        4: f"date '2026/11/04' is not a valid date {formats}",
+        5: "description is empty",
+        6: "amount 'abc' is not a number",
+        7: "amount '-100,000,000.00' is more than RM 99,999,999.99",
+        8: "wrong number of columns (expected 3, found 2)",
+        9: "amount is empty",
     }
     assert result.rows_ok == 6
     assert result.rows_ok + result.rows_rejected == data_row_count("bad_rows.csv") == 13
@@ -222,3 +234,27 @@ def test_categorise_hook_runs_before_saving(conn):
     import_csv(conn, "a.csv", sample_bytes("bad_rows.csv"), categorise=everything_is_food)
     rows = db.fetch_transactions(conn)
     assert {(r["category_id"], r["category_source"]) for r in rows} == {(1, "rule")}
+
+
+def test_bad_value_in_a_reason_is_masked_and_cut_short(conn):  # AC31 on screen
+    data = (b"Date,Description,Amount\n"
+            b"4111111111111111,SHOP,1.00\n"
+            b"01/11/2026,SHOP," + b"x" * 100 + b"\n")
+    reasons = [r.reason for r in import_csv(conn, "m.csv", data).rejected]
+    assert reasons[0].startswith("date '************1111' is not a valid date")
+    assert "4111111111111111" not in reasons[0]
+    assert reasons[1] == "amount '" + "x" * 40 + "...' is not a number"
+
+
+def test_empty_looking_amounts_give_one_reason(conn):
+    data = b"Date,Description,Amount\n01/11/2026,A,\n02/11/2026,B,()\n03/11/2026,C,RM\n"
+    rejected = import_csv(conn, "e.csv", data).rejected
+    assert {r.kind for r in rejected} == {"missing amount"}
+    assert {r.reason for r in rejected} == {"amount is empty"}
+
+
+def test_debit_credit_reasons_name_the_column(conn):
+    data = b"Date,Details,Debit,Credit\n01/11/2026,A,,\n02/11/2026,B,abc,\n"
+    reasons = [r.reason for r in import_csv(conn, "dc.csv", data).rejected]
+    assert reasons == ["debit and credit are both empty", "debit 'abc' is not a number"]
+

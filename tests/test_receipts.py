@@ -117,7 +117,7 @@ def test_png_and_pdf_are_accepted():
 @pytest.mark.parametrize("name, data, message", [
     ("receipt.gif", b"GIF89a", "not a .jpg, .png or .pdf"),
     ("receipt.png", b"", "empty"),
-    ("receipt.png", b"\x89PNG\r\n\x1a\n" + b"\x00" * (5 * 1024 * 1024), "limit is 5 MB"),
+    ("receipt.png", b"\x89PNG\r\n\x1a\n" + b"\x00" * (5 * 1024 * 1024), "over the 5 MB limit"),
     ("receipt.png", b"MZ\x90\x00 a renamed program", "not really a .png"),
     ("receipt.jpg", png_bytes(), "not really a .jpg"),
     # Cut inside the pixel data: 8-byte signature + 25-byte IHDR + 8-byte IDAT header = 41.

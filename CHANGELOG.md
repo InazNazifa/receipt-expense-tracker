@@ -1,6 +1,15 @@
 # Changelog
 
 ## [Unreleased]
+- UAT dry-run fixes (issue #9): size message "over the 5 MB limit (5.00 MB)" for CSV and
+  receipts; rejected rows give a detailed reason with the bad value (masked, cut to 40
+  characters) while the import log still counts short kinds; empty-looking amounts (`()`,
+  `RM`) are "missing amount"; demo import log names the start-up history "Demo sample
+  history (loaded at start)"; importing a sample month in demo explains why every row is a
+  possible duplicate; receipt message "Saved spending of RM x" with the table's signed value;
+  About page states the measured categorisation figures (27.5% rules, 33.9% with the model);
+  AC7 test times the app's default path with the model. Docs: controls, data dictionary,
+  user guide, methodology, testing, limitations.
 
 ## [1.0.0] - 2026-12-04
 

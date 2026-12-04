@@ -20,8 +20,11 @@ def test_excel_byte_order_mark_is_removed():
 
 
 def test_oversize_file_rejected():
-    with pytest.raises(ValueError, match="limit is 5 MB"):
+    # Just over the limit must not read "5.0 MB ... limit is 5 MB" (UAT dry run).
+    with pytest.raises(ValueError, match=r"over the 5 MB limit \(5\.00 MB\)"):
         check_upload("big.csv", b"a" * (MAX_FILE_BYTES + 1))
+    with pytest.raises(ValueError, match=r"over the 5 MB limit \(6\.00 MB\)"):
+        check_upload("big.csv", b"a" * (6 * 1024 * 1024))
 
 
 def test_file_of_exactly_5_mb_accepted():

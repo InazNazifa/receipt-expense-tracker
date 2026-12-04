@@ -28,7 +28,8 @@ def test_demo_database_has_the_sample_and_budgets():  # AC32
     with demo.DEMO_FILE.open(encoding="utf-8") as f:
         sample_rows = sum(1 for _ in csv.DictReader(f))
     assert len(db.fetch_transactions(conn)) == sample_rows
-    assert len(db.fetch_import_log(conn)) == 1
+    log = db.fetch_import_log(conn)
+    assert [r["file_name"] for r in log] == [demo.DEMO_LOG_NAME]  # not "transactions.csv"
     statuses = budgets.budget_status(conn, db.latest_month(conn))
     assert {s.category for s in statuses} == set(demo.DEMO_BUDGETS_SEN)
     assert any(s.warning for s in statuses)  # one budget is over, to show the message

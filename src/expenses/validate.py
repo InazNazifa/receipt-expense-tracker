@@ -24,8 +24,7 @@ def check_upload(file_name: str, data: bytes) -> str:
     if Path(file_name).suffix.lower() != ".csv":
         raise ValueError(f"'{file_name}' is not a .csv file. Please upload a CSV statement.")
     if len(data) > MAX_FILE_BYTES:
-        size_mb = len(data) / (1024 * 1024)
-        raise ValueError(f"The file is {size_mb:.1f} MB. The limit is 5 MB.")
+        raise ValueError(too_big_message(len(data)))
     if not data.strip():
         raise ValueError("The file is empty.")
     # Text files never contain NUL bytes; programs, images and zip files almost always do.
@@ -43,6 +42,12 @@ def check_upload(file_name: str, data: bytes) -> str:
         ) from None
 
 
+def too_big_message(size_bytes: int) -> str:
+    """Size message for a file over MAX_FILE_BYTES. Two decimals, so a file just over the
+    limit reads "5.01 MB", not "5.0 MB" (which looked like it was within the limit)."""
+    return f"The file is over the 5 MB limit ({size_bytes / (1024 * 1024):.2f} MB)."
+
+
 def parse_amount(text: str) -> int:
     """Turn an amount like 'RM 1,234.50', '-45.00' or '(45.00)' into integer sen."""
     cleaned = "".join(re.sub(r"(?i)rm|myr", "", text).split())  # drop currency and spaces
@@ -58,6 +63,8 @@ def parse_amount(text: str) -> int:
         cleaned = cleaned[1:]
     elif cleaned.startswith("+"):
         cleaned = cleaned[1:]
+    if not cleaned:  # "()" or "-" alone: nothing there, same reason as an empty cell
+        raise ValueError("missing amount")
 
     if not _NUMBER.match(cleaned):
         raise ValueError("non-numeric amount")

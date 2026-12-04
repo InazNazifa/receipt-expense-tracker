@@ -34,7 +34,6 @@ What the tool cannot do, the known issues in v1.0.0, and ideas for later. Figure
 | **No real bank formats tested** | Only the three made-up layouts in `data/sample/` were tested. Real exports may have extra header lines, footers, other column names or other date styles. | Map the columns by hand; rows that fail are listed with the reason. |
 | **Forecast is simple** | Needs 3 full months; 3-month average with a min-max range; exponential smoothing only with 12+ months. No seasonality; a yearly bill moves the baseline for three months. | Treat it as a rough guide. |
 | **Duplicate rule is strict and simple** | Same date, amount and merchant. Two genuine identical purchases on the same day are flagged; the same charge posted on two days is not. | Keep or remove each flagged row yourself. |
-| **Some About page wording lags the model** | The About page says categories come from keyword rules (about 1 in 4 right on unseen merchants); since the model is on, the figure is about 1 in 3. | Wording fix in a later release. |
 
 ## Next ideas
 

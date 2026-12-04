@@ -109,6 +109,12 @@ def fetch_import_log(conn: sqlite3.Connection) -> list[sqlite3.Row]:
     return conn.execute("SELECT * FROM import_log ORDER BY id DESC").fetchall()
 
 
+def rename_import(conn: sqlite3.Connection, log_id: int, file_name: str) -> None:
+    """Change the name shown for one import in the log (used for the demo history)."""
+    with conn:
+        conn.execute("UPDATE import_log SET file_name = ? WHERE id = ?", (file_name, log_id))
+
+
 def delete_all(conn: sqlite3.Connection) -> None:
     """Delete all of the user's data (AC30). The fixed category list and built-in (seed)
     rules are reference data, not user data, so they stay."""

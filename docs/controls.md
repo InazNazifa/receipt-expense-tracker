@@ -13,7 +13,7 @@ not even a log row.
 | Check | Rule | Message (example) |
 |---|---|---|
 | Extension | must be `.csv` (any case) | `'statement.xlsx' is not a .csv file. Please upload a CSV statement.` |
-| Size | at most 5 MB (5,242,880 bytes) | `The file is 6.0 MB. The limit is 5 MB.` |
+| Size | at most 5 MB (5,242,880 bytes) | `The file is over the 5 MB limit (6.00 MB).` Two decimals, so a file just over the limit does not read "5.0 MB" (`validate.too_big_message`). |
 | Empty | no non-space bytes | `The file is empty.` |
 | Binary content | any NUL byte means not text (catches a renamed `.exe`, image, zip) | `The file does not look like a text CSV (it contains binary data).` |
 | Encoding | UTF-8 (byte-order mark removed), else Windows-1252 | `...(unreadable characters).` |
@@ -32,7 +32,7 @@ raises `ValueError` with a plain message; nothing is saved.
 | Check | How | Message (example) |
 |---|---|---|
 | Type by name | suffix `.jpg`, `.jpeg`, `.png` or `.pdf` | `'x.gif' is not a .jpg, .png or .pdf file.` |
-| Size | 5 MB or less, same limit as CSV (`validate.MAX_FILE_BYTES`) | `The file is 6.2 MB. The limit is 5 MB.` |
+| Size | 5 MB or less, same limit and message as CSV (`validate.MAX_FILE_BYTES`, `too_big_message`) | `The file is over the 5 MB limit (6.20 MB).` |
 | Empty | zero bytes | `The file is empty.` |
 | Type by content (magic bytes) | PNG must start `89 50 4E 47 0D 0A 1A 0A`, JPG `FF D8 FF`, PDF `%PDF-`; a renamed program (`MZ...`) fails | `'x.png' is not really a .png file (its content does not match the name).` |
 | Damaged file | Pillow decodes every pixel (`Image.load`); pdfplumber opens the PDF; any error means damaged. Pillow's decompression-bomb guard is left on. | `The image could not be read. It may be damaged.` |
@@ -60,14 +60,19 @@ transaction. Cancel = do not call it.
 Each data row gets exactly one outcome: saved, or rejected with its line number and one reason.
 `rows_ok + rows_rejected` = number of non-blank data rows (tested).
 
-| Reason | When |
-|---|---|
-| `wrong number of columns` | row has more or fewer cells than the header |
-| `bad date` | not a real date in `DD/MM/YYYY`, `YYYY-MM-DD` or `DD-Mon-YYYY` (e.g. 31/02/2026) |
-| `empty description` | description blank after trimming |
-| `missing amount` | amount (or both debit and credit) blank |
-| `non-numeric amount` | not a number after removing `RM`/`MYR`, spaces, brackets and sign; commas must be thousands separators |
-| `amount out of range` | more than RM 99,999,999.99 either way |
+Each rejected row has a short **kind** (counted in the import log's `reason_summary`, so
+values do not split the groups) and a **detailed reason** shown beside the row on screen,
+naming the bad value. Values in a reason pass through `mask_long_numbers` (AC31) and are cut
+to 40 characters.
+
+| Kind | When | Detailed reason (example) |
+|---|---|---|
+| `wrong number of columns` | row has more or fewer cells than the header | `wrong number of columns (expected 3, found 2)` |
+| `bad date` | empty, or not a real date in `DD/MM/YYYY`, `YYYY-MM-DD` or `DD-Mon-YYYY` | `date '31/02/2026' is not a valid date (use DD/MM/YYYY, YYYY-MM-DD or DD-Mon-YYYY)`; `date is empty` |
+| `empty description` | description blank after trimming | `description is empty` |
+| `missing amount` | amount blank (also `()`, `-` or `RM` alone), or both debit and credit blank | `amount is empty`; `debit and credit are both empty` |
+| `non-numeric amount` | not a number after removing `RM`/`MYR`, spaces, brackets and sign; commas must be thousands separators | `amount 'abc' is not a number`; `debit 'abc' is not a number` |
+| `amount out of range` | more than RM 99,999,999.99 either way | `amount '-100,000,000.00' is more than RM 99,999,999.99` |
 
 ## Masking (AC31)
 

@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from expenses import db
+from expenses import db, demo
 from expenses.ocr import find_tesseract
 
 APP = str(Path(__file__).resolve().parents[1] / "app.py")
@@ -62,6 +62,16 @@ def test_import_a_sample_file_from_the_upload_page(app):  # AC2, AC3, AC5
     text = all_text(app)
     assert "6 rows saved, 7 rejected" in text
     assert len(app.dataframe) >= 2  # rejected rows and the import log
+
+
+def test_demo_sample_month_explains_why_every_row_is_a_duplicate(app):  # AC18, UAT
+    go_to(app, "Upload")
+    app.selectbox[0].set_value("statement_bank_a_2026_11.csv").run()
+    app.button[0].click().run()
+    assert not app.exception
+    assert "already in the demo history, so every row matches" in all_text(app)
+    log = app.dataframe[-1].value
+    assert log["file_name"].tolist()[-1] == demo.DEMO_LOG_NAME  # oldest row: loaded at start
 
 
 def test_dashboard_shows_figures_and_forecast(app):  # AC27, AC22
@@ -141,7 +151,8 @@ def test_confirm_saves_one_receipt_row(app):
     saved = [r for r in rows if r["source"] == "receipt"]
     assert len(saved) == 1 and saved[0]["amount_sen"] == -4479
     assert "receipt_draft" not in app.session_state
-    assert "category" in all_text(app)
+    assert "Saved spending of RM 44.79" in all_text(app)
+    assert "-RM 44.79 in the Transactions table" in all_text(app)
 
 
 @needs_tesseract
