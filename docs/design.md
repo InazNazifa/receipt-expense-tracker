@@ -1,6 +1,7 @@
 # Design
 
-Status: issue #1 (CSV import, database, sample data). Later issues extend this page.
+Status: issues #1 (CSV import, database, sample data) and #2 (categorise, corrections,
+duplicates). Later issues extend this page.
 
 ## Architecture
 
@@ -17,7 +18,10 @@ flowchart LR
   U[Uploaded CSV bytes] --> I
   S --> I
   I --> V
-  I -->|categorise hook, issue #2| C[categorise.py]
+  I -->|categorise hook| C[categorise.py<br/>user rule, keyword rule, model slot, Other]
+  I --> P[duplicates.py<br/>flag same date + amount + merchant]
+  C --> D
+  P --> D
   I --> D
   D --> DB[(SQLite<br/>sql/schema.sql)]
   D --> R[sql/reports.sql]
@@ -39,8 +43,9 @@ flowchart TD
   M --> R[for each row:<br/>column count, parse_date, mask + description, parse_amount]
   R -- one reason per bad row --> J[rejected rows]
   R --> T[Transaction objects<br/>amount in sen]
-  T --> K[categorise hook, optional]
-  K --> W[one DB transaction:<br/>insert rows + import_log]
+  T --> K[categorise: user rule, then keyword rule,<br/>then model slot, else Other + needs_review]
+  K --> Q[flag duplicates against saved rows<br/>and earlier rows in the file]
+  Q --> W[one DB transaction:<br/>insert rows + import_log]
   J --> W
 ```
 
@@ -58,7 +63,16 @@ flowchart TD
 | Debit/credit amount = credit minus debit, empty treated as zero | Some banks write `0.00` in the unused column. |
 | Masking runs before the row becomes a Transaction | Nothing unmasked ever reaches the database (AC31). Separators in `4111 1111 ...` are kept. |
 | Merchant = cleaned description for CSV rows | Statements have no merchant column. Issue #2 matches rules against this text. |
-| Category fields empty after issue #1; `categorise` callback in `import_csv` | Keeps issue #1 small; issue #2 passes its function without changing the importer or the schema. |
+| `categorise` callback in `import_csv`, defaulting to `categorise.categorise_transaction` | Every imported row gets a category (AC12) without the screen having to remember; tests can pass their own function or None. |
+| Rule decision is a pure function (`choose_category`) separate from the database | The importer and `scripts/evaluate_rules.py` use the same code, so the AC14 figure measures what the app does. |
+| Built-in keywords stored as `merchant_rules` rows (created_by `seed`) inserted by `sql/schema.sql` | One source of truth, visible as data; `INSERT OR IGNORE` keeps re-running the schema safe; `delete_all` keeps them. |
+| Rules match whole words, longest pattern first | Stops `rest` matching `interest` and `pasar` matching `pasaraya`; a specific phrase beats a single word. |
+| A saved user rule gives source `user`, confidence 1.0 | It is the user's own decision carried forward; `rule` means the built-in list. See methodology. |
+| User rule pattern = merchant without a trailing `REF123456` | The reference changes on every line; without stripping it a correction would never match again. |
+| `model` argument between keyword rules and Other, unused | Issue #5 plugs its model in without changing the order or the importer. |
+| Duplicates flagged in `import_csv` before insert, never deleted | AC18: the user decides; earlier rows in the same file count too. |
+| Only flagged rows can be removed by `remove_duplicate` | A wrong id from the screen can never delete an ordinary transaction. |
+| Re-imported file detected by content hash, decision left to the screen | AC19 asks the user first; `find_previous_import` gives the screen the earlier import to name. |
 | Whole import is one database transaction | Either every good row and the log row are saved, or none. |
 | File-level rejections write no `import_log` row | AC1 says "nothing is saved". |
 | All tables created up front, `CREATE TABLE IF NOT EXISTS` | Later issues do not need migrations; running the schema twice is safe. Added `needs_review` (AC13) and `import_log.file_hash` (AC19) to the plan's model for this reason. |

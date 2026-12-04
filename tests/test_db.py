@@ -63,13 +63,14 @@ def test_delete_all_empties_user_tables_and_keeps_reference_data(conn):
     db.insert_transactions(conn, [txn()])
     db.insert_import_log(conn, "a.csv", "abc", 1, 0, "none")
     conn.execute("INSERT INTO budgets (category_id, month, limit_sen) VALUES (1, '2026-11', 50000)")
-    conn.execute("INSERT INTO merchant_rules (pattern, category_id, created_by) "
-                 "VALUES ('kopitiam', 1, 'user'), ('restoran', 1, 'seed')")
+    db.save_user_rule(conn, "kedai pak abu", 1)
+    seed_rules = len(db.fetch_rules(conn, "seed"))
+    assert seed_rules > 0
     db.delete_all(conn)
     for table in ["transactions", "import_log", "budgets"]:
         assert conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0] == 0
-    rules = conn.execute("SELECT created_by FROM merchant_rules").fetchall()
-    assert [r[0] for r in rules] == ["seed"]
+    assert db.fetch_rules(conn, "user") == []
+    assert len(db.fetch_rules(conn, "seed")) == seed_rules
     assert conn.execute("SELECT COUNT(*) FROM categories").fetchone()[0] == 10
 
 
