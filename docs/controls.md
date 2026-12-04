@@ -1,0 +1,67 @@
+# Controls
+
+Status: issue #1 (CSV import). Later issues add export escaping, delete-all screen, privacy notice.
+
+## Input checks: uploaded CSV (AC1, AC6)
+
+Done in `validate.check_upload` and `importers.read_csv` / `apply_mapping`, before anything is
+saved. Each failure raises `ImportProblem` with a plain-language message; nothing is written,
+not even a log row.
+
+| Check | Rule | Message (example) |
+|---|---|---|
+| Extension | must be `.csv` (any case) | `'statement.xlsx' is not a .csv file. Please upload a CSV statement.` |
+| Size | at most 5 MB (5,242,880 bytes) | `The file is 6.0 MB. The limit is 5 MB.` |
+| Empty | no non-space bytes | `The file is empty.` |
+| Binary content | any NUL byte means not text (catches a renamed `.exe`, image, zip) | `The file does not look like a text CSV (it contains binary data).` |
+| Encoding | UTF-8 (byte-order mark removed), else Windows-1252 | `...(unreadable characters).` |
+| Header only | header but no data rows | `The file has a header row but no data rows.` |
+| Required columns | date, description, and amount or debit/credit | `Could not find a column for: date. Columns in the file: Description, Amount. Please choose them by hand.` |
+| User mapping | every chosen column exists | `Column not in the file: Nope.` |
+
+The file content is only ever read as text and split into cells; nothing in it is executed,
+evaluated or used as SQL.
+
+## Row checks (AC3, AC4)
+
+Each data row gets exactly one outcome: saved, or rejected with its line number and one reason.
+`rows_ok + rows_rejected` = number of non-blank data rows (tested).
+
+| Reason | When |
+|---|---|
+| `wrong number of columns` | row has more or fewer cells than the header |
+| `bad date` | not a real date in `DD/MM/YYYY`, `YYYY-MM-DD` or `DD-Mon-YYYY` (e.g. 31/02/2026) |
+| `empty description` | description blank after trimming |
+| `missing amount` | amount (or both debit and credit) blank |
+| `non-numeric amount` | not a number after removing `RM`/`MYR`, spaces, brackets and sign; commas must be thousands separators |
+| `amount out of range` | more than RM 99,999,999.99 either way |
+
+## Masking (AC31)
+
+`validate.mask_long_numbers` replaces every digit except the last 4 in any run of 12 or more
+digits (spaces or dashes between groups allowed) with `*`. It runs on the description before the
+row is built, and the merchant is taken from the masked text, so a full card or account number
+never reaches the database. Example: `CARD 4111111111111111 PAYMENT` becomes
+`CARD ************1111 PAYMENT`. Runs of 11 digits or fewer (references, dates) are left alone.
+
+## SQL safety
+
+- All SQL is in `src/expenses/db.py` and `sql/*.sql`.
+- Every value is passed with `?` or `:name` placeholders through `sqlite3`; no SQL string is
+  built from user input. Test: a merchant named `X'); DROP TABLE transactions; --` is stored as
+  plain text.
+- `executescript` is used only for `sql/schema.sql`, a fixed file in the repository.
+- The schema enforces allowed values with `CHECK` constraints (`source`, `category_source`,
+  flags, `confidence` 0-1, `limit_sen > 0`) and foreign keys (`PRAGMA foreign_keys = ON`).
+
+## Error handling
+
+- File problems: `ImportProblem` (a `ValueError`) with a message for the screen; no crash.
+- Row problems: collected as rejected rows; the import continues.
+- The insert of rows plus the log row is one database transaction: an error saves nothing.
+
+## Privacy and data
+
+- Sample data is made up by `scripts/make_sample_data.py` (MIT); see `data/sample/README.md`.
+- The database file (`*.db`) and `data/private/` are git-ignored.
+- `db.delete_all` empties transactions, budgets, import log and user rules (screen in issue #3).
