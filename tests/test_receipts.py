@@ -120,7 +120,8 @@ def test_png_and_pdf_are_accepted():
     ("receipt.png", b"\x89PNG\r\n\x1a\n" + b"\x00" * (5 * 1024 * 1024), "limit is 5 MB"),
     ("receipt.png", b"MZ\x90\x00 a renamed program", "not really a .png"),
     ("receipt.jpg", png_bytes(), "not really a .jpg"),
-    ("receipt.png", png_bytes()[:60], "could not be read"),  # cut-off image
+    # Cut inside the pixel data: 8-byte signature + 25-byte IHDR + 8-byte IDAT header = 41.
+    ("receipt.png", png_bytes()[:45], "could not be read"),  # cut-off image
     ("receipt.pdf", b"%PDF-1.4\nnot really a pdf", "could not be read"),
 ])
 def test_bad_uploads_give_a_message(name, data, message):
