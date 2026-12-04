@@ -28,9 +28,11 @@ app starts in **demo mode**: sample data in memory, nothing saved.
 The app does not read `.env` by itself; `.env.example` lists the setting names. Set them in
 the shell as above.
 
-**Tesseract:** not needed for the current version (statement CSV only). Receipt OCR (a later
-issue) will need it: on Windows install it and set `TESSERACT_CMD` if it is not on `PATH`;
-on Linux `apt install tesseract-ocr`. `packages.txt` already lists it for the host.
+**Tesseract:** needed only to read receipt photos and scanned PDFs (statements and PDFs with a
+text layer work without it). On Windows install Tesseract 5; the app finds it through
+`TESSERACT_CMD`, then `PATH`, then `C:\Program Files\Tesseract-OCR\tesseract.exe`. On Linux
+`apt install tesseract-ocr`. `packages.txt` lists it for the host. If it is missing, the
+Upload page says so and you can still add the expense by hand.
 
 Development: `pip install -r requirements-dev.txt`, then `python -m pytest -q` and
 `ruff check .`.

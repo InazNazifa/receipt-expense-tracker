@@ -5,7 +5,18 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
+from expenses import db
+from expenses.ocr import find_tesseract
+
 APP = str(Path(__file__).resolve().parents[1] / "app.py")
+
+
+def tesseract_installed() -> bool:
+    try:
+        find_tesseract()
+        return True
+    except ValueError:
+        return False
 
 
 @pytest.fixture
@@ -80,3 +91,69 @@ def test_delete_all_needs_the_typed_word(app):  # AC30
     next(b for b in app.button if b.label == "Delete all my data").click().run()
     assert not app.exception
     assert "No data yet, load the sample or import a CSV." in all_text(app)
+
+
+# --- Receipts (AC8-AC10) ---
+
+needs_tesseract = pytest.mark.skipif(not tesseract_installed(), reason="Tesseract not installed")
+
+
+def read_sample_receipt(at: AppTest, name: str = "r01_kedai_runcit.png") -> AppTest:
+    go_to(at, "Upload")
+    at.selectbox(key="receipt_sample").set_value(name).run()
+    next(b for b in at.button if b.label == "Read receipt").click().run()
+    assert not at.exception, at.exception
+    return at
+
+
+def receipt_rows(at: AppTest) -> list:
+    return db.fetch_transactions(at.session_state.conn)
+
+
+@needs_tesseract
+def test_sample_receipt_prefills_the_form(app):
+    read_sample_receipt(app)
+    fields = {t.label: t.value for t in app.text_input}
+    assert fields["Merchant"] == "KEDAI RUNCIT SRI MURNI"
+    assert fields["Total (RM)"] == "44.79"
+    assert str(app.date_input[0].value) == "2026-11-03"
+
+
+@needs_tesseract
+def test_cancel_saves_nothing_and_forgets_the_draft(app):
+    before = len(receipt_rows(app))
+    read_sample_receipt(app)
+    next(b for b in app.button if b.label == "Cancel").click().run()
+    assert not app.exception
+    assert len(receipt_rows(app)) == before
+    assert "receipt_draft" not in app.session_state
+    assert "Nothing was saved" in all_text(app)
+
+
+@needs_tesseract
+def test_confirm_saves_one_receipt_row(app):
+    before = len(receipt_rows(app))
+    read_sample_receipt(app)
+    next(b for b in app.button if b.label == "Confirm and save").click().run()
+    assert not app.exception
+    rows = receipt_rows(app)
+    assert len(rows) == before + 1
+    saved = [r for r in rows if r["source"] == "receipt"]
+    assert len(saved) == 1 and saved[0]["amount_sen"] == -4479
+    assert "receipt_draft" not in app.session_state
+    assert "category" in all_text(app)
+
+
+@needs_tesseract
+def test_confirm_with_a_blank_total_shows_an_error_and_saves_nothing(app):
+    before = len(receipt_rows(app))
+    read_sample_receipt(app, "r06_kopitiam_slip.png")  # no total on this receipt
+    assert next(t for t in app.text_input if t.label == "Total (RM)").value == ""
+    next(b for b in app.button if b.label == "Confirm and save").click().run()
+    assert any("Please enter the total" in e.value for e in app.error)
+    assert len(receipt_rows(app)) == before
+
+
+def test_upload_page_offers_sample_receipts(app):
+    go_to(app, "Upload")
+    assert "r01_kedai_runcit.png" in app.selectbox(key="receipt_sample").options

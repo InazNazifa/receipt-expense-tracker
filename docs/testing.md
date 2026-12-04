@@ -250,8 +250,16 @@ rules -> model -> Other 122/360 = 33.9%, coverage 28.9%, accuracy of auto-catego
 | AC10 | Confirmed receipt saved once with source `receipt`, negative amount, a category; card number masked; same receipt twice is flagged; bad form values give a message and save nothing | `test_confirmed_receipt_*`, `test_saved_receipt_*`, `test_bad_confirm_form_values_*` |
 | AC11 | Labels cover subtotal vs total, no total, two dates, JUMLAH, blurred; all files exist; folder under 2 MB | `test_sample_labels_cover_the_required_cases` |
 
-The confirm form itself (Confirm and Cancel buttons) is wired into `app.py` in a later step and
-tested there.
+The confirm form in `app.py` is tested with Streamlit's `AppTest` in `tests/test_app.py`
+(demo mode; the four OCR tests are skipped if Tesseract is missing):
+
+| AC | What is checked | Test |
+|---|---|---|
+| AC8 | The Upload page offers the sample receipts | `test_upload_page_offers_sample_receipts` |
+| AC8, AC9 | Reading `r01_kedai_runcit.png` pre-fills Merchant `KEDAI RUNCIT SRI MURNI`, Date 2026-11-03, Total `44.79` | `test_sample_receipt_prefills_the_form` |
+| AC10 | Cancel: row count unchanged, draft removed from `session_state`, "Nothing was saved" shown | `test_cancel_saves_nothing_and_forgets_the_draft` |
+| AC10 | Confirm and save: exactly one new row, `source = 'receipt'`, amount -4479 sen, draft removed, message names the category | `test_confirm_saves_one_receipt_row` |
+| AC9, AC10 | Receipt with no total: Total field blank; confirming without filling it shows "Please enter the total." and saves nothing | `test_confirm_with_a_blank_total_shows_an_error_and_saves_nothing` |
 
 ### Results (issue #7, logic part)
 
@@ -266,3 +274,15 @@ ruff check .       All checks passed!
 **AC11** (`scripts/evaluate_receipts.py`): date + total correct on 16/16 clear receipts (100%,
 target 80%: met) and 0/3 blurred; time per receipt mean 0.35 s, max 0.64 s (target under 10 s:
 met). Full table and misses: `docs/methodology.md`.
+
+### Results (issue #7, confirm form, after merging main)
+
+Run 2026-12-04, branch `issue-7-ocr` with `origin/main` merged, Windows 10, Python 3.12.14,
+pytest 9.2.0, ruff 0.17.6, Tesseract 5.5.3 (no test skipped).
+
+```
+pytest -q          246 passed in 41.36s
+ruff check .       All checks passed!
+```
+
+The four receipt `AppTest` tests take 1.6-2.1 s each (one OCR run plus app reruns).

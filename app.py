@@ -28,12 +28,18 @@ from expenses.importers import (
     guess_mapping,
     import_csv,
     read_upload,
+    save_confirmed_receipt,
 )
-from expenses.validate import mask_long_numbers
+from expenses.ocr import extract_text
+from expenses.parser import parse_receipt
+from expenses.validate import mask_long_numbers, parse_amount
 
 PAGES = ["Upload", "Transactions", "Dashboard", "Budgets", "About"]
 SAMPLE_FILES = ["statement_bank_a_2026_11.csv", "statement_bank_b_2026_10.csv",
                 "statement_bank_c_2026_09.csv", "bad_rows.csv"]
+RECEIPT_DIR = demo.SAMPLE_DIR / "receipts"
+SAMPLE_RECEIPTS = sorted(p.name for p in RECEIPT_DIR.iterdir()
+                         if p.suffix in (".png", ".jpg", ".pdf"))
 NO_DATA = "No data yet, load the sample or import a CSV."
 NO_MATCH = "No transactions match the filters."
 NONE = "(none)"
@@ -86,6 +92,11 @@ def money_table(table: pd.DataFrame, columns: dict[str, str]) -> None:
 # ---------------------------------------------------------------- Upload
 
 def page_upload(conn) -> None:
+    upload_statement(conn)
+    upload_receipt(conn)
+
+
+def upload_statement(conn) -> None:
     st.header("Upload a statement")
     if st.session_state.demo:
         st.warning("Use sample files only. This demo runs on a public server, so do not upload "
@@ -138,8 +149,86 @@ def page_upload(conn) -> None:
 
     show_last_import()
     show_import_log(conn)
-    st.subheader("Receipts")
-    st.caption("Receipt upload (photo or PDF) is coming in a later version.")
+
+
+def upload_receipt(conn) -> None:
+    """Read a receipt, pre-fill a form, save only on Confirm (AC8-AC10). Only the parsed
+    draft is kept between reruns, never the file; after Confirm or Cancel the uploader gets
+    a new key, so Streamlit drops the uploaded bytes too."""
+    st.header("Upload a receipt")
+    st.caption("A photo (.jpg, .png) or PDF of a printed receipt, 5 MB at most. The merchant, "
+               "date and total are read for you to check; nothing is saved until you confirm.")
+    if message := st.session_state.pop("receipt_message", None):
+        st.success(message)
+    if "receipt_draft" not in st.session_state:
+        choose_receipt()
+    else:
+        confirm_receipt(conn, st.session_state.receipt_draft)
+
+
+def choose_receipt() -> None:
+    source = st.radio("Receipt", ["Use a sample receipt", "Upload my own receipt"],
+                      horizontal=True, key="receipt_source")
+    if source == "Use a sample receipt":
+        name = st.selectbox("Sample receipt", SAMPLE_RECEIPTS, key="receipt_sample")
+        data = (RECEIPT_DIR / name).read_bytes()
+    else:
+        uploaded = st.file_uploader("Receipt photo or PDF", type=["jpg", "jpeg", "png", "pdf"],
+                                    key=f"receipt_upload_{st.session_state.get('receipt_n', 0)}")
+        if uploaded is None:
+            return
+        name, data = uploaded.name, uploaded.getvalue()
+    if st.button("Read receipt"):
+        try:
+            with st.spinner("Reading the receipt..."):
+                st.session_state.receipt_draft = parse_receipt(extract_text(name, data))
+        except ValueError as problem:
+            st.error(str(problem))
+        else:
+            st.rerun()
+
+
+def confirm_receipt(conn, draft) -> None:
+    st.subheader("Check and confirm")
+    st.caption("Fill in anything left blank and correct anything read wrongly.")
+    with st.form("receipt_form"):
+        merchant = st.text_input("Merchant", value=draft.merchant or "")
+        txn_date = st.date_input("Date", value=date.fromisoformat(draft.txn_date)
+                                 if draft.txn_date else None, format="DD/MM/YYYY")
+        total = st.text_input("Total (RM)", value=f"{draft.total_sen / 100:.2f}"
+                              if draft.total_sen is not None else "")
+        confirm = st.form_submit_button("Confirm and save", type="primary")
+        cancel = st.form_submit_button("Cancel")
+    with st.expander("Text read from the receipt"):
+        st.code(mask_long_numbers(draft.raw_text) or "(no text found)", language=None)
+
+    if cancel:
+        finish_receipt("Cancelled. Nothing was saved.")
+    elif confirm:
+        try:
+            total_sen = parse_amount(total) if total.strip() else None
+        except ValueError:
+            st.error("The total is not a number. Enter it like 12.50.")
+            return
+        try:
+            txn = save_confirmed_receipt(conn, merchant, txn_date, total_sen)
+        except ValueError as problem:
+            st.error(str(problem))
+            return
+        names = {i: name for name, i in db.category_ids(conn).items()}
+        message = (f"Saved: {txn.merchant}, {txn.txn_date}, "
+                   f"{reports.format_rm(-txn.amount_sen)}, category {names[txn.category_id]}.")
+        if txn.is_duplicate_flag:
+            message += " Possible duplicate: check it on the Transactions page."
+        finish_receipt(message)
+
+
+def finish_receipt(message: str) -> None:
+    """Forget the draft and reset the uploader (AC10), then show the message."""
+    del st.session_state.receipt_draft
+    st.session_state.receipt_n = st.session_state.get("receipt_n", 0) + 1
+    st.session_state.receipt_message = message
+    st.rerun()
 
 
 def column_mapping(header: list[str], fh: str) -> ColumnMapping:
@@ -359,9 +448,10 @@ def page_budgets(conn, all_rows: pd.DataFrame) -> None:
 def page_about() -> None:
     st.header("About")
     st.markdown("""
-**What it does.** Turns a bank statement CSV into categorised spending. It guesses the
-columns, rejects bad rows with a reason, gives each transaction a category (your own rules
-first, then built-in keyword rules, else "Other" for you to review), flags possible
+**What it does.** Turns a bank statement CSV, or a receipt photo or PDF, into categorised
+spending. It guesses the columns, rejects bad rows with a reason, reads a receipt's
+merchant, date and total for you to confirm, gives each transaction a category (your own
+rules first, then built-in keyword rules, else "Other" for you to review), flags possible
 duplicates and unusual amounts, tracks monthly budgets, forecasts next month's spend and
 exports everything as CSV.
 
@@ -374,7 +464,8 @@ files only. Its data lives in your browser session and is gone when the session 
 
 **Limitations.**
 - Malaysian ringgit (MYR) only; dates are read day-first.
-- Statement CSV only for now. No receipt photos or handwriting yet.
+- Receipts: printed receipts only (photo or PDF), no handwriting. Always check what was
+  read before confirming: blurred photos are often read wrongly (see `docs/methodology.md`).
 - Categories come from keyword rules tested on made-up data; on merchants the rules have
   never seen, they were right only about 1 time in 4 (see `docs/methodology.md`), so check
   rows marked "needs review".

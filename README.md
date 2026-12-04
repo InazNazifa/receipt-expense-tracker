@@ -19,6 +19,10 @@ Currency is Malaysian ringgit (MYR).
 - **Import a statement CSV** (5 MB at most). Column names are guessed (English and Malay
   headers, one amount column or debit/credit) and can be changed. Every bad row is listed
   with its row number and reason; none is dropped silently.
+- **Add a receipt** (photo or PDF, 5 MB at most): merchant, date and total are read (PDF text,
+  or Tesseract OCR) and pre-filled for you to check; nothing is saved until you confirm, and
+  the file is never kept. On the made-up samples: date and total right on 16/16 clear
+  receipts, 0/3 blurred ([methodology](docs/methodology.md)).
 - **Card and account numbers masked** to the last 4 digits before anything is saved.
 - **Categories** from your own corrections first, then built-in keyword rules, else "Other"
   marked for review. Correct a category in the table and the same merchant is categorised
@@ -53,7 +57,9 @@ Tests: `pip install -r requirements-dev.txt`, then `python -m pytest -q` and `ru
 ## Limitations
 
 - MYR only; dates are read day-first (`03/04/2026` is 3 April).
-- Statement CSV only for now; receipt photos and PDFs are planned.
+- Receipts: printed only, no handwriting. Reading was measured on program-drawn sample
+  receipts; real photos will be read less well, so always check the form before confirming.
+  Photos need Tesseract installed (see [docs/deployment.md](docs/deployment.md)).
 - Keyword rules recognise only about 1 in 4 merchants they have never seen (27.5% on the
   hold-out set, target 85% missed), so many rows land in "Other" for review. All training
   and test data is made up.
