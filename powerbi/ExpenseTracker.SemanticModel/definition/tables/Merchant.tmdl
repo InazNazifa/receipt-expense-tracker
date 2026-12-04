@@ -1,0 +1,25 @@
+/// One row per merchant (made-up names).
+table Merchant
+
+	column merchant_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: merchant_key
+
+	column merchant
+		dataType: string
+		summarizeBy: none
+		sourceColumn: merchant
+
+	partition Merchant = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "dim_merchant.csv"), [Delimiter = ",", Columns = 2, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Trimmed = Table.TransformColumns(Headers, {}, Text.Trim),
+					Typed = Table.TransformColumnTypes(Trimmed, {{"merchant_key", Int64.Type}, {"merchant", type text}}, "en-US")
+				in
+					Typed

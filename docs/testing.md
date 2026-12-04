@@ -232,3 +232,39 @@ review (68 with rules only); 22 rows categorised by the model.
 **AC15** (hold-out merchants, 360 rows): rules only 99/360 = 27.5%; model only 93/360 = 25.8%;
 rules -> model -> Other 122/360 = 33.9%, coverage 28.9%, accuracy of auto-categorised rows
 88.5%. Threshold 0.30. Full tables: `docs/methodology.md`.
+
+## Test cases (issue #6, Power BI report AC34)
+
+| AC | Case | Test |
+|---|---|---|
+| AC34 | Total Spend per month in the Power BI fact table equals the app's `monthly_spend` on `transactions.csv`, all 6 months, to the sen | `test_export_powerbi.py::test_fact_month_totals_equal_app_monthly_spend` |
+| AC34 | Export is deterministic: re-running the script gives byte-identical committed CSVs | `test_script_reproduces_committed_files` |
+| AC34 | Fact holds debits only, as positive amounts; `txn_id` unique | `test_fact_is_positive_spend_only` |
+| AC34 | Every fact and budget key joins to a dimension; dimension keys unique | `test_every_key_joins_to_a_dimension` |
+| AC34 | Category keys equal the database's category ids | `test_category_keys_match_database_ids` |
+| AC34 | Budgets: 10 categories x 6 months, no duplicates | `test_budgets_cover_every_category_every_month` |
+| AC34 | Report has pages Overview, Category detail, Budget vs actual | `test_powerbi_project.py::test_report_has_the_three_pages` |
+| AC34 | Every column or measure a visual uses exists in the TMDL model | `test_every_visual_field_exists_in_the_model` |
+| AC34 | The six required measures exist | `test_model_has_the_required_measures` |
+| AC34 | The M queries read exactly the four exported CSVs | `test_m_queries_read_the_exported_csvs` |
+
+### Results (issue #6, Power BI report)
+
+Run 2026-12-04, branch `issue-6-powerbi`, Windows 10, Python 3.12.14, pytest 9.2.0, ruff 0.17.6.
+
+```
+pytest -q          151 passed in 5.44s
+ruff check .       All checks passed!
+```
+
+Checks done once before commit, outside pytest (they need Power BI Desktop's own files):
+
+- **TMDL:** `powerbi/ExpenseTracker.SemanticModel/definition` loaded without error with
+  `TmdlSerializer.DeserializeDatabaseFromFolder` from `Microsoft.PowerBI.Tabular.dll` in
+  Power BI Desktop 2.160.1151.0: compatibility level 1567, 5 tables, 6 measures,
+  5 relationships (all many-to-one, single direction, active), Date marked as date table.
+- **PBIR:** all 19 JSON files under `ExpenseTracker.Report/definition` validate against the
+  JSON schemas bundled with the same Desktop version (report 3.4.0, page 2.1.0,
+  visualContainer 2.15.0, pagesMetadata 1.1.0, versionMetadata 1.0.0): 0 errors.
+- Not yet checked: opening the project in Desktop, refreshing (runs the M queries) and the
+  DAX results. Expected values to compare are in `powerbi/README.md`.

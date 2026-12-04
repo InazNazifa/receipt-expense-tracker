@@ -1,0 +1,5 @@
+/// Folder that holds the CSVs written by scripts/export_powerbi.py. Change it to your own
+/// copy of the repo's powerbi\data\ folder (keep the trailing backslash).
+expression DataFolder = "F:\Job Hunts\AstraZeneca\Data Science Analyst\repos\receipt-expense-tracker\powerbi\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+	annotation PBI_ResultType = Text

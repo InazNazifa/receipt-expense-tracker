@@ -1,0 +1,37 @@
+/// Made-up monthly budget limit per category; one row per category per month.
+/// month_start is the first day of the month, so it joins to Date[Date].
+table Budgets
+
+	column month_start
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column category_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: category_key
+
+	column budget_rm
+		dataType: decimal
+		isHidden
+		formatString: \R\M #,0.00
+		summarizeBy: sum
+		sourceColumn: budget_rm
+
+	partition Budgets = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "budgets.csv"), [Delimiter = ",", Columns = 3, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Trimmed = Table.TransformColumns(Headers, {}, Text.Trim),
+					Typed = Table.TransformColumnTypes(Trimmed, {{"month_start", type date}, {"category_key", Int64.Type}, {"budget_rm", Currency.Type}}, "en-US")
+				in
+					Typed

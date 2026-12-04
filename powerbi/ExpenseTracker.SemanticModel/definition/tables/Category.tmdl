@@ -1,0 +1,25 @@
+/// The 10 spending categories (same ids as the app's categories table).
+table Category
+
+	column category_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: category_key
+
+	column category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: category
+
+	partition Category = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "dim_category.csv"), [Delimiter = ",", Columns = 2, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Trimmed = Table.TransformColumns(Headers, {}, Text.Trim),
+					Typed = Table.TransformColumnTypes(Trimmed, {{"category_key", Int64.Type}, {"category", type text}}, "en-US")
+				in
+					Typed
