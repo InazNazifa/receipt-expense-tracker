@@ -135,3 +135,63 @@ ruff check .       All checks passed!
 |---|---|
 | `tests/test_forecast.py` | 12 |
 | `tests/test_unusual.py` | 6 |
+
+## Test cases (issues #3 and #4, the app)
+
+| AC | Case | Test |
+|---|---|---|
+| AC2, AC3, AC5 | On the Upload page, importing `bad_rows.csv` reports "6 rows saved, 7 rejected" and shows the rejected rows and the import log | `test_app.py::test_import_a_sample_file_from_the_upload_page` |
+| AC16 | Edited category in the table is found and passed to `correct_category` (which is tested in `test_categorise.py`) | `test_reports.py::test_changed_categories` |
+| AC18, AC13 | Possible duplicate and needs review shown as words in the table | `test_reports.py::test_flags_are_words` |
+| AC20 | `500`, `RM 1,250.50`, `0.01` parsed to sen; `0`, `0.00`, `-5`, `abc`, empty, `1,00` refused with a message | `test_budgets.py::test_parse_limit`, `test_bad_limit_gives_message` |
+| AC20 | Limit stored in sen, replaced by a second save; bad category or month refused | `test_limit_is_stored_in_sen_and_replaced`, `test_bad_category_or_month_refused` |
+| AC20 | Spent, remaining and percent as text; credits not counted | `test_status_under_limit` |
+| AC21 | Exactly at the limit: no warning; RM 0.01 over: "Over budget by RM 0.01" | `test_exactly_at_limit_does_not_warn`, `test_over_limit_warns_in_words` |
+| AC20, AC21 | Budgets page: zero limit gives the message; demo shows an "Over budget by RM" message | `test_app.py::test_budget_form_rejects_zero`, `test_budget_page_shows_over_budget_message` |
+| AC22 | Forecast sentence: "Not enough data" with no number, or baseline with range in RM | `test_reports.py::test_forecast_text`, `test_app.py::test_dashboard_shows_figures_and_forecast` |
+| AC24 | Unusual flag added on load, before filters; Other is never checked | `test_reports.py::test_load_transactions_has_names_and_flags`, `test_unusual.py::test_other_category_is_never_flagged` |
+| AC25 | Export has every field in a fixed order; RM and sen columns | `test_export.py::test_every_field_is_exported` |
+| AC25 | Amounts (`-0.01` to `±99,999,999.99`) read back to the same sen | `test_amounts_round_trip_to_the_same_sen` |
+| AC25 | Export row count equals the rows given | `test_row_count_matches_rows_given` |
+| AC26 | `=HYPERLINK("http://x","y")`, `+...`, `@...`, `-...` escaped with `'` in merchant and description; plain text and negative amounts unchanged; tab and carriage return also escaped | `test_formula_text_is_escaped_numbers_are_not`, `test_escape_formula_tab_and_carriage_return` |
+| AC27 | Total, latest month, previous month, change in RM and %, top category equal a sum worked out by hand; no previous month gives no change | `test_reports.py::test_summary_matches_an_independent_sum`, `test_no_previous_month_gives_no_change` |
+| AC27 | Dashboard metrics present in demo mode | `test_app.py::test_dashboard_shows_figures_and_forecast` |
+| AC28 | Monthly trend, category breakdown (shares add to 100%), top merchants, each with an RM label column | `test_reports.py::test_charts_tables` |
+| AC29 | One filter (date range + category) gives the same rows and the same spend in table, dashboard and export; empty result is empty, not an error; both end dates included | `test_table_dashboard_and_export_agree`, `test_empty_filter_result_is_empty_not_an_error`, `test_filter_includes_both_end_dates`, `test_filter_by_date_and_category` |
+| AC30 | Delete button disabled until DELETE is typed; afterwards the app shows "No data yet..." | `test_app.py::test_delete_all_needs_the_typed_word` |
+| AC32 | Demo-mode rule for each combination of `DEMO_MODE` and `EXPENSES_DB_PATH`; demo database has all 1,027 sample rows, one import log row, the four budgets (one over); two demo sessions are separate; local mode creates the file | `test_demo.py` |
+| AC32 | "Use sample files only" on the Upload page in demo mode | `test_app.py::test_upload_page_shows_sample_notice` |
+| AC33 | No networking module imported in `app.py` or `src/`; the check itself catches `urllib`/`http`; usage statistics off | `test_no_network.py` |
+| Screens | Each of the 5 pages renders with no exception in demo mode | `test_app.py::test_every_page_renders_in_demo_mode` (5) |
+
+### Results (issues #3 and #4)
+
+Run 2026-12-04, branch `issue-3-app`, Windows 10, Python 3.12.14, pytest 9.2.0, ruff 0.17.6,
+Streamlit 1.68.0.
+
+```
+pytest -q          191 passed in 27s
+ruff check .       All checks passed!
+```
+
+| File | Tests |
+|---|---|
+| `tests/test_app.py` | 11 |
+| `tests/test_budgets.py` | 17 |
+| `tests/test_reports.py` | 13 |
+| `tests/test_demo.py` | 10 |
+| `tests/test_export.py` | 5 |
+| `tests/test_no_network.py` | 3 |
+| `tests/test_unusual.py` | 7 (1 new) |
+
+The `AppTest` tests take most of the 27 s: each starts the app and loads the demo data.
+
+**Demo figures checked by hand:** total spend in `transactions.csv` (pandas, negative
+`amount_sen` only) = 6,273,555 sen; November 2026 = 982,095 sen. The app's dashboard over the
+same rows: total RM 62,735.55, November RM 9,820.95 vs October RM 10,932.86 (-RM 1,111.91,
+-10.2%). Same numbers. Top category in the demo is **Other** (RM 21,186.46), because the
+rules leave 365 of 1,027 rows uncategorised (AC14). Forecast for December 2026: about
+RM 10,391.12, range RM 9,820.95 to RM 10,932.86 (same as `docs/methodology.md`).
+
+**Headless start:** `python -m streamlit run app.py --server.headless true` started with no
+errors or warnings in the log; `/_stcore/health` answered `ok`.

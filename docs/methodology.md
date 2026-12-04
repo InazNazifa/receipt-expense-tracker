@@ -243,3 +243,16 @@ category fallback for new merchants) would remove this case and is a possible ne
 No transaction in Food (587 rows), Transport or the other categories was flagged; the
 sample generator has no planted outliers, so this run does not measure how many real
 outliers are caught; the unit tests do that with a planted one.
+
+### In the app: stored categories, and "Other" skipped (issues #3, #4)
+
+The app checks unusual spend against the **stored** category, not the generator's label.
+With the rules-only categoriser, 365 of the 1,027 demo rows are Other, and Other mixes
+everything the rules did not recognise. A first run of the demo flagged **56 rows, all in
+Other** (for example a RM 129.00 broadband bill "4.3× the usual RM 29.94 for Other"): noise,
+not unusual spending. So `unusual.SKIPPED_CATEGORIES = {"Other"}`: rows in Other are never
+flagged (test: `test_other_category_is_never_flagged`). After the change the demo flags
+**0 rows**. The water bill above is in Utilities in the app too, but is not flagged there:
+the rules put the RM 129.00 broadband bill in Other, so the app's Utilities history has a
+different median from the labelled one. Better categories (the model, issue #5) will bring more rows into real categories
+and back under the check.

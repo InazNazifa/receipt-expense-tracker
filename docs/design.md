@@ -1,7 +1,8 @@
 # Design
 
-Status: issues #1 (CSV import, database, sample data) and #2 (categorise, corrections,
-duplicates). Later issues extend this page.
+Status: issues #1 (CSV import, database, sample data), #2 (categorise, corrections,
+duplicates), #5 part (forecast, unusual spend) and #3 + #4 (the Streamlit app). Later issues
+extend this page.
 
 ## Architecture
 
@@ -27,8 +28,37 @@ flowchart LR
   D --> R[sql/reports.sql]
 ```
 
-The screens (`app.py`, issue #3) will call `importers.import_csv` and `db` functions only;
-no SQL or parsing lives in screen code.
+## Screens (issues #3, #4)
+
+```mermaid
+flowchart LR
+  APP[app.py<br/>screens only] --> DM[demo.py<br/>demo or local database]
+  APP --> IM[importers.py]
+  APP --> RP[reports.py<br/>load, filter, figures, table]
+  APP --> EX[export.py<br/>CSV + formula escaping]
+  APP --> BU[budgets.py<br/>limits, status]
+  APP --> CA[categorise.correct_category]
+  APP --> DU[duplicates.py keep/remove]
+  RP --> UN[unusual.py]
+  APP --> FC[forecast.py]
+  DM --> IM
+  RP --> D[db.py]
+  BU --> D
+  BU --> RS[sql/reports.sql<br/>spend_by_category]
+```
+
+`app.py` draws the pages and calls `src/expenses`; it holds no SQL, parsing or sums. Each run
+loads every transaction once (`reports.load_transactions`, which also adds the unusual flag),
+then the sidebar filters make one filtered DataFrame that the table, the dashboard and the
+export all use (AC29).
+
+| Page | What it shows | Calls |
+|---|---|---|
+| Upload | "Use sample files only" notice (demo); sample file or own CSV (5 MB); masked preview of the first 10 lines; five column selectboxes pre-filled by `guess_mapping`; "already imported" warning with a confirm box (AC19); Import; result with rejected rows (masked); import log; note that receipt upload comes later | `read_upload`, `guess_mapping`, `find_previous_import`, `import_csv`, `db.fetch_import_log` |
+| Transactions | Filtered table with flags in words (possible duplicate, needs review, unusual: reason); category column editable; CSV export of the rows shown; keep/remove for flagged duplicates; "Delete all my data" after typing DELETE | `reports.transactions_table`, `correct_category`, `export.to_csv_bytes`, `keep_duplicate`, `remove_duplicate`, `db.delete_all` |
+| Dashboard | Total spend for the filtered period; latest month vs the month before (RM and %); top category; monthly trend, category breakdown and top 5 merchants as one-colour bars with the RM value on every bar plus a "Show as a table" expander; forecast sentence; unusual rows | `reports.summarise`, `monthly_trend`, `category_breakdown`, `top_merchants`, `forecast_from_transactions`, `forecast_text` |
+| Budgets | Month picker; form to set a limit in RM per category; per budget a progress bar with "Spent RM x of RM y, RM z left (n% used)" and an "Over budget by RM x.xx" error when strictly over | `budgets.parse_limit_rm`, `set_budget`, `budget_status` |
+| About | What it does, privacy notice, limitations, AI-assistance note | none |
 
 ## Data flow: importing a statement
 
@@ -82,3 +112,15 @@ flowchart TD
 | Forecast takes `today` as a parameter | The current partial month is excluded; tests fix the date. |
 | Unusual spend (issue #5): robust z = 0.6745 x (x - median) / MAD > 3.5 against earlier rows of the same category, 10+ entries; MAD = 0 falls back to 3x median | Median and MAD are not dragged by the outliers they are looking for; earlier rows only, so a flag never changes later. |
 | `forecast.py` and `unusual.py` take a pandas DataFrame, not a DB connection | Pure functions, easy to test; the screen reads the rows and passes them in. |
+| Pages chosen with a sidebar radio, not `st.navigation` | Simplest to read, and `AppTest` can switch pages by setting the radio. |
+| Filters in the sidebar, applied once by `reports.filter_transactions` | One filter function, one filtered DataFrame for table, dashboard and export, so they cannot disagree (AC29). Budgets ignore the filters: a budget is for a whole month and category. |
+| Unusual flags computed on the full history, before filtering | A flag depends on earlier rows; filtering first would change flags with the date range. |
+| "Other" is never checked for unusual spend | It is the catch-all for unrecognised merchants, so it has no usual amount. Before this rule the demo flagged 56 rows, all in Other, all noise (`docs/methodology.md`). |
+| Dashboard change = latest month in the rows shown vs the calendar month before it, also from the rows shown | Keeps every figure inside the same filter. If that month is outside the filter, the page says there is no previous month instead of guessing. |
+| Category correction in `st.data_editor`, keyed by a hash of the rows shown | Only the category column is editable. A new key whenever the rows change means an old edit can never be applied to a different row after a filter change or a correction. |
+| Delete-all needs the typed word DELETE | A second click is easy to make by accident; a typed word is not (AC30). |
+| Demo mode = in-memory SQLite per browser session; default when neither `DEMO_MODE` nor `EXPENSES_DB_PATH` is set | Visitor edits stay in the session, a new session starts from the sample, and a hosted copy with no settings never writes a visitor's data to disk (AC32). Locally, set `EXPENSES_DB_PATH` or `DEMO_MODE=0`. |
+| Demo data imported through the normal importer and categoriser, not inserted with the true labels | The demo then shows what the app really does, including rows left as Other for review that a visitor can correct. Inserting the generator's labels would make the categories look better than the rules are (AC14 hold-out accuracy is 27.5%). |
+| `db.connect` uses `check_same_thread=False` | Streamlit reruns a session's script on different threads, one run at a time; the session keeps one connection. |
+| Export: UTF-8 with byte-order mark, `amount_rm` from `Decimal` | Excel shows Malay text correctly; the RM text reads back to exactly the same sen (AC25). |
+| `.streamlit/config.toml`: `maxUploadSize = 5`, `gatherUsageStats = false` | The uploader refuses big files before they reach Python (the importer checks again); no usage statistics leave the computer. |
