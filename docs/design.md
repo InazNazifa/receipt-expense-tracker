@@ -2,7 +2,8 @@
 
 Status: issues #1 (CSV import, database, sample data), #2 (categorise, corrections,
 duplicates), #5 (forecast, unusual spend, categorisation model), #3 + #4 (the Streamlit
-app) and #7 (receipt reading and confirm form). Later issues extend this page.
+app), #6 (Power BI report) and #7 (receipt reading and confirm form). Later issues extend
+this page.
 
 ## Architecture
 
@@ -59,6 +60,19 @@ export all use (AC29).
 | Dashboard | Total spend for the filtered period; latest month vs the month before (RM and %); top category; monthly trend, category breakdown and top 5 merchants as one-colour bars with the RM value on every bar plus a "Show as a table" expander; forecast sentence; unusual rows | `reports.summarise`, `monthly_trend`, `category_breakdown`, `top_merchants`, `forecast_from_transactions`, `forecast_text` |
 | Budgets | Month picker; form to set a limit in RM per category; per budget a progress bar with "Spent RM x of RM y, RM z left (n% used)" and an "Over budget by RM x.xx" error when strictly over | `budgets.parse_limit_rm`, `set_budget`, `budget_status` |
 | About | What it does, privacy notice, limitations, AI-assistance note | none |
+
+## Power BI report (issue #6, AC34)
+
+`scripts/export_powerbi.py` turns `data/sample/transactions.csv` into four star-schema CSVs in
+`powerbi/data/` (fact Transactions with positive spend only; Category, Merchant, Budgets). The
+Power BI Project `powerbi/ExpenseTracker.pbip` reads them through Power Query and adds a Date
+table and the DAX measures. Model diagram, measures and pages: `powerbi/README.md`.
+
+```mermaid
+flowchart LR
+  T[(data/sample/transactions.csv)] --> X[scripts/export_powerbi.py] --> C[(powerbi/data/*.csv)]
+  C --> PQ[Power Query: trim, types, Date table] --> M[Model + DAX measures] --> R[3 report pages]
+```
 
 ## Data flow: importing a statement
 
@@ -164,3 +178,9 @@ API for the screen:
 | `db.connect` uses `check_same_thread=False` | Streamlit reruns a session's script on different threads, one run at a time; the session keeps one connection. |
 | Export: UTF-8 with byte-order mark, `amount_rm` from `Decimal` | Excel shows Malay text correctly; the RM text reads back to exactly the same sen (AC25). |
 | `.streamlit/config.toml`: `maxUploadSize = 5`, `gatherUsageStats = false` | The uploader refuses big files before they reach Python (the importer checks again); no usage statistics leave the computer. |
+| Power BI reads exported CSVs, not the SQLite database | Desktop needs no ODBC driver; the CSVs are a fixed, reviewable snapshot; the same file feeds the app demo, so totals can be tested in Python. |
+| Fact table holds spend only (debits, as positive RM); credits left out | Same rule as the app's spend totals (assumption 7), so `SUM` is Total Spend and equals the app per month (tested). |
+| Budgets as their own table (category x month), joined to Date on the 1st of the month | Budgets have a coarser grain than transactions; joining both tables only through Date and Category keeps one filter path to each (no ambiguity). |
+| Date table built in Power Query (not DAX `CALENDAR`) | Same tool as the other tables' steps; its range follows the data on refresh. |
+| Power BI Project (TMDL + PBIR) committed, `.pbix` saved from it | Text files can be reviewed in a pull request; the `.pbix` is the easy-to-open copy. |
+| Made-up budgets fixed in the export script (`MONTHLY_BUDGET_RM`) | One source; the app's budget demo can load `powerbi/data/budgets.csv`. |

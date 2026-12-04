@@ -1,0 +1,96 @@
+/// Fact table: one row per spending transaction. amount_rm is spend as a positive number;
+/// credits (salary, refunds) are not in this table.
+table Transactions
+
+	/// Sum of spend. Equals the app's monthly spend for the same month (tested in Python).
+	measure 'Total Spend' = SUM ( Transactions[amount_rm] )
+		formatString: \R\M #,0.00
+
+	/// Spend in the month before the selected month. Blank unless exactly one month is in view.
+	measure 'Previous Month' =
+			IF (
+				HASONEVALUE ( 'Date'[Month Start] ),
+				CALCULATE ( [Total Spend], DATEADD ( 'Date'[Date], -1, MONTH ) )
+			)
+		formatString: \R\M #,0.00
+
+	/// Change against the previous month. Blank when there is no previous month.
+	measure 'Month-on-Month %' = DIVIDE ( [Total Spend] - [Previous Month], [Previous Month] )
+		formatString: 0.0%
+
+	/// Sum of the monthly budget limits in view.
+	measure Budget = SUM ( Budgets[budget_rm] )
+		formatString: \R\M #,0.00
+
+	/// Budget minus spend: positive = money left, negative = over budget.
+	measure Variance = [Budget] - [Total Spend]
+		formatString: \R\M #,0.00;-\R\M #,0.00
+
+	/// Average monthly spend over the selected month and the two before it. Blank unless one
+	/// month is in view and three full months of data exist. At November this is the app's
+	/// baseline forecast for December.
+	measure '3-Month Average' =
+			VAR LastDay = MAX ( 'Date'[Date] )
+			VAR WindowStart = EOMONTH ( LastDay, -3 ) + 1
+			VAR FirstDataDay = CALCULATE ( MIN ( Transactions[date] ), REMOVEFILTERS () )
+			VAR FirstDataMonth = EOMONTH ( FirstDataDay, -1 ) + 1
+			VAR Spend3 =
+				CALCULATE (
+					[Total Spend],
+					REMOVEFILTERS ( 'Date' ),
+					'Date'[Date] >= WindowStart,
+					'Date'[Date] <= LastDay
+				)
+			RETURN
+				IF (
+					HASONEVALUE ( 'Date'[Month Start] ) && WindowStart >= FirstDataMonth,
+					DIVIDE ( Spend3, 3 )
+				)
+		formatString: \R\M #,0.00
+
+	column txn_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: txn_id
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column merchant_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: merchant_key
+
+	column category_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: category_key
+
+	column amount_rm
+		dataType: decimal
+		isHidden
+		formatString: \R\M #,0.00
+		summarizeBy: sum
+		sourceColumn: amount_rm
+
+	partition Transactions = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "fact_transactions.csv"), [Delimiter = ",", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Trimmed = Table.TransformColumns(Headers, {}, Text.Trim),
+					Typed = Table.TransformColumnTypes(Trimmed, {{"txn_id", Int64.Type}, {"date", type date}, {"merchant_key", Int64.Type}, {"category_key", Int64.Type}, {"amount_rm", Currency.Type}}, "en-US")
+				in
+					Typed

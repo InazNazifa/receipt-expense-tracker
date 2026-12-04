@@ -1,0 +1,19 @@
+relationship Transactions_Date
+	fromColumn: Transactions.date
+	toColumn: Date.Date
+
+relationship Transactions_Category
+	fromColumn: Transactions.category_key
+	toColumn: Category.category_key
+
+relationship Transactions_Merchant
+	fromColumn: Transactions.merchant_key
+	toColumn: Merchant.merchant_key
+
+relationship Budgets_Category
+	fromColumn: Budgets.category_key
+	toColumn: Category.category_key
+
+relationship Budgets_Date
+	fromColumn: Budgets.month_start
+	toColumn: Date.Date
