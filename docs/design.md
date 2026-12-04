@@ -1,7 +1,8 @@
 # Design
 
 Status: issues #1 (CSV import, database, sample data), #2 (categorise, corrections,
-duplicates) and #5 (forecast, unusual spend, categorisation model). Later issues extend this page.
+duplicates), #5 (forecast, unusual spend, categorisation model) and #6 (Power BI report).
+Later issues extend this page.
 
 ## Architecture
 
@@ -29,6 +30,19 @@ flowchart LR
 
 The screens (`app.py`, issue #3) will call `importers.import_csv` and `db` functions only;
 no SQL or parsing lives in screen code.
+
+## Power BI report (issue #6, AC34)
+
+`scripts/export_powerbi.py` turns `data/sample/transactions.csv` into four star-schema CSVs in
+`powerbi/data/` (fact Transactions with positive spend only; Category, Merchant, Budgets). The
+Power BI Project `powerbi/ExpenseTracker.pbip` reads them through Power Query and adds a Date
+table and the DAX measures. Model diagram, measures and pages: `powerbi/README.md`.
+
+```mermaid
+flowchart LR
+  T[(data/sample/transactions.csv)] --> X[scripts/export_powerbi.py] --> C[(powerbi/data/*.csv)]
+  C --> PQ[Power Query: trim, types, Date table] --> M[Model + DAX measures] --> R[3 report pages]
+```
 
 ## Data flow: importing a statement
 
@@ -86,3 +100,9 @@ flowchart TD
 | Forecast takes `today` as a parameter | The current partial month is excluded; tests fix the date. |
 | Unusual spend (issue #5): robust z = 0.6745 x (x - median) / MAD > 3.5 against earlier rows of the same category, 10+ entries; MAD = 0 falls back to 3x median | Median and MAD are not dragged by the outliers they are looking for; earlier rows only, so a flag never changes later. |
 | `forecast.py` and `unusual.py` take a pandas DataFrame, not a DB connection | Pure functions, easy to test; the screen reads the rows and passes them in. |
+| Power BI reads exported CSVs, not the SQLite database | Desktop needs no ODBC driver; the CSVs are a fixed, reviewable snapshot; the same file feeds the app demo, so totals can be tested in Python. |
+| Fact table holds spend only (debits, as positive RM); credits left out | Same rule as the app's spend totals (assumption 7), so `SUM` is Total Spend and equals the app per month (tested). |
+| Budgets as their own table (category x month), joined to Date on the 1st of the month | Budgets have a coarser grain than transactions; joining both tables only through Date and Category keeps one filter path to each (no ambiguity). |
+| Date table built in Power Query (not DAX `CALENDAR`) | Same tool as the other tables' steps; its range follows the data on refresh. |
+| Power BI Project (TMDL + PBIR) committed, `.pbix` saved from it | Text files can be reviewed in a pull request; the `.pbix` is the easy-to-open copy. |
+| Made-up budgets fixed in the export script (`MONTHLY_BUDGET_RM`) | One source; the app's budget demo can load `powerbi/data/budgets.csv`. |

@@ -91,3 +91,58 @@ See `data/sample/README.md`. `transactions.csv` columns: `txn_date` (ISO), `merc
 (clean name), `description` (statement text, masked), `amount_rm` (text, 2 decimals, signed),
 `amount_sen` (integer), `category` (true label). `categorisation_labelled.csv` columns:
 `description`, `merchant`, `category`, `split` (`train` or `holdout`, split by merchant).
+
+## Power BI tables (`powerbi/data/`, issue #6)
+
+Written by `scripts/export_powerbi.py` from `data/sample/transactions.csv`. UTF-8, comma
+separated, LF line endings, header row. Money is text with two decimals in RM (made from
+integer sen, no floats). Model, relationships and measures: `powerbi/README.md`.
+
+### fact_transactions.csv (Power BI table `Transactions`)
+
+One row per spending transaction. Credits (salary, refunds) are left out (assumption 7).
+
+| Column | Type | Meaning | Allowed values |
+|---|---|---|---|
+| txn_id | integer | Row number in `transactions.csv` (header not counted) | 1 to 1,027, unique; gaps where a credit was left out |
+| date | date `YYYY-MM-DD` | Transaction date | Jun to Nov 2026 in the sample |
+| merchant_key | integer | Merchant, FK to `dim_merchant` | 1 to 68 |
+| category_key | integer | Category, FK to `dim_category` | 1-10 |
+| amount_rm | decimal, 2 places | Spend as a **positive** number | greater than 0 |
+
+### dim_category.csv (`Category`)
+
+| Column | Type | Meaning | Allowed values |
+|---|---|---|---|
+| category_key | integer | Same id as the `categories` table | 1-10 |
+| category | text | Category name | the 10 names in `categories` |
+
+### dim_merchant.csv (`Merchant`)
+
+| Column | Type | Meaning | Allowed values |
+|---|---|---|---|
+| merchant_key | integer | Merchant id, in alphabetical (case-sensitive) order of name | 1 to 68 in the sample |
+| merchant | text | Clean merchant name from `transactions.csv` | made-up names |
+
+### budgets.csv (`Budgets`)
+
+Made-up monthly limits, the same each month, one row per category per month (60 rows).
+
+| Column | Type | Meaning | Allowed values |
+|---|---|---|---|
+| month_start | date `YYYY-MM-01` | First day of the budget month | each month in the data |
+| category_key | integer | FK to `dim_category` | 1-10 |
+| budget_rm | decimal, 2 places | Monthly limit in RM | greater than 0 |
+
+Unique on `(month_start, category_key)`. Maps to the app's `budgets` table as
+`month = month_start[:7]`, `limit_sen = budget_rm x 100`.
+
+### Date (built in Power Query, no file)
+
+| Column | Type | Meaning |
+|---|---|---|
+| Date | date, key | Every day from the 1st of the first month to the last day of the last month in Transactions |
+| Month Start | date | First day of the month |
+| Month Number | integer, hidden | `YYYYMM`, sort order for Month |
+| Month | text | e.g. `Jun 2026` |
+| Year | integer | e.g. `2026` |
