@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Power BI: the `DataFolder` parameter now ships with a placeholder path
+  (`C:\path\to\receipt-expense-tracker\powerbi\data\`) instead of the author's local folder,
+  in the `.pbip`, the re-saved `.pbix` and `powerbi/README.md`.
+
 ## [1.0.0] - 2026-12-04
 
 First release. All 34 acceptance criteria in `docs/requirements.md` built; 260 tests pass,
