@@ -38,6 +38,12 @@ def remove_duplicate(conn: sqlite3.Connection, txn_id: int) -> bool:
     return db.delete_flagged_duplicate(conn, txn_id)
 
 
+def remove_all_duplicates(conn: sqlite3.Connection, txn_ids: list[int]) -> int:
+    """The user removes every flagged row in `txn_ids` (the ones on screen). Ids that are not
+    flagged are skipped, so an ordinary transaction is never deleted. Returns how many went."""
+    return sum(remove_duplicate(conn, txn_id) for txn_id in txn_ids)
+
+
 def find_previous_import(conn: sqlite3.Connection, file_hash: str) -> sqlite3.Row | None:
     """The earlier import_log row for a file with the same content, so the screen can warn
     ("already imported as X on Y") and ask before importing again (AC19). None if new."""

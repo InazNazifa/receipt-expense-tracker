@@ -19,7 +19,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))  # `import expe
 
 from expenses import budgets, db, demo, export, reports
 from expenses.categorise import correct_category
-from expenses.duplicates import find_previous_import, keep_duplicate, remove_duplicate
+from expenses.duplicates import (
+    find_previous_import,
+    keep_duplicate,
+    remove_all_duplicates,
+    remove_duplicate,
+)
 from expenses.forecast import forecast_from_transactions
 from expenses.importers import (
     ColumnMapping,
@@ -328,6 +333,8 @@ def edit_categories(conn, shown: pd.DataFrame) -> None:
 
 def review_duplicates(conn, shown: pd.DataFrame) -> None:
     """Keep or remove rows flagged as possible duplicates (AC18)."""
+    if "duplicates_removed" in st.session_state:  # message from the bulk removal below
+        st.success(st.session_state.pop("duplicates_removed"))
     flagged = shown[shown["is_duplicate_flag"] == 1]
     if flagged.empty:
         return
@@ -341,6 +348,12 @@ def review_duplicates(conn, shown: pd.DataFrame) -> None:
         st.rerun()
     if remove.button("Remove this row"):
         remove_duplicate(conn, txn_id)
+        st.rerun()
+    # Bulk removal deletes data, so it needs a tick first, like "Delete all my data".
+    sure = st.checkbox(f"I have checked them: remove all {len(flagged)} possible duplicates")
+    if st.button(f"Remove all {len(flagged)} possible duplicates", disabled=not sure):
+        removed = remove_all_duplicates(conn, list(labels))
+        st.session_state["duplicates_removed"] = f"Removed {removed} possible duplicate rows."
         st.rerun()
 
 
