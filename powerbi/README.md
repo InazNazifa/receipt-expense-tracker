@@ -23,9 +23,9 @@ powerbi/
    same input gives the same files, checked by `tests/test_export_powerbi.py`).
 2. Open `powerbi/ExpenseTracker.pbip` in Power BI Desktop.
 3. **Set the data folder:** Transform data > Edit parameters > `DataFolder`. The default is
-   `F:\Job Hunts\AstraZeneca\Data Science Analyst\repos\receipt-expense-tracker\powerbi\data\`
-   (the author's machine). Change it to the full path of your own `powerbi\data\` folder,
-   keeping the trailing backslash.
+   the placeholder `C:\path\to\receipt-expense-tracker\powerbi\data\`. Change it to the full
+   path of your own `powerbi\data\` folder, keeping the trailing backslash. The saved `.pbix`
+   opens with its data already loaded; the folder is only needed to refresh.
 4. Home > Refresh.
 
 ## Model
