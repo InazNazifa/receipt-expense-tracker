@@ -79,7 +79,7 @@ in `tests/`. The per-issue tables further down give every case.
 | AC15 | Model vs rules, threshold, confusion matrix | `scripts/train.py`, `scripts/evaluate_model.py`, `docs/methodology.md` "Model (AC15)"; `test_model.py` (10 tests incl. `test_methodology_shows_the_measured_model_figures`, `test_import_uses_the_model_by_default`) |
 | AC16 | Category correction persists, source user, 1.0 | `test_categorise.py::test_correction_sets_user_category_and_persists`, `test_bad_correction_gives_message_and_changes_nothing`; `test_reports.py::test_changed_categories` |
 | AC17 | Correction used for the next import | `test_categorise.py::test_correction_is_used_for_the_next_import`, `test_correcting_again_updates_the_rule` |
-| AC18 | Duplicates flagged, never deleted; keep/remove | `test_duplicates.py` (9 tests); `test_reports.py::test_flags_are_words` |
+| AC18 | Duplicates flagged, never deleted; keep/remove | `test_duplicates.py` (10 tests), `test_app.py::test_remove_all_duplicates_needs_a_tick`; `test_reports.py::test_flags_are_words` |
 | AC19 | Same file warned before re-import | `test_duplicates.py::test_previous_import_of_the_same_file_is_found`, `test_reimporting_anyway_flags_every_row` |
 | AC20 | Budget limit in RM, bad input refused, status in text | `test_budgets.py::test_parse_limit`, `test_bad_limit_gives_message`, `test_status_under_limit`; `test_app.py::test_budget_form_rejects_zero` |
 | AC21 | "Over budget by RM x.xx" only when strictly over | `test_budgets.py::test_exactly_at_limit_does_not_warn`, `test_over_limit_warns_in_words`; `test_app.py::test_budget_page_shows_over_budget_message` |
@@ -167,6 +167,8 @@ the full suite above and are kept only as a record.
 | AC18 | Same date + amount + merchant (case and spaces ignored) in a later file, or twice in one file, is flagged; nothing deleted | `test_duplicates.py::test_same_date_amount_merchant_in_a_later_file_is_flagged`, `test_repeat_within_one_file_is_flagged` |
 | AC18 | Different day, amount or merchant: not flagged | `test_near_misses_are_not_flagged` (3 cases) |
 | AC18 | Keep clears the flag; remove deletes only flagged rows | `test_user_keeps_a_flagged_row`, `test_user_removes_a_flagged_row_only` |
+| AC18 | Remove all: deletes only the flagged rows among the ids given, skips unflagged or unknown ids | `test_remove_all_removes_only_flagged_rows` |
+| AC18 | Remove all on the Transactions page is disabled until the tick; after it, "Removed 177 possible duplicate rows." and none left | `test_app.py::test_remove_all_duplicates_needs_a_tick` |
 | AC19 | Earlier import of the same file found by hash; a different file is not | `test_previous_import_of_the_same_file_is_found` |
 | AC18 + AC19 | Re-importing anyway flags every repeated row | `test_reimporting_anyway_flags_every_row` |
 | AC30 (logic) | `delete_all` removes user rules, keeps all seed rules | `test_db.py::test_delete_all_empties_user_tables_and_keeps_reference_data` (updated) |

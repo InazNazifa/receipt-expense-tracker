@@ -3,7 +3,12 @@ from pathlib import Path
 import pytest
 
 from expenses import db
-from expenses.duplicates import find_previous_import, keep_duplicate, remove_duplicate
+from expenses.duplicates import (
+    find_previous_import,
+    keep_duplicate,
+    remove_all_duplicates,
+    remove_duplicate,
+)
 from expenses.importers import file_hash, import_csv
 
 SAMPLE = Path(__file__).resolve().parents[1] / "data" / "sample"
@@ -63,6 +68,14 @@ def test_user_removes_a_flagged_row_only(conn):  # AC18
     assert remove_duplicate(conn, flagged_id)
     assert [r["id"] for r in db.fetch_transactions(conn)] == [original_id]
     assert not remove_duplicate(conn, 999)
+
+
+def test_remove_all_removes_only_flagged_rows(conn):  # AC18, bulk
+    rows = ["01/11/2026,X,-10.00"] * 3 + ["02/11/2026,Y,-5.00"]
+    import_csv(conn, "a.csv", csv_bytes(*rows))
+    ids = [r["id"] for r in db.fetch_transactions(conn)]
+    assert remove_all_duplicates(conn, ids + [999]) == 2  # the 2 repeats of X, nothing else
+    assert [r["id"] for r in db.fetch_transactions(conn)] == [ids[0], ids[3]]
 
 
 def test_previous_import_of_the_same_file_is_found(conn):  # AC19

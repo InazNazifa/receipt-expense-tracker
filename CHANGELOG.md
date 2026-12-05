@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Unreleased]
+- Transactions: "Remove all possible duplicates" button, enabled after ticking "I have
+  checked them"; removes only the flagged rows shown (respects the filters).
 
 ## [1.0.0] - 2026-12-04
 

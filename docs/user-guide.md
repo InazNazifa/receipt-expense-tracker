@@ -55,7 +55,9 @@ duplicate check working.
    saved at once, and the app remembers it: the same merchant gets that category in later
    imports.
 4. Under **Possible duplicates**, pick a flagged row and click **Keep (it is genuine)** or
-   **Remove this row**.
+   **Remove this row**. To remove every flagged row shown at once (for example after
+   importing the same month twice), tick **I have checked them** and click **Remove all
+   possible duplicates**. Only flagged rows are removed; the first copy of each stays.
 5. Click **Export these rows as CSV** to download exactly the rows in the table, with every
    field. Amounts are given in RM and in sen. Text that a spreadsheet could run as a formula
    starts with `'` so it opens safely.

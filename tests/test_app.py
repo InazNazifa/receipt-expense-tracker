@@ -74,6 +74,20 @@ def test_demo_sample_month_explains_why_every_row_is_a_duplicate(app):  # AC18, 
     assert log["file_name"].tolist()[-1] == demo.DEMO_LOG_NAME  # oldest row: loaded at start
 
 
+def test_remove_all_duplicates_needs_a_tick(app):  # AC18, bulk removal
+    go_to(app, "Upload")
+    app.selectbox[0].set_value("statement_bank_a_2026_11.csv").run()
+    app.button[0].click().run()  # every row of this month is a possible duplicate in the demo
+    go_to(app, "Transactions")
+    remove_all = next(b for b in app.button if b.label.startswith("Remove all"))
+    assert remove_all.disabled
+    next(c for c in app.checkbox if c.label.startswith("I have checked them")).check().run()
+    next(b for b in app.button if b.label.startswith("Remove all")).click().run()
+    assert not app.exception
+    assert any(s.value == "Removed 177 possible duplicate rows." for s in app.success)
+    assert not any(b.label.startswith("Remove all") for b in app.button)  # none left
+
+
 def test_dashboard_shows_figures_and_forecast(app):  # AC27, AC22
     go_to(app, "Dashboard")
     labels = [m.label for m in app.metric]
